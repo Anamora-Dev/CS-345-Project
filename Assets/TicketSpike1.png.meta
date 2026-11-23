@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8f5174a32f5563a44a2dba148057d35c
+guid: d2d5537831576ad4bb5a9ebc420ff5c6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7742342989712926180
-    second: Ticket-Stabber-Receipt-Spike-5-51x2-68-Inches-Stainless-Steel-Receipt-Holder-Spike-Credit-Card-Check-Ticket-Spike-Heavy-Duty-Non-Slip-Base-Restaurant_713cd5b0-5c54-4636-957a-515c6ac5ff1a.5b01013878d40-1.png 1_0
+      213: 6543552402118267609
+    second: Ticket-Reciept-Holder-On-Counter2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Ticket-Stabber-Receipt-Spike-5-51x2-68-Inches-Stainless-Steel-Receipt-Holder-Spike-Credit-Card-Check-Ticket-Spike-Heavy-Duty-Non-Slip-Base-Restaurant_713cd5b0-5c54-4636-957a-515c6ac5ff1a.5b01013878d40-1.png 1_0
+      name: Ticket-Reciept-Holder-On-Counter2_0
       rect:
         serializedVersion: 2
         x: 53
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c1adce0521cad8490800000000000000
-      internalID: -7742342989712926180
+      spriteID: 9d2d9619d3e5fca50800000000000000
+      internalID: 6543552402118267609
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Ticket-Stabber-Receipt-Spike-5-51x2-68-Inches-Stainless-Steel-Receipt-Holder-Spike-Credit-Card-Check-Ticket-Spike-Heavy-Duty-Non-Slip-Base-Restaurant_713cd5b0-5c54-4636-957a-515c6ac5ff1a.5b01013878d40-1.png 1_0: -7742342989712926180
+      Ticket-Reciept-Holder-On-Counter2_0: 6543552402118267609
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
