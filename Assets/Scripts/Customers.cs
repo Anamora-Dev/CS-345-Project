@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,281 +12,372 @@ public enum CustomerMood
 
 public class Customers : MonoBehaviour
 {
-    public Vector2 spawnPosition; // Position where customers will spawn offscreen
-    public Vector2[] customerPositions; // Array to hold the positions of customers
-    public GameObject customer; //prefab for the customer
-    public CustomerAppearance[] customerAppearances; // Array to hold the customer appearances
-    public Sprite[] foodSprites; // Array to hold the food sprites for the customers
-    public RectTransform gameArea; // Reference to the game area RectTransform
-    public float speed = 5f; // Speed at which customers move
-    
+    [Header("Queue positions")]
+    [SerializeField] private RectTransform orderFrontPoint;
+    [SerializeField] private RectTransform orderNextPoint;
+    [SerializeField] private RectTransform pickupFrontPoint;
+    [SerializeField] private RectTransform pickupNextPoint;
+    [SerializeField] private RectTransform customerEntrance;
+    [SerializeField] private RectTransform customerExit;
+
+    [Header("Arrival timing")]
+    [SerializeField] private float firstCustomerDelay = 1f;
+    [SerializeField] private float minSpawnInterval = 8f;
+    [SerializeField] private float maxSpawnInterval = 12f;
+
+    public GameObject customer;
+    public CustomerAppearance[] customerAppearances;
+    public Sprite[] foodSprites;
+    public RectTransform gameArea;
+    public float speed = 300f;
     public ReceiptUI receiptUI;
     public string[] foodNames;
     public float[] foodPrices;
-    private int nextOrderNumber = 1;
-    private GameObject[] spawnedCustomers; // Array to hold the spawned customer objects
     public TicketRail ticketRail;
-    public bool hideBubbleAfterTaking = true;
 
-    private void spawnCustomer(int index)
+    private readonly Dictionary<int, GameObject> spawnedCustomers = new Dictionary<int, GameObject>();
+    private readonly List<int> orderQueue = new List<int>();
+    private readonly List<int> pickupQueue = new List<int>();
+    private readonly HashSet<int> leavingCustomers = new HashSet<int>();
+
+    private int nextCustomerId = 1;
+    private int nextOrderNumber = 1;
+    private Vector2 orderFrontPosition;
+    private Vector2 orderSpacing;
+    private Vector2 pickupFrontPosition;
+    private Vector2 pickupSpacing;
+    private Vector2 entrancePosition;
+    private Vector2 exitPosition;
+
+    private void Start()
     {
-        if (index < 0 || index >= customerPositions.Length)
+        if (!ValidateSetup())
         {
-            Debug.LogError("Invalid customer index: " + index);
+            enabled = false;
             return;
-        }else
-        {
-            Debug.Log("Valid customer index: " + index);
         }
 
-        if (spawnedCustomers[index] == null)
-        {
-            // Instantiate a new customer prefab at the spawn position
-            GameObject newCustomer = Instantiate(customer, gameArea);
-
-            // Initialize the customer with a random appearance
-            CustomerBehavior customerBehavior = newCustomer.GetComponent<CustomerBehavior>();
-            customerBehavior.Initialize(customerAppearances[Random.Range(0, customerAppearances.Length)]);
-
-            // The transparent, full-screen customer image must not block other customers' bubbles.
-            foreach (Graphic graphic in newCustomer.GetComponentsInChildren<Graphic>(true))
-                graphic.raycastTarget = false;
-
-            // Set the position of the new customer to the spawn position
-            RectTransform customerRect = newCustomer.GetComponent<RectTransform>();
-            customerRect.anchoredPosition = spawnPosition; 
-            spawnedCustomers[index] = newCustomer;
-            Debug.Log("Spawned customer at index: " + index + " at position: " + spawnPosition);
-        } else 
-        {
-            Debug.Log("Customer already exists at index: " + index);
-        }
+        StartCoroutine(SpawnCustomerCoroutine());
     }
 
-    private bool moveCustomer(int index, Vector2 targetPosition)
+    private bool ValidateSetup()
     {
-        if (index < 0 || index >= customerPositions.Length)
+        if (gameArea == null || customer == null)
         {
-            Debug.LogError("Invalid customer index: " + index);
+            Debug.LogError("Customers needs a game area and customer prefab.", this);
             return false;
         }
 
-        if (spawnedCustomers[index] != null)
+        if (customerAppearances == null || customerAppearances.Length == 0 ||
+            foodSprites == null || foodSprites.Length == 0)
         {
-            RectTransform customerRect = spawnedCustomers[index].GetComponent<RectTransform>();
-            customerRect.anchoredPosition = Vector2.MoveTowards(customerRect.anchoredPosition, targetPosition, speed * Time.deltaTime);
+            Debug.LogError("Customers needs at least one customer appearance and food sprite.", this);
+            return false;
+        }
 
-            if (Vector2.Distance(customerRect.anchoredPosition, targetPosition) < 0.1f)
+        if (orderFrontPoint == null || orderNextPoint == null ||
+            pickupFrontPoint == null || pickupNextPoint == null ||
+            customerEntrance == null || customerExit == null)
+        {
+            Debug.LogError("Customers needs all six queue position markers assigned.", this);
+            return false;
+        }
+
+        entrancePosition = GetMarkerPosition(customerEntrance);
+        exitPosition = GetMarkerPosition(customerExit);
+        orderFrontPosition = new Vector2(GetMarkerPosition(orderFrontPoint).x, entrancePosition.y);
+        orderSpacing = new Vector2(GetMarkerPosition(orderNextPoint).x - orderFrontPosition.x, 0f);
+        pickupFrontPosition = new Vector2(GetMarkerPosition(pickupFrontPoint).x, entrancePosition.y);
+        pickupSpacing = new Vector2(GetMarkerPosition(pickupNextPoint).x - pickupFrontPosition.x, 0f);
+
+        if (Mathf.Abs(orderSpacing.x) < 1f || Mathf.Abs(pickupSpacing.x) < 1f)
+        {
+            Debug.LogError("Each queue's Front and Next markers must have different X positions.", this);
+            return false;
+        }
+
+        if (speed <= 0f)
+        {
+            Debug.LogError("Customers speed must be greater than zero.", this);
+            return false;
+        }
+
+        return true;
+    }
+
+    private Vector2 GetMarkerPosition(RectTransform marker)
+    {
+        Vector3 localPosition = gameArea.InverseTransformPoint(marker.position);
+        return new Vector2(localPosition.x, localPosition.y);
+    }
+
+    private IEnumerator SpawnCustomerCoroutine()
+    {
+        yield return new WaitForSeconds(Mathf.Max(0f, firstCustomerDelay));
+        SpawnCustomer();
+
+        while (true)
+        {
+            float minimum = Mathf.Max(0.1f, minSpawnInterval);
+            float maximum = Mathf.Max(minimum, maxSpawnInterval);
+            yield return new WaitForSeconds(Random.Range(minimum, maximum));
+            SpawnCustomer();
+        }
+    }
+
+    private void SpawnCustomer()
+    {
+        GameObject newCustomer = Instantiate(customer, gameArea, false);
+        CustomerBehavior behavior = newCustomer.GetComponent<CustomerBehavior>();
+        RectTransform customerRect = newCustomer.GetComponent<RectTransform>();
+
+        if (behavior == null || customerRect == null)
+        {
+            Debug.LogError("The customer prefab needs CustomerBehavior and RectTransform components.", this);
+            Destroy(newCustomer);
+            return;
+        }
+
+        CustomerAppearance appearance = customerAppearances[Random.Range(0, customerAppearances.Length)];
+        if (appearance == null)
+        {
+            Debug.LogError("Customers contains an empty customer appearance entry.", this);
+            Destroy(newCustomer);
+            return;
+        }
+
+        behavior.Initialize(appearance);
+        foreach (Graphic graphic in newCustomer.GetComponentsInChildren<Graphic>(true))
+            graphic.raycastTarget = false;
+
+        int customerId = nextCustomerId++;
+        customerRect.localPosition = new Vector3(entrancePosition.x, entrancePosition.y, 0f);
+        spawnedCustomers.Add(customerId, newCustomer);
+        orderQueue.Add(customerId);
+    }
+
+    private void Update()
+    {
+        UpdateLeavingCustomers();
+        UpdateQueue(orderQueue, orderFrontPosition, orderSpacing, true);
+        UpdateQueue(pickupQueue, pickupFrontPosition, pickupSpacing, false);
+        SortCustomersByQueueOrder();
+    }
+
+    private void SortCustomersByQueueOrder()
+    {
+        SortQueueBackToFront(orderQueue);
+        SortQueueBackToFront(pickupQueue);
+    }
+
+    private void SortQueueBackToFront(List<int> queue)
+    {
+        for (int i = queue.Count - 1; i >= 0; i--)
+        {
+            if (spawnedCustomers.TryGetValue(queue[i], out GameObject customerObject) && customerObject != null)
+                customerObject.transform.SetAsLastSibling();
+        }
+    }
+
+    private void UpdateQueue(List<int> queue, Vector2 frontPosition, Vector2 spacing, bool isOrderQueue)
+    {
+        for (int i = 0; i < queue.Count; i++)
+        {
+            int customerId = queue[i];
+            if (!TryGetCustomer(customerId, out GameObject customerObject, out CustomerBehavior behavior))
             {
-                // Customer has reached the target position
-                return true;
+                queue.RemoveAt(i--);
+                continue;
+            }
+
+            if (behavior.State == CustomerState.Leaving)
+                continue;
+
+            bool arrived = MoveCustomer(customerObject, frontPosition + spacing * i);
+            if (isOrderQueue)
+            {
+                if (arrived)
+                    behavior.ReachOrderQueuePosition();
+
+                if (!arrived || i != 0)
+                {
+                    HideCustomerBubble(customerObject);
+                    continue;
+                }
+
+                if (behavior.State == CustomerState.WaitingToOrder)
+                    ShowCustomerOrder(customerId, customerObject, behavior);
+            }
+            else if (arrived)
+            {
+                behavior.ReachPickupQueuePosition();
             }
         }
+    }
+
+    private void UpdateLeavingCustomers()
+    {
+        List<int> activeIds = new List<int>(spawnedCustomers.Keys);
+        foreach (int customerId in activeIds)
+        {
+            if (!TryGetCustomer(customerId, out GameObject customerObject, out CustomerBehavior behavior) ||
+                behavior.State != CustomerState.Leaving)
+                continue;
+
+            if (leavingCustomers.Add(customerId))
+            {
+                HideCustomerBubble(customerObject);
+                orderQueue.Remove(customerId);
+                pickupQueue.Remove(customerId);
+            }
+
+            if (MoveCustomer(customerObject, exitPosition))
+                customerLeave(customerId);
+        }
+    }
+
+    private bool MoveCustomer(GameObject customerObject, Vector2 targetPosition)
+    {
+        RectTransform customerRect = customerObject.GetComponent<RectTransform>();
+        if (customerRect == null)
+        {
+            Debug.LogError("A spawned customer is missing its RectTransform.", customerObject);
+            return false;
+        }
+
+        Vector3 current = customerRect.localPosition;
+        float nextX = Mathf.MoveTowards(current.x, targetPosition.x, speed * Time.deltaTime);
+        customerRect.localPosition = new Vector3(nextX, current.y, current.z);
+
+        return Mathf.Abs(nextX - targetPosition.x) < 0.1f;
+    }
+
+    private bool TryGetCustomer(int customerId, out GameObject customerObject, out CustomerBehavior behavior)
+    {
+        if (spawnedCustomers.TryGetValue(customerId, out customerObject) && customerObject != null)
+        {
+            behavior = customerObject.GetComponent<CustomerBehavior>();
+            if (behavior != null)
+                return true;
+        }
+
+        Debug.LogWarning("A customer queue entry no longer has a live CustomerBehavior.", this);
+        behavior = null;
         return false;
     }
 
-    private int getEmptyCustomerIndex()
+    private void ShowCustomerOrder(int customerId, GameObject customerObject, CustomerBehavior behavior)
     {
-        List<int> emptyIndices = new List<int>();
-        for (int i = 0; i < spawnedCustomers.Length; i++)
+        if (behavior.OrderAccepted)
+            return;
+
+        Transform bubbleTransform = customerObject.transform.Find("ChatBubble");
+        if (bubbleTransform == null)
         {
-            if (spawnedCustomers[i] == null)
-            {
-                emptyIndices.Add(i);
-            }
+            Debug.LogError("The customer prefab is missing its ChatBubble.", customerObject);
+            return;
         }
 
-        if (emptyIndices.Count > 0)
+        if (behavior.orderNumber == 0)
         {
-            int randomIndex = Random.Range(0, emptyIndices.Count);
-            return emptyIndices[randomIndex];
+            Transform food1 = bubbleTransform.Find("Food1");
+            Transform food2 = bubbleTransform.Find("Food2");
+            Image foodImage1 = food1 != null ? food1.GetComponent<Image>() : null;
+            Image foodImage2 = food2 != null ? food2.GetComponent<Image>() : null;
+            if (foodImage1 == null || foodImage2 == null)
+            {
+                Debug.LogError("The customer ChatBubble needs Food1 and Food2 Images.", bubbleTransform);
+                return;
+            }
+
+            int item1 = Random.Range(0, foodSprites.Length);
+            int item2 = Random.Range(0, foodSprites.Length);
+            foodImage1.sprite = foodSprites[item1];
+            foodImage2.sprite = foodSprites[item2];
+            behavior.SetOrder(nextOrderNumber++, new[] { item1, item2 });
+            SetupBubbleClick(customerId, bubbleTransform, behavior);
         }
-        else
-        {
-            Debug.LogWarning("No empty customer slots available.");
-            return -1; // No empty slots available
-        }
+
+        bubbleTransform.gameObject.SetActive(true);
     }
 
-    IEnumerator SpawnCustomerCoroutine()
+    private void SetupBubbleClick(int customerId, Transform bubbleTransform, CustomerBehavior behavior)
     {
-        Debug.Log("Starting customer spawn coroutine.");
-        while (true)
-        {
-            Debug.Log("Spawning customer...");
-            int randomIndex = getEmptyCustomerIndex();
-            if (randomIndex == -1)
-            {
-                Debug.LogWarning("No empty customer slots available.");
-                yield return new WaitForSeconds(2f); // Wait for 2 seconds before trying again
-                continue;
-            }
-            yield return new WaitForSeconds(1f); // Wait for 1 second before spawning the customer
-            Debug.Log("Attempting to spawn customer at index: " + randomIndex);
-            spawnCustomer(randomIndex);
-            yield return new WaitForSeconds(2f); // Wait for 2 seconds before spawning the next customer
-        }
-    }
-
-    public void customerLeave(int index)
-    {
-        if (spawnedCustomers[index] != null)
-        {
-            if (ticketRail != null)
-            {
-                ticketRail.RemoveTicket(index);
-            }
-            Destroy(spawnedCustomers[index]);
-            spawnedCustomers[index] = null;
-            Debug.Log("Customer at index " + index + " has left.");
-        }
-    }
-
-    private void showCustomerOrder(int index)
-    {
-        if (spawnedCustomers[index] != null)
-        {
-            Transform bubbleTransform = spawnedCustomers[index].transform.Find("ChatBubble");
-            if (bubbleTransform != null && !bubbleTransform.gameObject.activeSelf)
-            {
-                bubbleTransform.gameObject.SetActive(true); // Show the bubble when the customer reaches the position
-                Transform food1 = bubbleTransform.Find("Food1");
-                Transform food2 = bubbleTransform.Find("Food2"); 
-                Image foodRenderer = food1.GetComponent<Image>();
-                Image foodRenderer2 = food2.GetComponent<Image>();
-                if (foodRenderer != null && foodRenderer2 != null)
-                {
-                    //foodRenderer.sprite = foodSprites[Random.Range(0, foodSprites.Length)]; // Assign a random food sprite
-                    //foodRenderer2.sprite = foodSprites[Random.Range(0, foodSprites.Length)]; // Assign a random food sprite
-                    int item1 = Random.Range(0, foodSprites.Length);
-                    int item2 = Random.Range(0, foodSprites.Length);
-                    foodRenderer.sprite = foodSprites[item1];
-                    foodRenderer2.sprite = foodSprites[item2];
-
-                    CustomerBehavior behavior = spawnedCustomers[index].GetComponent<CustomerBehavior>();
-                    behavior.SetOrder(nextOrderNumber++, new int[] { item1, item2});
-
-                    setupBubbleClick(index, bubbleTransform, behavior);
-
-                }
-            }
-        }
-    } 
-
-    // Clicking the bubble hangs a ticket on the TicketHolder rail.
-    private void setupBubbleClick(int index, Transform bubbleTransform, CustomerBehavior behavior)
-    {
-        // Only the bubble takes clicks, so customers' big transparent bodies can't block each other's bubbles
-        foreach (Graphic g in spawnedCustomers[index].GetComponentsInChildren<Graphic>(true))
-            g.raycastTarget = false;
-        foreach (Graphic g in bubbleTransform.GetComponentsInChildren<Graphic>(true))
-            g.raycastTarget = true;
+        GameObject customerObject = spawnedCustomers[customerId];
+        foreach (Graphic graphic in customerObject.GetComponentsInChildren<Graphic>(true))
+            graphic.raycastTarget = false;
+        foreach (Graphic graphic in bubbleTransform.GetComponentsInChildren<Graphic>(true))
+            graphic.raycastTarget = true;
 
         Button button = bubbleTransform.GetComponent<Button>();
-        if (button == null) button = bubbleTransform.gameObject.AddComponent<Button>();
+        if (button == null)
+            button = bubbleTransform.gameObject.AddComponent<Button>();
+
         button.transition = Selectable.Transition.None;
         button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() =>
-        {
-            if (behavior == null)
-            {
-                Debug.LogError("Cannot add a ticket because the customer order is missing.");
-                return;
-            }
-            if (ticketRail == null)
-            {
-                Debug.LogError("Customers: Ticket Rail is not assigned to a live ticket container.");
-                return;
-            }
-
-            bool ticketExists = ticketRail.HasTicket(index);
-            bool ticketAdded = ticketExists || ticketRail.AddTicket(index, this, behavior);
-            if (ticketAdded && hideBubbleAfterTaking)
-                bubbleTransform.gameObject.SetActive(false);
-        });
+        button.onClick.AddListener(() => TakeOrder(customerId, bubbleTransform, behavior));
     }
 
+    private void TakeOrder(int customerId, Transform bubbleTransform, CustomerBehavior behavior)
+    {
+        if (behavior.OrderAccepted || orderQueue.Count == 0 ||
+            orderQueue[0] != customerId || behavior.State != CustomerState.WaitingToOrder)
+            return;
 
+        if (ticketRail == null)
+        {
+            Debug.LogError("Customers: Ticket Rail is not assigned.", this);
+            return;
+        }
+
+        if (!ticketRail.AddTicket(customerId, this, behavior))
+            return;
+
+        if (!behavior.TryAcceptOrder())
+        {
+            if (ticketRail != null)
+                ticketRail.RemoveTicket(customerId);
+            Debug.LogError("The front customer could not enter the pickup queue after their ticket was created.", this);
+            return;
+        }
+
+        bubbleTransform.gameObject.SetActive(false);
+        orderQueue.RemoveAt(0);
+        pickupQueue.Add(customerId);
+    }
+
+    private static void HideCustomerBubble(GameObject customerObject)
+    {
+        Transform bubbleTransform = customerObject.transform.Find("ChatBubble");
+        if (bubbleTransform != null && bubbleTransform.gameObject.activeSelf)
+            bubbleTransform.gameObject.SetActive(false);
+    }
+
+    public void customerLeave(int customerId)
+    {
+        if (!spawnedCustomers.TryGetValue(customerId, out GameObject customerObject))
+            return;
+
+        if (ticketRail != null)
+            ticketRail.RemoveTicket(customerId);
+        orderQueue.Remove(customerId);
+        pickupQueue.Remove(customerId);
+        leavingCustomers.Remove(customerId);
+        spawnedCustomers.Remove(customerId);
+        Destroy(customerObject);
+    }
 
     public string GetFoodName(int i)
     {
-        if (foodNames != null && i < foodNames.Length && !string.IsNullOrEmpty(foodNames[i])) return foodNames[i];
-        return foodSprites[i].name;   // falls back to the sprite's file name
+        if (foodNames != null && i >= 0 && i < foodNames.Length && !string.IsNullOrEmpty(foodNames[i]))
+            return foodNames[i];
+        return foodSprites[i].name;
     }
 
     public float GetFoodPrice(int i)
     {
-        if (foodPrices != null && i < foodPrices.Length) return foodPrices[i];
-        return 5f;                    // falls back to $5.00
+        if (foodPrices != null && i >= 0 && i < foodPrices.Length)
+            return foodPrices[i];
+        return 5f;
     }
-
-    private void hideCustomerOrder(int index)
-    {
-        if (spawnedCustomers[index] != null)
-        {
-            if (ticketRail != null)
-            {
-                ticketRail.RemoveTicket(index);
-            }
-            Transform bubbleTransform = spawnedCustomers[index].transform.Find("ChatBubble");
-            if (bubbleTransform != null && bubbleTransform.gameObject.activeSelf)
-            {
-                bubbleTransform.gameObject.SetActive(false); // Hide the bubble when the customer leaves
-            }
-        }
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        Debug.Log("Starting customer spawning process.");
-        spawnedCustomers = new GameObject[customerPositions.Length];
-
-        StartCoroutine(SpawnCustomerCoroutine()); // Start the customer spawning coroutine
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        for (int i = 0; i < spawnedCustomers.Length; i++)
-        {
-            if (spawnedCustomers[i] == null)
-            {
-                continue; // Skip if the customer is not spawned
-            }
-
-            CustomerBehavior behavior = spawnedCustomers[i].GetComponent<CustomerBehavior>();
-
-            if (behavior == null)
-            {
-                Debug.LogWarning("CustomerBehavior component not found on the customer GameObject at index: " + i);
-                continue;
-            }
-
-            switch (behavior.State)
-            {
-                case CustomerState.Entering:
-                    if (moveCustomer(i, customerPositions[i]))
-                    {
-                        behavior.startWaiting(); // Start waiting when the customer reaches the position
-                        showCustomerOrder(i); // Show the customer's order when they reach the position
-                    }
-                    break;
-                case CustomerState.Waiting:
-                    //Customer handles waiting state internally, no movement needed
-                    break;
-                case CustomerState.Leaving:
-                    hideCustomerOrder(i); // Hide the customer's order when they leave
-                    if (moveCustomer(i, spawnPosition))
-                    {
-                        customerLeave(i); // Remove the customer when they leave
-                    }
-                    break;
-                default:
-                    Debug.LogWarning("Unknown customer state: " + behavior.State);
-                    break;
-            }
-        }
-    }
-    //check if customer in position, if not spawn customer at position
 }

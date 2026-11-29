@@ -3,72 +3,89 @@ using UnityEngine.UI;
 
 public enum CustomerState
 {
-    Entering, 
-    Waiting,
+    EnteringOrderQueue,
+    WaitingToOrder,
+    MovingToPickupQueue,
+    WaitingForPickup,
     Leaving
 }
 
 public class CustomerBehavior : MonoBehaviour
 {
-    public CustomerAppearance appearance; // Appearance of the customer
-    private Image bodyImage; // Reference to the Image component of the customer's body
-    public CustomerMood mood; // Current mood of the customer
-    public float moodChangeTimer; // Timer to track mood change
-    private CustomerState state; // Current state of the customer
+    public CustomerAppearance appearance;
+    public CustomerMood mood;
+    public float moodChangeTimer;
 
-    public CustomerState State => state; // Public getter for the customer state
-    private RectTransform customerRectTransform; // Reference to the customer's RectTransform
+    private Image bodyImage;
+    private CustomerState state;
 
+    public CustomerState State => state;
+    public bool OrderAccepted { get; private set; }
     public int orderNumber;
     public int[] orderItems;
 
     public void Initialize(CustomerAppearance customerAppearance)
     {
         appearance = customerAppearance;
+        Transform body = transform.Find("Body");
+        bodyImage = body != null ? body.GetComponent<Image>() : null;
 
-        bodyImage = transform.Find("Body").GetComponent<Image>();
-        if (bodyImage != null)
-        {
-            bodyImage.sprite = appearance.defaultSprite; // Set the default sprite for the customer
-        }
+        if (bodyImage == null)
+            Debug.LogWarning("Body Image component not found on the customer GameObject.", this);
         else
-        {
-            Debug.LogWarning("Body Image component not found on the customer GameObject.");
-        }
+            bodyImage.sprite = appearance.defaultSprite;
 
-        mood = CustomerMood.Default; // Initialize with a default mood
-        state = CustomerState.Entering; // Initialize the customer state
-        customerRectTransform = GetComponent<RectTransform>(); // Get the RectTransform component
+        mood = CustomerMood.Default;
+        moodChangeTimer = 0f;
+        OrderAccepted = false;
+        state = CustomerState.EnteringOrderQueue;
     }
 
-    public void startWaiting()
+    public void ReachOrderQueuePosition()
     {
-        if (state != CustomerState.Entering)
-        {
-            Debug.LogWarning("Customer is not in the Entering state. Cannot start waiting.");
-            return;
-        }
+        if (state == CustomerState.EnteringOrderQueue)
+            state = CustomerState.WaitingToOrder;
+    }
 
-        state = CustomerState.Waiting; // Change the state to waiting
-        moodChangeTimer = 0f; // Reset the mood change timer
-        Debug.Log("Customer has started waiting. Mood change timer started.");
+    public bool TryAcceptOrder()
+    {
+        if (state != CustomerState.WaitingToOrder || OrderAccepted)
+            return false;
+
+        OrderAccepted = true;
+        moodChangeTimer = 0f;
+        state = CustomerState.MovingToPickupQueue;
+        return true;
+    }
+
+    public void ReachPickupQueuePosition()
+    {
+        if (state == CustomerState.MovingToPickupQueue)
+        {
+            moodChangeTimer = 0f;
+            state = CustomerState.WaitingForPickup;
+        }
+    }
+
+    public void StartLeaving()
+    {
+        state = CustomerState.Leaving;
     }
 
     public void ChangeMood()
     {
-        // Cycle through moods: Default -> Annoyed -> Angry -> Default
+        if (bodyImage == null)
+            return;
+
         switch (mood)
         {
             case CustomerMood.Default:
                 mood = CustomerMood.Annoyed;
-                bodyImage.sprite = appearance.annoyedSprite; // Change sprite to annoyed
+                bodyImage.sprite = appearance.annoyedSprite;
                 break;
             case CustomerMood.Annoyed:
                 mood = CustomerMood.Angry;
-                bodyImage.sprite = appearance.angrySprite; // Change sprite to angry
-                break;
-            default:
-                Debug.LogWarning("Invalid mood value: " + mood);
+                bodyImage.sprite = appearance.angrySprite;
                 break;
         }
     }
@@ -79,30 +96,18 @@ public class CustomerBehavior : MonoBehaviour
         orderItems = items;
     }
 
-    void Start()
+    private void Update()
     {
-        
-    }
+        if (state != CustomerState.WaitingToOrder && state != CustomerState.WaitingForPickup)
+            return;
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (state == CustomerState.Waiting)
-        {
-            // Increment the mood change timer only if the customer is waiting
-            moodChangeTimer += Time.deltaTime;
+        moodChangeTimer += Time.deltaTime;
 
-            // Check if it's time to change the mood
-            if (moodChangeTimer >= 30f && mood == CustomerMood.Default) // Change to annoyed after 10 seconds
-            {
-                ChangeMood();
-            } else if (moodChangeTimer >= 60f && mood == CustomerMood.Annoyed) // Change to angry after 20 seconds
-            {
-                ChangeMood();
-            } else if (moodChangeTimer >= 90f && mood == CustomerMood.Angry) // Reset to default after 30 seconds
-            {
-                state = CustomerState.Leaving; // Change state to leaving
-            }
-        }
+        if (moodChangeTimer >= 30f && mood == CustomerMood.Default)
+            ChangeMood();
+        else if (moodChangeTimer >= 60f && mood == CustomerMood.Annoyed)
+            ChangeMood();
+        else if (moodChangeTimer >= 90f && mood == CustomerMood.Angry)
+            StartLeaving();
     }
 }
