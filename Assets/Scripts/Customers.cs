@@ -34,6 +34,7 @@ public class Customers : MonoBehaviour
     public string[] foodNames;
     public float[] foodPrices;
     public TicketRail ticketRail;
+    [SerializeField] private MenuDatabase menuDatabase;
 
     private readonly Dictionary<int, GameObject> spawnedCustomers = new Dictionary<int, GameObject>();
     private readonly List<int> orderQueue = new List<int>();
@@ -68,12 +69,48 @@ public class Customers : MonoBehaviour
             return false;
         }
 
-        if (customerAppearances == null || customerAppearances.Length == 0 ||
-            foodSprites == null || foodSprites.Length == 0)
+        if (customerAppearances == null || customerAppearances.Length == 0)
         {
-            Debug.LogError("Customers needs at least one customer appearance and food sprite.", this);
+            Debug.LogError("Customers needs at least one customer appearance.", this);
             return false;
         }
+
+        if (menuDatabase == null || menuDatabase.unlockedRecipes == null ||
+            menuDatabase.unlockedRecipes.Count == 0)
+        {
+            Debug.LogError("Customers needs a MenuDatabase with at least one unlocked recipe.", this);
+            return false;
+        }
+
+        bool validMenu = true;
+        foreach (Recipe recipe in menuDatabase.unlockedRecipes)
+        {
+            if (recipe == null)
+            {
+                Debug.LogError("MenuDatabase contains an empty unlocked recipe entry.", menuDatabase);
+                validMenu = false;
+                continue;
+            }
+
+            if (string.IsNullOrWhiteSpace(recipe.displayName))
+            {
+                Debug.LogError("Orderable recipe '" + recipe.name + "' needs a display name.", recipe);
+                validMenu = false;
+            }
+            if (recipe.menuPrice <= 0f)
+            {
+                Debug.LogError("Orderable recipe '" + recipe.name + "' needs a menu price greater than zero.", recipe);
+                validMenu = false;
+            }
+            if (GetRecipeIcon(recipe) == null)
+            {
+                Debug.LogError("Orderable recipe '" + recipe.name + "' needs a ticket icon or list icon.", recipe);
+                validMenu = false;
+            }
+        }
+
+        if (!validMenu)
+            return false;
 
         if (orderFrontPoint == null || orderNextPoint == null ||
             pickupFrontPoint == null || pickupNextPoint == null ||
@@ -290,11 +327,22 @@ public class Customers : MonoBehaviour
                 return;
             }
 
-            int item1 = Random.Range(0, foodSprites.Length);
-            int item2 = Random.Range(0, foodSprites.Length);
-            foodImage1.sprite = foodSprites[item1];
-            foodImage2.sprite = foodSprites[item2];
-            behavior.SetOrder(nextOrderNumber++, new[] { item1, item2 });
+            Recipe[] orderRecipes =
+            {
+                menuDatabase.PickWeightedRecipe(0),
+                menuDatabase.PickWeightedRecipe(0)
+            };
+            if (orderRecipes[0] == null || orderRecipes[1] == null)
+            {
+                Debug.LogError("MenuDatabase could not choose recipes for the customer order.", menuDatabase);
+                return;
+            }
+
+            foodImage1.sprite = GetRecipeIcon(orderRecipes[0]);
+            foodImage2.sprite = GetRecipeIcon(orderRecipes[1]);
+            foodImage1.enabled = true;
+            foodImage2.enabled = true;
+            behavior.SetRecipeOrder(nextOrderNumber++, orderRecipes);
             SetupBubbleClick(customerId, bubbleTransform, behavior);
         }
 
@@ -330,7 +378,7 @@ public class Customers : MonoBehaviour
             return;
         }
 
-        if (!ticketRail.AddTicket(customerId, this, behavior))
+        if (!ticketRail.AddTicket(customerId, behavior))
             return;
 
         if (!behavior.TryAcceptOrder())
@@ -379,5 +427,10 @@ public class Customers : MonoBehaviour
         if (foodPrices != null && i >= 0 && i < foodPrices.Length)
             return foodPrices[i];
         return 5f;
+    }
+
+    private static Sprite GetRecipeIcon(Recipe recipe)
+    {
+        return recipe.ticketIcon != null ? recipe.ticketIcon : recipe.listIcon;
     }
 }

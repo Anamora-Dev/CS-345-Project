@@ -23,6 +23,7 @@ public class CustomerBehavior : MonoBehaviour
     public bool OrderAccepted { get; private set; }
     public int orderNumber;
     public int[] orderItems;
+    public Recipe[] orderRecipes;
 
     public void Initialize(CustomerAppearance customerAppearance)
     {
@@ -94,6 +95,12 @@ public class CustomerBehavior : MonoBehaviour
     {
         orderNumber = number;
         orderItems = items;
+    }
+
+    public void SetRecipeOrder(int number, Recipe[] recipes)
+    {
+        orderNumber = number;
+        orderRecipes = recipes;
     }
 
     private void Update()

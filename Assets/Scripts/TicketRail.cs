@@ -46,12 +46,12 @@ public class TicketRail : MonoBehaviour
         return tickets.ContainsKey(slot) && tickets[slot] != null;
     }
 
-    public bool AddTicket(int slot, Customers customers, CustomerBehavior customer)
+    public bool AddTicket(int slot, CustomerBehavior customer)
     {
         if (HasTicket(slot)) return true;
-        if (ticketPrefab == null || customers == null || customer == null)
+        if (ticketPrefab == null || customer == null)
         {
-            Debug.LogError("TicketRail needs a ticket prefab, Customers reference, and customer order.");
+            Debug.LogError("TicketRail needs a ticket prefab and customer order.");
             return false;
         }
 
@@ -62,7 +62,7 @@ public class TicketRail : MonoBehaviour
             return false;
         }
 
-        if (customer.orderItems == null || customer.orderItems.Length == 0)
+        if (customer.orderRecipes == null || customer.orderRecipes.Length == 0)
         {
             Debug.LogError($"Customer order #{customer.orderNumber:0000} has no items.");
             return false;
@@ -85,7 +85,7 @@ public class TicketRail : MonoBehaviour
         RectTransform ticketRect = ticket.transform as RectTransform;
         ticketView = ticket.GetComponent<TicketView>();
         if (ticketRect == null ||
-            !ticketView.SetupReceipt(customer.orderNumber, customers, customer.orderItems))
+            !ticketView.SetupRecipeReceipt(customer.orderNumber, customer.orderRecipes))
         {
             if (ticketRect == null)
                 Debug.LogError("TicketRail's ticket prefab must have a RectTransform.");

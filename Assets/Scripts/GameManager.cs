@@ -269,7 +269,7 @@ public class GameManager : MonoBehaviour
     void StartDayTimer()
     {
         CurrentDay = Mathf.Clamp(CurrentDay, 1, 60);
-        dayTimeRemaining = 10f;
+        dayTimeRemaining = 30f;
         dayTimerStarted = true;
         lastDisplayedSecond = -1;
         UpdateDayTimerText();

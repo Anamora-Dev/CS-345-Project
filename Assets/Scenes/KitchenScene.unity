@@ -7508,6 +7508,7 @@ MonoBehaviour:
   - 3.99
   - 8.99
   ticketRail: {fileID: 1340740535}
+  menuDatabase: {fileID: 11400000, guid: b832a883cdc20c54a96c27db968b171b, type: 2}
 --- !u!4 &920791678
 Transform:
   m_ObjectHideFlags: 0
