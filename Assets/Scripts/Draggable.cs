@@ -25,6 +25,7 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     public Vector3 HomePosition { get; set; }
     public Vector3 originalScale;
     public Collider2D Col => col;
+    public Vector2 LastDropScreenPosition { get; private set; }
 
     private void Awake()
     {
@@ -116,6 +117,8 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     public void OnEndDrag(PointerEventData eventData)
     {
         if (!isUI || !dragging) return;
+        if (eventData != null)
+            LastDropScreenPosition = eventData.position;
         FinishDrag();
     }
 

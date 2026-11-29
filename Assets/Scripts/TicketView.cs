@@ -40,6 +40,8 @@ public class TicketView : MonoBehaviour
     public int TicketNumber => currentOrder != null ? currentOrder.ticketNumber : -1;
     public bool IsExpired => currentOrder == null || currentOrder.isExpired;
     public float ElapsedSeconds => Time.time - startTime;
+    public IReadOnlyList<Recipe> OrderedRecipes =>
+        currentOrder != null ? currentOrder.recipes : null;
 
     private void Awake()
     {
@@ -140,6 +142,73 @@ public class TicketView : MonoBehaviour
         AddReceiptLine(null, "Subtotal", subtotal);
         AddReceiptLine(null, "Tax (5%)", tax);
         AddReceiptLine(null, "Total", total, true);
+
+        if (endCapPrefab != null)
+            Instantiate(endCapPrefab, body);
+
+        SetExpanded(true);
+        return true;
+    }
+
+    public bool SetupRecipeReceipt(int orderNumber, IReadOnlyList<Recipe> recipes)
+    {
+        if (recipes == null || recipes.Count == 0)
+        {
+            Debug.LogError("Cannot build a ticket receipt without recipe items.");
+            return false;
+        }
+
+        if (linePrefab == null || body == null)
+        {
+            Debug.LogError("TicketView needs a line prefab and body to display a ticket receipt.");
+            return false;
+        }
+
+        foreach (Recipe recipe in recipes)
+        {
+            if (recipe == null || string.IsNullOrWhiteSpace(recipe.displayName) ||
+                recipe.menuPrice <= 0f || (recipe.ticketIcon == null && recipe.listIcon == null))
+            {
+                Debug.LogError("Every ticket recipe needs a display name, positive menu price, and ticket or list icon.");
+                return false;
+            }
+        }
+
+        currentOrder = new CustomerOrder
+        {
+            ticketNumber = orderNumber,
+            recipes = new List<Recipe>(recipes)
+        };
+        currentOrder.EnsureStateArrays();
+        totalExpectedTime = 0f;
+        startTime = Time.time;
+        expiredTriggered = false;
+
+        if (ticketNumberText != null)
+        {
+            ticketNumberText.gameObject.SetActive(true);
+            ticketNumberText.text = $"#{orderNumber:0000}";
+        }
+        if (timerText != null) timerText.gameObject.SetActive(false);
+        if (itemCountText != null) itemCountText.gameObject.SetActive(false);
+
+        ClearBody();
+
+        float subtotal = 0f;
+        foreach (Recipe recipe in recipes)
+        {
+            subtotal += recipe.menuPrice;
+            AddReceiptLine(
+                recipe.ticketIcon != null ? recipe.ticketIcon : recipe.listIcon,
+                recipe.displayName,
+                recipe.menuPrice);
+        }
+
+        const float taxRate = 0.05f;
+        float tax = Mathf.Round(subtotal * taxRate * 100f) / 100f;
+        AddReceiptLine(null, "Subtotal", subtotal);
+        AddReceiptLine(null, "Tax (5%)", tax);
+        AddReceiptLine(null, "Total", subtotal + tax, true);
 
         if (endCapPrefab != null)
             Instantiate(endCapPrefab, body);
