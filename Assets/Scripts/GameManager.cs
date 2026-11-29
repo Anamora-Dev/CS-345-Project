@@ -1,5 +1,7 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public enum ServiceState
 {
@@ -21,12 +23,20 @@ public class GameManager : MonoBehaviour
 {
     public const string VanScene = "VanServiceScene";
     public const string KitchenScene = "KitchenScene";
+    public const string EndOfDayScene = "EndOfDayScene";
 
     public static GameManager Instance { get; private set; }
 
     [Header("Player")]
     public int Coins;
     public float TipMultiplier = 1f; // later: better truck = higher multiplier
+
+    [Header("Day")]
+    [Range(1, 60)] public int CurrentDay = 1;
+    public int DailyEarnings { get; private set; }
+    public int CustomersServed { get; private set; }
+    public float DailyRating => CustomersServed == 0 ? 0f : dailyStarTotal / (float)CustomersServed;
+    public bool IsDayEnding => dayEnding;
 
     [Header("Current order (read by the kitchen scene)")]
     public Order CurrentOrder;
@@ -37,6 +47,13 @@ public class GameManager : MonoBehaviour
     public bool FinishedCorrectDish;
     public float FinishedQuality; // 0..1
     public float FinishedTime;    // seconds
+
+    private TMP_Text dayTimerText;
+    private float dayTimeRemaining;
+    private bool dayTimerStarted;
+    private bool dayEnding;
+    private int dailyStarTotal;
+    private int lastDisplayedSecond = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Bootstrap()
@@ -57,12 +74,239 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void Update()
+    {
+        if (!dayTimerStarted || dayEnding)
+            return;
+
+        dayTimeRemaining = Mathf.Max(0f, dayTimeRemaining - Time.deltaTime);
+        UpdateDayTimerText();
+
+        if (dayTimeRemaining <= 0f)
+        {
+            dayEnding = true;
+            StartCoroutine(EndDayTransition());
+        }
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        dayTimerText = null;
+        if (scene.name == KitchenScene)
+        {
+            GameObject timerObject = GameObject.Find("DayTimerText");
+            if (timerObject == null)
+            {
+                Debug.LogError("KitchenScene needs an active DayTimerText object.", this);
+            }
+            else
+            {
+                dayTimerText = timerObject.GetComponent<TMP_Text>();
+                if (dayTimerText == null)
+                    Debug.LogError("DayTimerText needs a TextMeshPro text component.", timerObject);
+            }
+
+            if (!dayTimerStarted)
+                StartDayTimer();
+
+            UpdateDayTimerText();
+            return;
+        }
+
+        if (scene.name == EndOfDayScene)
+            ShowEndOfDaySummary();
+    }
+
+    void ShowEndOfDaySummary()
+    {
+        TMP_Text titleText = FindEndOfDayText("EndOfDayTitle");
+        TMP_Text dayText = FindEndOfDayText("DayNumberText");
+        TMP_Text earningsText = FindEndOfDayText("MoneyEarnedText");
+        TMP_Text ratingText = FindEndOfDayText("Rating Text", "RatingText");
+        TMP_Text customersText = FindEndOfDayText("CustomersServedText");
+
+        if (titleText != null)
+            titleText.text = CurrentDay >= 60 ? "GAME COMPLETE" : "END OF DAY";
+        if (dayText != null)
+            dayText.text = "Day " + CurrentDay;
+        if (earningsText != null)
+            earningsText.text = "Money Earned: $" + DailyEarnings;
+        if (ratingText != null)
+            ratingText.text = string.Format("Rating: {0:0.0} / 3", DailyRating);
+        if (customersText != null)
+            customersText.text = "Customers Served: " + CustomersServed;
+
+        GameObject buttonObject = FindSceneObject("Continue Button", "ContinueButton");
+        if (buttonObject == null)
+        {
+            Debug.LogError("EndOfDayScene needs a Continue Button.", this);
+        }
+        else
+        {
+            Button continueButton = buttonObject.GetComponent<Button>();
+            if (continueButton == null)
+            {
+                Debug.LogError("Continue Button needs a Button component.", buttonObject);
+            }
+            else
+            {
+                continueButton.onClick.AddListener(ContinueToNextDay);
+                TMP_Text buttonText = continueButton.GetComponentInChildren<TMP_Text>(true);
+                if (CurrentDay >= 60)
+                {
+                    continueButton.interactable = false;
+                    if (buttonText != null)
+                        buttonText.text = "60 Days Complete";
+                }
+                else if (buttonText != null)
+                {
+                    buttonText.text = "Continue";
+                }
+            }
+        }
+
+        ScreenFader fader = FindAnyObjectByType<ScreenFader>();
+        if (fader == null)
+        {
+            Debug.LogError("EndOfDayScene needs a ScreenFader.", this);
+            return;
+        }
+
+        CanvasGroup fadeGroup = fader.GetComponent<CanvasGroup>();
+        if (fadeGroup == null)
+        {
+            Debug.LogError("The EndOfDay ScreenFader needs a CanvasGroup.", fader);
+            return;
+        }
+
+        fadeGroup.alpha = 1f;
+        StartCoroutine(fader.FadeIn());
+    }
+
+    TMP_Text FindEndOfDayText(params string[] objectNames)
+    {
+        GameObject textObject = FindSceneObject(objectNames);
+        if (textObject == null)
+        {
+            Debug.LogError("EndOfDayScene is missing text object '" + objectNames[0] + "'.", this);
+            return null;
+        }
+
+        TMP_Text text = textObject.GetComponent<TMP_Text>();
+        if (text == null)
+            Debug.LogError(textObject.name + " needs a TextMeshPro component.", textObject);
+
+        return text;
+    }
+
+    GameObject FindSceneObject(params string[] objectNames)
+    {
+        foreach (string objectName in objectNames)
+        {
+            GameObject sceneObject = GameObject.Find(objectName);
+            if (sceneObject != null)
+                return sceneObject;
+        }
+
+        return null;
+    }
+
+    System.Collections.IEnumerator EndDayTransition()
+    {
+        ScreenFader fader = FindAnyObjectByType<ScreenFader>();
+        if (fader == null)
+        {
+            Debug.LogError("The current scene needs a ScreenFader to end the day.", this);
+        }
+        else
+        {
+            yield return fader.FadeOut();
+        }
+
+        SceneManager.LoadScene(EndOfDayScene);
+    }
+
 
     public void StartOrder(Order order)
     {
+        if (dayEnding)
+            return;
+
+        if (!dayTimerStarted)
+            StartDayTimer();
+
         CurrentOrder = order;
         OrderStartTime = Time.time;
         State = ServiceState.NewCustomer;
+    }
+
+    public static int GetDayDurationMinutes(int day)
+    {
+        int boundedDay = Mathf.Clamp(day, 1, 60);
+        return 5 + 2 * ((boundedDay - 1) / 10);
+    }
+
+    public void RecordDailyPayout(Payout payout)
+    {
+        if (dayEnding)
+            return;
+
+        DailyEarnings += payout.total;
+        CustomersServed++;
+        dailyStarTotal += payout.stars;
+    }
+
+    void StartDayTimer()
+    {
+        CurrentDay = Mathf.Clamp(CurrentDay, 1, 60);
+        dayTimeRemaining = 10f;
+        dayTimerStarted = true;
+        lastDisplayedSecond = -1;
+        UpdateDayTimerText();
+    }
+
+    void UpdateDayTimerText()
+    {
+        if (dayTimerText == null)
+            return;
+
+        int totalSeconds = Mathf.CeilToInt(dayTimeRemaining);
+        if (totalSeconds == lastDisplayedSecond)
+            return;
+
+        lastDisplayedSecond = totalSeconds;
+        dayTimerText.text = string.Format("{0:00}:{1:00}", totalSeconds / 60, totalSeconds % 60);
+    }
+
+    void ContinueToNextDay()
+    {
+        if (CurrentDay >= 60)
+            return;
+
+        CurrentDay++;
+        DailyEarnings = 0;
+        CustomersServed = 0;
+        dailyStarTotal = 0;
+        dayTimerStarted = false;
+        dayEnding = false;
+        dayTimeRemaining = 0f;
+        lastDisplayedSecond = -1;
+        CurrentOrder = null;
+        State = ServiceState.NewCustomer;
+        FinishedCorrectDish = false;
+        FinishedQuality = 0f;
+        FinishedTime = 0f;
+        SceneManager.LoadScene(VanScene);
     }
 
     public void ResetForNextCustomer()
@@ -73,6 +317,9 @@ public class GameManager : MonoBehaviour
 
     public void FinishOrder(string dishMade, float quality01 = 1f)
     {
+        if (dayEnding)
+            return;
+
         FinishedTime = Time.time - OrderStartTime;
         FinishedCorrectDish = CurrentOrder != null && dishMade == CurrentOrder.dishName;
         FinishedQuality = Mathf.Clamp01(quality01);
