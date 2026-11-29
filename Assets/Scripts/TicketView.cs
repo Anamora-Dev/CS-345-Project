@@ -40,6 +40,8 @@ public class TicketView : MonoBehaviour
     public int TicketNumber => currentOrder != null ? currentOrder.ticketNumber : -1;
     public bool IsExpired => currentOrder == null || currentOrder.isExpired;
     public float ElapsedSeconds => Time.time - startTime;
+    public IReadOnlyList<Recipe> OrderedRecipes =>
+        currentOrder != null ? currentOrder.recipes : null;
 
     private void Awake()
     {

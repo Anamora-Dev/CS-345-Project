@@ -21,6 +21,7 @@ public class CustomerBehavior : MonoBehaviour
 
     public CustomerState State => state;
     public bool OrderAccepted { get; private set; }
+    public bool? ServedOrderMatched { get; private set; }
     public int orderNumber;
     public int[] orderItems;
     public Recipe[] orderRecipes;
@@ -39,6 +40,7 @@ public class CustomerBehavior : MonoBehaviour
         mood = CustomerMood.Default;
         moodChangeTimer = 0f;
         OrderAccepted = false;
+        ServedOrderMatched = null;
         state = CustomerState.EnteringOrderQueue;
     }
 
@@ -71,6 +73,11 @@ public class CustomerBehavior : MonoBehaviour
     public void StartLeaving()
     {
         state = CustomerState.Leaving;
+    }
+
+    public void RecordServedOrder(bool matched)
+    {
+        ServedOrderMatched = matched;
     }
 
     public void ChangeMood()

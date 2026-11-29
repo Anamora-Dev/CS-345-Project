@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -33,7 +35,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Day")]
     [Range(1, 60)] public int CurrentDay = 1;
-    public int DailyEarnings { get; private set; }
+    public float DailyEarnings { get; private set; }
     public int CustomersServed { get; private set; }
     public float DailyRating => CustomersServed == 0 ? 0f : dailyStarTotal / (float)CustomersServed;
     public bool IsDayEnding => dayEnding;
@@ -49,6 +51,8 @@ public class GameManager : MonoBehaviour
     public float FinishedTime;    // seconds
 
     private TMP_Text dayTimerText;
+    private TMP_Text customersServedText;
+    private TMP_Text dailyEarningsText;
     private float dayTimeRemaining;
     private bool dayTimerStarted;
     private bool dayEnding;
@@ -102,6 +106,8 @@ public class GameManager : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         dayTimerText = null;
+        customersServedText = null;
+        dailyEarningsText = null;
         if (scene.name == KitchenScene)
         {
             GameObject timerObject = GameObject.Find("DayTimerText");
@@ -116,10 +122,15 @@ public class GameManager : MonoBehaviour
                     Debug.LogError("DayTimerText needs a TextMeshPro text component.", timerObject);
             }
 
+            customersServedText = FindKitchenHudText("CustomersServedText");
+            dailyEarningsText = FindKitchenHudText("MoneyEarnedText");
+            FindKitchenHudText("TipsText");
+
             if (!dayTimerStarted)
                 StartDayTimer();
 
             UpdateDayTimerText();
+            UpdateKitchenHud();
             return;
         }
 
@@ -140,7 +151,8 @@ public class GameManager : MonoBehaviour
         if (dayText != null)
             dayText.text = "Day " + CurrentDay;
         if (earningsText != null)
-            earningsText.text = "Money Earned: $" + DailyEarnings;
+            earningsText.text = "Money Earned: $" +
+                                DailyEarnings.ToString("0.00", CultureInfo.InvariantCulture);
         if (ratingText != null)
             ratingText.text = string.Format("Rating: {0:0.0} / 3", DailyRating);
         if (customersText != null)
@@ -209,6 +221,24 @@ public class GameManager : MonoBehaviour
         return text;
     }
 
+    TMP_Text FindKitchenHudText(string objectName)
+    {
+        GameObject textObject = GameObject.Find(objectName);
+        if (textObject == null)
+        {
+            Debug.LogError("KitchenScene is missing active text object '" + objectName + "'.", this);
+            return null;
+        }
+
+        TMP_Text text = textObject.GetComponent<TMP_Text>();
+        if (text == null)
+            Debug.LogError(objectName + " needs a TextMeshPro component.", textObject);
+        else
+            text.raycastTarget = false;
+
+        return text;
+    }
+
     GameObject FindSceneObject(params string[] objectNames)
     {
         foreach (string objectName in objectNames)
@@ -261,15 +291,60 @@ public class GameManager : MonoBehaviour
         if (dayEnding)
             return;
 
-        DailyEarnings += payout.total;
+        DailyEarnings = Mathf.Round((DailyEarnings + payout.total) * 100f) / 100f;
         CustomersServed++;
         dailyStarTotal += payout.stars;
+        UpdateKitchenHud();
+    }
+
+    public void RecordRecipeOrderServed(IReadOnlyList<Recipe> recipes, bool orderMatched)
+    {
+        if (dayEnding)
+            return;
+
+        CustomersServed++;
+
+        if (orderMatched)
+        {
+            if (recipes == null || recipes.Count == 0)
+            {
+                Debug.LogError("Cannot record earnings for a served order without recipes.", this);
+            }
+            else
+            {
+                float orderEarnings = 0f;
+                foreach (Recipe recipe in recipes)
+                {
+                    if (recipe == null || recipe.menuPrice < 0f)
+                    {
+                        Debug.LogError("Cannot record earnings for an order with an invalid recipe price.", this);
+                        orderEarnings = 0f;
+                        break;
+                    }
+
+                    orderEarnings += recipe.menuPrice;
+                }
+
+                DailyEarnings = Mathf.Round((DailyEarnings + orderEarnings) * 100f) / 100f;
+            }
+        }
+
+        UpdateKitchenHud();
+    }
+
+    void UpdateKitchenHud()
+    {
+        if (customersServedText != null)
+            customersServedText.text = "Served: " + CustomersServed;
+        if (dailyEarningsText != null)
+            dailyEarningsText.text = "Earnings: $" +
+                                     DailyEarnings.ToString("0.00", CultureInfo.InvariantCulture);
     }
 
     void StartDayTimer()
     {
         CurrentDay = Mathf.Clamp(CurrentDay, 1, 60);
-        dayTimeRemaining = 30f;
+        dayTimeRemaining = 200f;
         dayTimerStarted = true;
         lastDisplayedSecond = -1;
         UpdateDayTimerText();
@@ -294,7 +369,7 @@ public class GameManager : MonoBehaviour
             return;
 
         CurrentDay++;
-        DailyEarnings = 0;
+        DailyEarnings = 0f;
         CustomersServed = 0;
         dailyStarTotal = 0;
         dayTimerStarted = false;

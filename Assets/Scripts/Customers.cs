@@ -12,6 +12,8 @@ public enum CustomerMood
 
 public class Customers : MonoBehaviour
 {
+    public event System.Action<int, bool> OrderServed;
+
     [Header("Queue positions")]
     [SerializeField] private RectTransform orderFrontPoint;
     [SerializeField] private RectTransform orderNextPoint;
@@ -22,8 +24,13 @@ public class Customers : MonoBehaviour
 
     [Header("Arrival timing")]
     [SerializeField] private float firstCustomerDelay = 1f;
-    [SerializeField] private float minSpawnInterval = 8f;
-    [SerializeField] private float maxSpawnInterval = 12f;
+    [SerializeField] private float minSpawnInterval = 20f;
+    [SerializeField] private float maxSpawnInterval = 30f;
+
+    [Header("Daily customer progression")]
+    [SerializeField] private int startingCustomersPerDay = 3;
+    [SerializeField] private int customerIncreaseEveryDays = 2;
+    [SerializeField] private int maxCustomersPerDay = 12;
 
     public GameObject customer;
     public CustomerAppearance[] customerAppearances;
@@ -43,6 +50,8 @@ public class Customers : MonoBehaviour
 
     private int nextCustomerId = 1;
     private int nextOrderNumber = 1;
+    private int customersSpawnedToday;
+    private int dailyCustomerLimit;
     private Vector2 orderFrontPosition;
     private Vector2 orderSpacing;
     private Vector2 pickupFrontPosition;
@@ -58,7 +67,24 @@ public class Customers : MonoBehaviour
             return;
         }
 
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("Customers needs an active GameManager to determine the daily customer limit.", this);
+            enabled = false;
+            return;
+        }
+
+        dailyCustomerLimit = GetDailyCustomerLimit(GameManager.Instance.CurrentDay);
         StartCoroutine(SpawnCustomerCoroutine());
+    }
+
+    private int GetDailyCustomerLimit(int day)
+    {
+        int startingCount = Mathf.Max(1, startingCustomersPerDay);
+        int increaseEveryDays = Mathf.Max(1, customerIncreaseEveryDays);
+        int maximumCount = Mathf.Max(startingCount, maxCustomersPerDay);
+        int increases = Mathf.Max(0, day - 1) / increaseEveryDays;
+        return Mathf.Min(maximumCount, startingCount + increases);
     }
 
     private bool ValidateSetup()
@@ -151,18 +177,25 @@ public class Customers : MonoBehaviour
     private IEnumerator SpawnCustomerCoroutine()
     {
         yield return new WaitForSeconds(Mathf.Max(0f, firstCustomerDelay));
-        SpawnCustomer();
 
-        while (true)
+        while (customersSpawnedToday < dailyCustomerLimit)
         {
+            if (GameManager.Instance == null || GameManager.Instance.IsDayEnding)
+                yield break;
+
+            if (SpawnCustomer())
+                customersSpawnedToday++;
+
+            if (customersSpawnedToday >= dailyCustomerLimit)
+                yield break;
+
             float minimum = Mathf.Max(0.1f, minSpawnInterval);
             float maximum = Mathf.Max(minimum, maxSpawnInterval);
             yield return new WaitForSeconds(Random.Range(minimum, maximum));
-            SpawnCustomer();
         }
     }
 
-    private void SpawnCustomer()
+    private bool SpawnCustomer()
     {
         GameObject newCustomer = Instantiate(customer, gameArea, false);
         CustomerBehavior behavior = newCustomer.GetComponent<CustomerBehavior>();
@@ -172,7 +205,7 @@ public class Customers : MonoBehaviour
         {
             Debug.LogError("The customer prefab needs CustomerBehavior and RectTransform components.", this);
             Destroy(newCustomer);
-            return;
+            return false;
         }
 
         CustomerAppearance appearance = customerAppearances[Random.Range(0, customerAppearances.Length)];
@@ -180,7 +213,7 @@ public class Customers : MonoBehaviour
         {
             Debug.LogError("Customers contains an empty customer appearance entry.", this);
             Destroy(newCustomer);
-            return;
+            return false;
         }
 
         behavior.Initialize(appearance);
@@ -191,6 +224,7 @@ public class Customers : MonoBehaviour
         customerRect.localPosition = new Vector3(entrancePosition.x, entrancePosition.y, 0f);
         spawnedCustomers.Add(customerId, newCustomer);
         orderQueue.Add(customerId);
+        return true;
     }
 
     private void Update()
@@ -327,21 +361,25 @@ public class Customers : MonoBehaviour
                 return;
             }
 
-            Recipe[] orderRecipes =
+            int currentDay = GameManager.Instance.CurrentDay;
+            int itemCount = currentDay <= 5 ? 1 : Random.Range(1, 3);
+            Recipe[] orderRecipes = new Recipe[itemCount];
+            for (int i = 0; i < orderRecipes.Length; i++)
             {
-                menuDatabase.PickWeightedRecipe(0),
-                menuDatabase.PickWeightedRecipe(0)
-            };
-            if (orderRecipes[0] == null || orderRecipes[1] == null)
-            {
-                Debug.LogError("MenuDatabase could not choose recipes for the customer order.", menuDatabase);
-                return;
+                orderRecipes[i] = menuDatabase.PickWeightedRecipe(0);
+                if (orderRecipes[i] == null)
+                {
+                    Debug.LogError("MenuDatabase could not choose a recipe for the customer order.", menuDatabase);
+                    return;
+                }
             }
 
             foodImage1.sprite = GetRecipeIcon(orderRecipes[0]);
-            foodImage2.sprite = GetRecipeIcon(orderRecipes[1]);
+            foodImage2.sprite = orderRecipes.Length > 1 ? GetRecipeIcon(orderRecipes[1]) : null;
+            if (orderRecipes.Length == 1)
+                foodImage1.rectTransform.anchoredPosition = Vector2.zero;
             foodImage1.enabled = true;
-            foodImage2.enabled = true;
+            foodImage2.enabled = orderRecipes.Length > 1;
             behavior.SetRecipeOrder(nextOrderNumber++, orderRecipes);
             SetupBubbleClick(customerId, bubbleTransform, behavior);
         }
@@ -413,6 +451,24 @@ public class Customers : MonoBehaviour
         leavingCustomers.Remove(customerId);
         spawnedCustomers.Remove(customerId);
         Destroy(customerObject);
+    }
+
+    public bool TryServeOrder(int customerId, bool matched)
+    {
+        if (!TryGetCustomer(customerId, out _, out CustomerBehavior behavior))
+            return false;
+
+        if (!behavior.OrderAccepted || behavior.State == CustomerState.Leaving)
+            return false;
+
+        behavior.RecordServedOrder(matched);
+        behavior.StartLeaving();
+        if (GameManager.Instance == null)
+            Debug.LogError("Cannot record the served order because GameManager is unavailable.", this);
+        else
+            GameManager.Instance.RecordRecipeOrderServed(behavior.orderRecipes, matched);
+        OrderServed?.Invoke(customerId, matched);
+        return true;
     }
 
     public string GetFoodName(int i)
