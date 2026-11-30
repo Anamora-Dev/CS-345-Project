@@ -135,9 +135,14 @@ public class GameManager : MonoBehaviour
         }
 
         if (scene.name == EndOfDayScene)
-            ShowEndOfDaySummary();
+            //ShowEndOfDaySummary();
+            return;
     }
 
+    void EODReport()
+    {
+        //on start, shut tablet off
+    }
     void ShowEndOfDaySummary()
     {
         TMP_Text titleText = FindEndOfDayText("EndOfDayTitle");
