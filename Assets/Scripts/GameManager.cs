@@ -35,6 +35,8 @@ public class GameManager : MonoBehaviour
 
     [Header("Day")]
     [Range(1, 60)] public int CurrentDay = 1;
+    public float timeTook { get; private set; }
+    public float DailyTips { get; private set; }
     public float DailyEarnings { get; private set; }
     public int CustomersServed { get; private set; }
     public float DailyRating => CustomersServed == 0 ? 0f : dailyStarTotal / (float)CustomersServed;
@@ -103,6 +105,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    [System.Obsolete]
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         dayTimerText = null;
@@ -136,12 +139,22 @@ public class GameManager : MonoBehaviour
 
         if (scene.name == EndOfDayScene)
             //ShowEndOfDaySummary();
+            EODReport(timeTook, CustomersServed, dailyStarTotal, DailyTips, DailyEarnings);
             return;
     }
 
-    void EODReport()
+    [System.Obsolete]
+    void EODReport(float theTime, int customers, int rating, float tips, float earnings)
     {
         //on start, shut tablet off
+        EODTablet report = FindFirstObjectByType<EODTablet>();
+        if (report != null)
+        {
+            report.updateReport(timeTook, CustomersServed, dailyStarTotal, DailyTips, DailyEarnings);
+        } else
+        {
+            Debug.Log("Umm report is null?");
+        }
     }
     void ShowEndOfDaySummary()
     {
