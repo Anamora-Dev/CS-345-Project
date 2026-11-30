@@ -48,10 +48,8 @@ public class CustomerManager : MonoBehaviour
         return ticket;
     }
 
-    /// <summary>
     /// Call this when the player brings a cooked Recipe to a customer/ticket.
     /// Strikes through the first matching uncompleted item on that ticket.
-    /// </summary>
     public bool DeliverItemToTicket(int ticketNumber, Recipe deliveredRecipe)
     {
         if (!activeTickets.TryGetValue(ticketNumber, out var ticket) || ticket == null)

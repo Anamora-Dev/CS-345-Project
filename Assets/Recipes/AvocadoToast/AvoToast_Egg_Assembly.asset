@@ -12,6 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eab876b40d0d40848b2a1a78293d8960, type: 3}
   m_Name: AvoToast_Egg_Assembly
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  displayName: Avocado Toast
+  listIcon: {fileID: -2826739197363999186, guid: dac593d993de30b408884f124bb22b0d, type: 3}
+  guideLines: []
+  showAssemblyRow: 1
+  ticketIcon: {fileID: -2826739197363999186, guid: dac593d993de30b408884f124bb22b0d, type: 3}
+  ticketSpecs: []
+  expectedCookTime: 15
   steps:
   - ingredient: {fileID: 11400000, guid: 68b8c7dee81d8d84e9db773c1d8a8548, type: 2}
     visualAction: 0
@@ -20,6 +27,8 @@ MonoBehaviour:
     targetStepIndex: 0
     plateSprite: {fileID: 0}
     plateVisual: {fileID: 1730121934439601807, guid: 1e595321cb9cabe439c12b87f1bc3e9f, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName:
   - ingredient: {fileID: 11400000, guid: 0f57399a2680d2e4a93a834cd9c2d590, type: 2}
     visualAction: 2
     placementType: 0
@@ -27,6 +36,8 @@ MonoBehaviour:
     targetStepIndex: 0
     plateSprite: {fileID: 0}
     plateVisual: {fileID: 7139711421768109235, guid: 41030f2995455e644b5368c67ade13d4, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName:
   - ingredient: {fileID: 11400000, guid: 8fea97c679de7e343b03b15cf755c128, type: 2}
     visualAction: 2
     placementType: 0
@@ -34,5 +45,11 @@ MonoBehaviour:
     targetStepIndex: 1
     plateSprite: {fileID: 0}
     plateVisual: {fileID: 1294892925749745018, guid: 68519fb852d19194f85ac981e9d4b444, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName:
   cookTime: 0
   cookedOutput: {fileID: 0}
+  outputMode: 0
+  finishedVesselSprite: {fileID: 0}
+  servings: 4
+  menuPrice: 15.99

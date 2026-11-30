@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eab876b40d0d40848b2a1a78293d8960, type: 3}
   m_Name: GrilledCheeseAssembly
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
-  displayName: GrilledCheese
+  displayName: Grilled Cheese
   listIcon: {fileID: 6670836802878233787, guid: d2204dd5463fc684bad1483ac26c71b2, type: 3}
   guideLines:
   - icons:
@@ -41,3 +41,4 @@ MonoBehaviour:
   outputMode: 0
   finishedVesselSprite: {fileID: 0}
   servings: 4
+  menuPrice: 7.99

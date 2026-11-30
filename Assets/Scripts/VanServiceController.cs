@@ -52,6 +52,8 @@ public class VanServiceController : MonoBehaviour
     IEnumerator Start()
     {
         var gm = GameManager.Instance;
+        if (gm.IsDayEnding)
+            yield break;
 
         bubble.SetActive(false);
         continueButton.gameObject.SetActive(false);
@@ -73,12 +75,16 @@ public class VanServiceController : MonoBehaviour
             SetShopOpen(true);
             customerImage.transform.position = customerStop.position;
             yield return fader.FadeIn();
+            if (gm.IsDayEnding)
+                yield break;
             yield return ReturnFlow(gm);
         }
         else
         {
             SetShopOpen(false);
             yield return fader.FadeIn();
+            if (gm.IsDayEnding)
+                yield break;
             yield return NewCustomerFlow(gm);
         }
     }
@@ -103,24 +109,34 @@ public class VanServiceController : MonoBehaviour
         yield return Type(order.customerLine);
 
         yield return WaitForContinue("Take order");
+        if (gm.IsDayEnding)
+            yield break;
 
         gm.StartOrder(order);                       // timer starts now
         yield return fader.FadeOut();
+        if (gm.IsDayEnding)
+            yield break;
         SceneManager.LoadScene(GameManager.KitchenScene); // 5. go cook
     }
 
     IEnumerator ReturnFlow(GameManager gm)
     {
+        if (gm.IsDayEnding)
+            yield break;
+
         Payout p = gm.CalculatePayout();
 
         // 1. Customer reacts
         bubble.SetActive(true);
         yield return Type(p.reaction);
         yield return new WaitForSeconds(1.3f);
+        if (gm.IsDayEnding)
+            yield break;
         bubble.SetActive(false);
 
         // 2. Coins go up
         gm.Coins += p.total;
+        gm.RecordDailyPayout(p);
         UpdateCoinCounter();
         if (rewardText != null) StartCoroutine(FlashReward("+" + p.total));
 
@@ -140,6 +156,8 @@ public class VanServiceController : MonoBehaviour
 
         // 5. Next customer
         yield return fader.FadeOut();
+        if (gm.IsDayEnding)
+            yield break;
         SceneManager.LoadScene(GameManager.VanScene);
     }
 
