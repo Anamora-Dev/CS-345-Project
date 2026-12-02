@@ -18,7 +18,6 @@ public class CustomerBehavior : MonoBehaviour
 
     public CustomerOrder order;     // recipes + ticket number for this customer
     public bool ticketTaken;        // true once the player clicked the bubble
-    public CustomerState State; // Public getter for the customer state
     public Image bodyImage;
     private RectTransform customerRectTransform; // Reference to the customer's RectTransform
 
