@@ -20,6 +20,7 @@ public class CustomerBehavior : MonoBehaviour
     public bool ticketTaken;        // true once the player clicked the bubble
     public Image bodyImage;
     private RectTransform customerRectTransform; // Reference to the customer's RectTransform
+    private CustomerState state;
 
     public CustomerState State => state;
     public bool OrderAccepted { get; private set; }
