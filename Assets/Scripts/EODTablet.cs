@@ -69,6 +69,9 @@ public class EODTablet : MonoBehaviour
 
         TabletIntro.transform.localScale = targetScale;
     }
+    public void testReport(){
+        updateReport(120f, 50, 4, 25.5f, 100.75f);
+    }
 
     public void updateReport(float theTime, int customers, int rating, float tips, float earnings)
     {

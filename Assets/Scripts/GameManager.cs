@@ -105,7 +105,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    [System.Obsolete]
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         dayTimerText = null;
@@ -139,15 +138,13 @@ public class GameManager : MonoBehaviour
 
         if (scene.name == EndOfDayScene)
             //ShowEndOfDaySummary();
-            EODReport(timeTook, CustomersServed, dailyStarTotal, DailyTips, DailyEarnings);
-            return;
+            EODReport();
     }
 
-    [System.Obsolete]
-    void EODReport(float theTime, int customers, int rating, float tips, float earnings)
+    void EODReport()
     {
         //on start, shut tablet off
-        EODTablet report = FindFirstObjectByType<EODTablet>();
+        EODTablet report = FindAnyObjectByType<EODTablet>();
         if (report != null)
         {
             report.updateReport(timeTook, CustomersServed, dailyStarTotal, DailyTips, DailyEarnings);

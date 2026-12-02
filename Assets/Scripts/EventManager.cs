@@ -50,6 +50,22 @@ public class EventManager : MonoBehaviour
             // Display the current slide's image and dialogue
             storyImage.sprite = storySlides[currentSlideIndex].image;
             storyText.text = storySlides[currentSlideIndex].dialogue;
+            TMP_Text congrats = storyImage.transform.Find("Congrats").GetComponent<TMP_Text>();
+            TMP_Text letter = storyImage.transform.Find("Letter").GetComponent<TMP_Text>();
+            TMP_Text tuition = storyImage.transform.Find("Tuition").GetComponent<TMP_Text>();
+            
+            if (currentSlideIndex == 6 || currentSlideIndex == 7 || currentSlideIndex == 8)
+            {
+                congrats.gameObject.SetActive(true);
+                letter.gameObject.SetActive(true);
+                tuition.gameObject.SetActive(true);
+            } else
+            {
+                congrats.gameObject.SetActive(false);
+                letter.gameObject.SetActive(false);
+                tuition.gameObject.SetActive(false);
+            }
+
             currentSlideIndex++;
         }
         else
