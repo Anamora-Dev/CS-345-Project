@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8f5174a32f5563a44a2dba148057d35c
+guid: 503fd334b245dbb4d9fdf79d3d14918f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7742342989712926180
-    second: Ticket-Stabber-Receipt-Spike-5-51x2-68-Inches-Stainless-Steel-Receipt-Holder-Spike-Credit-Card-Check-Ticket-Spike-Heavy-Duty-Non-Slip-Base-Restaurant_713cd5b0-5c54-4636-957a-515c6ac5ff1a.5b01013878d40-1.png 1_0
+      213: -5835266436861148960
+    second: tip_jar_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,30 +98,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Ticket-Stabber-Receipt-Spike-5-51x2-68-Inches-Stainless-Steel-Receipt-Holder-Spike-Credit-Card-Check-Ticket-Spike-Heavy-Duty-Non-Slip-Base-Restaurant_713cd5b0-5c54-4636-957a-515c6ac5ff1a.5b01013878d40-1.png 1_0
+      name: tip_jar_0
       rect:
         serializedVersion: 2
-        x: 53
-        y: 2
-        width: 86
-        height: 188
+        x: 140
+        y: 82
+        width: 274
+        height: 402
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c1adce0521cad8490800000000000000
-      internalID: -7742342989712926180
+      spriteID: 0e0c12d9718f40fa0800000000000000
+      internalID: -5835266436861148960
       vertices: []
       indices: 
       edges: []
@@ -150,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Ticket-Stabber-Receipt-Spike-5-51x2-68-Inches-Stainless-Steel-Receipt-Holder-Spike-Credit-Card-Check-Ticket-Spike-Heavy-Duty-Non-Slip-Base-Restaurant_713cd5b0-5c54-4636-957a-515c6ac5ff1a.5b01013878d40-1.png 1_0: -7742342989712926180
+      tip_jar_0: -5835266436861148960
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

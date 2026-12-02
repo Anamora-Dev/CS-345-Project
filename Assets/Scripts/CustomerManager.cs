@@ -77,6 +77,8 @@ public class CustomerManager : MonoBehaviour
     public TicketView SpawnRandomCustomerOrder(int minItems = 1, int maxItems = 3)
         => SpawnTicket(CreateRandomOrder(minItems, maxItems));
 
+    /// Call this when the player brings a cooked Recipe to a customer/ticket.
+    /// Strikes through the first matching uncompleted item on that ticket.
     public bool DeliverItemToTicket(int ticketNumber, Recipe deliveredRecipe)
     {
         if (!activeTickets.TryGetValue(ticketNumber, out var ticket) || ticket == null)

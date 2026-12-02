@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f6e3293361d2ec4ca48c85507837e03, type: 3}
   m_Name: MenuDB
   m_EditorClassIdentifier: Assembly-CSharp::MenuDatabase
-  allRecipes: []
-  unlockedRecipes: []
+  allRecipes:
+  - {fileID: 11400000, guid: 0a6fa4be2fee0bd47a160c9d5d97041b, type: 2}
+  - {fileID: 11400000, guid: 3178e40b35bfb6c42b3b93f78fd17489, type: 2}
+  - {fileID: 11400000, guid: 2d5eaf1bb79cc364b9e2ee6c20ddbe87, type: 2}
+  unlockedRecipes:
+  - {fileID: 11400000, guid: 0a6fa4be2fee0bd47a160c9d5d97041b, type: 2}
+  - {fileID: 11400000, guid: 3178e40b35bfb6c42b3b93f78fd17489, type: 2}
+  - {fileID: 11400000, guid: 2d5eaf1bb79cc364b9e2ee6c20ddbe87, type: 2}
   locations: []

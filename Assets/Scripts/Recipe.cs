@@ -88,4 +88,8 @@ public class Recipe : ScriptableObject
     public Sprite finishedVesselSprite;
     [Tooltip("BecomeSpawner: how many scoops before the vessel is empty again. 0 = unlimited.")]
     public int servings = 4;
+
+    [Header("Customer Menu")]
+    [Min(0f)]
+    public float menuPrice;
 }
