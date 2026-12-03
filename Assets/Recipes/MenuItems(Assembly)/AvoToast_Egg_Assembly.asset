@@ -59,3 +59,4 @@ MonoBehaviour:
   outputMode: 0
   finishedVesselSprite: {fileID: 0}
   servings: 4
+  menuPrice: 9.99
