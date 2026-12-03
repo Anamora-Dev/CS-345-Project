@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: BLT_Assembly
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
   displayName: BLT
-  listIcon: {fileID: 0}
+  listIcon: {fileID: -2762030322189978350, guid: 02715ff9c7c492545973f3a293a7ab90, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: -2706398383695209022, guid: 46c98abb2dc5f4349948d543cbe9b526, type: 3}
+  ticketIcon: {fileID: -2762030322189978350, guid: 02715ff9c7c492545973f3a293a7ab90, type: 3}
   ticketSpecs: []
   expectedCookTime: 15
   steps:
@@ -87,5 +87,5 @@ MonoBehaviour:
   cookedOutput: {fileID: 0}
   outputMode: 0
   finishedVesselSprite: {fileID: 0}
-  servings: 4
+  servings: 0
   menuPrice: 17.99

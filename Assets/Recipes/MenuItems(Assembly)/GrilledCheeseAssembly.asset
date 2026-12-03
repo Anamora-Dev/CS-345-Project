@@ -36,9 +36,9 @@ MonoBehaviour:
     plateVisual: {fileID: 8284709918316092875, guid: 82748017fd6f56c4c9f03e6ad858530f, type: 3}
     overrideSortingLayer: 0
     sortingLayerName: 
-  cookTime: 3
+  cookTime: 0
   cookedOutput: {fileID: 0}
   outputMode: 0
   finishedVesselSprite: {fileID: 0}
-  servings: 4
+  servings: 0
   menuPrice: 7.99

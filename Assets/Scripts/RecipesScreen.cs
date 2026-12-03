@@ -70,6 +70,11 @@ public class RecipesApp : MonoBehaviour
 
     void AddRow(int stepNumber, string tool, Sprite[] sprites)
     {
+        if (guideRowPrefab == null)
+        {
+            Debug.LogError($"{name}: guideRowPrefab is not assigned on RecipesApp", this);
+            return;
+        }
         var row = Instantiate(guideRowPrefab, detailContent);
         row.Setup(stepNumber, tool, sprites);
     }
