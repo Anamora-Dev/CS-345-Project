@@ -7,7 +7,7 @@ public class CustomerManager : MonoBehaviour
 
     [SerializeField] private TicketView ticketPrefab;
     [SerializeField] private RectTransform ticketParent;
-    [SerializeField] private List<Recipe> menuPool = new();
+    [SerializeField] private List<MenuEntry> menuPool = new();
     [SerializeField] private int startingTicketNumber = 1;
 
     private readonly Dictionary<int, TicketView> activeTickets = new();
@@ -26,20 +26,20 @@ public class CustomerManager : MonoBehaviour
         if (menuPool == null || menuPool.Count == 0) return null;
 
         int count = Random.Range(Mathf.Max(1, minItems), Mathf.Max(minItems, maxItems) + 1);
-        var picked = new List<Recipe>(count);
+        var picked = new List<MenuEntry>(count);
         for (int i = 0; i < count; i++)
             picked.Add(menuPool[Random.Range(0, menuPool.Count)]);
 
         return CreateOrder(picked, customerName ?? $"Guest #{nextTicketNumber}");
     }
 
-    public CustomerOrder CreateOrder(List<Recipe> recipes, string customerName = "Guest")
+    public CustomerOrder CreateOrder(List<MenuEntry> items, string customerName = "Guest")
     {
         var order = new CustomerOrder
         {
             ticketNumber = nextTicketNumber++,
             customerName = customerName,
-            recipes = new List<Recipe>(recipes)
+            items = new List<MenuEntry>(items)
         };
         order.EnsureStateArrays();
         return order;
@@ -71,14 +71,15 @@ public class CustomerManager : MonoBehaviour
             ticketRect.position = world;
     }
 
-    public TicketView SpawnOrder(List<Recipe> recipes, string customerName = "Guest")
-        => SpawnTicket(CreateOrder(recipes, customerName));
+    public TicketView SpawnOrder(List<MenuEntry> items, string customerName = "Guest")
+        => SpawnTicket(CreateOrder(items, customerName));
 
     public TicketView SpawnRandomCustomerOrder(int minItems = 1, int maxItems = 3)
         => SpawnTicket(CreateRandomOrder(minItems, maxItems));
 
-    /// Call this when the player brings a cooked Recipe to a customer/ticket.
-    /// Strikes through the first matching uncompleted item on that ticket.
+    /// Call this when the player brings a finished plate/bowl to a ticket.
+    /// Pass the plate's completed Recipe (from its RecipeTracker.Completed);
+    /// the ticket matches it against each MenuEntry's recipe.
     public bool DeliverItemToTicket(int ticketNumber, Recipe deliveredRecipe)
     {
         if (!activeTickets.TryGetValue(ticketNumber, out var ticket) || ticket == null)

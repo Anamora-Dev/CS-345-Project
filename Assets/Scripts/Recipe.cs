@@ -1,33 +1,10 @@
 using UnityEngine;
 
+/// The step-by-step build for one container: a plate or bowl (assembly),
+/// or a pan or pot (cooking). Menu, ticket and Recipes app info lives on MenuEntry.
 [CreateAssetMenu(menuName = "Food/Recipe")]
 public class Recipe : ScriptableObject
 {
-
-    [Header("Recipes App")]
-    public string displayName;
-    public Sprite listIcon;               // finished dish, shown in the list
-
-    [System.Serializable]
-    public struct GuideLine
-    {
-        [Tooltip("Tool or station shown as text, e.g. Pan, Knife, Toaster")]
-        public string tool;
-        [Tooltip("Food sprites only, shown left to right")]
-        public Sprite[] icons;
-    }
-
-    [Tooltip("Prep rows shown above the assembly row")]
-    public GuideLine[] guideLines;
-    public bool showAssemblyRow = true;
-
-    [Header("Ticket")]
-    public Sprite ticketIcon;
-    [Tooltip("One line each on the ticket, e.g. Black / Oat milk")]
-    public string[] ticketSpecs;
-    [Tooltip("Expected cook/prep time in seconds for this item on a ticket.")]
-    public float expectedCookTime = 15f;
-    
     public enum VisualAction
     {
         AddLayer,
@@ -39,7 +16,7 @@ public class Recipe : ScriptableObject
     {
         DefaultAnchor,
         CustomSnapPoint,
-        ReplaceWholeSprite // Legacy value
+        ReplaceWholeSprite // Legacy: use VisualAction.ReplaceWholePlate instead
     }
 
     public enum OutputMode
@@ -78,18 +55,14 @@ public class Recipe : ScriptableObject
     [Header("Recipe Steps")]
     public Step[] steps;
 
-    [Header("Cooking")]
+    [Header("Cooking (pans and pots only; leave Cooked Output empty for plates and bowls)")]
     public float cookTime = 3f;
     public Ingredient cookedOutput;
-
-    [Header("Output (vessels only)")]
     public OutputMode outputMode;
     [Tooltip("Optional: the vessel's sprite once cooking is done (e.g. a pot full of soup).")]
     public Sprite finishedVesselSprite;
     [Tooltip("BecomeSpawner: how many scoops before the vessel is empty again. 0 = unlimited.")]
     public int servings = 4;
 
-    [Header("Customer Menu")]
-    [Min(0f)]
-    public float menuPrice;
+    public bool IsCooked => cookedOutput != null;
 }

@@ -79,7 +79,7 @@ public class TicketRail : MonoBehaviour
             return false;
         }
 
-        if (customer.orderRecipes == null || customer.orderRecipes.Length == 0)
+        if (customer.orderEntries == null || customer.orderEntries.Length == 0)
         {
             Debug.LogError($"Customer order #{customer.orderNumber:0000} has no items.");
             return false;
@@ -102,7 +102,7 @@ public class TicketRail : MonoBehaviour
         RectTransform ticketRect = ticket.transform as RectTransform;
         ticketView = ticket.GetComponent<TicketView>();
         if (ticketRect == null ||
-            !ticketView.SetupRecipeReceipt(customer.orderNumber, customer.orderRecipes))
+            !ticketView.SetupRecipeReceipt(customer.orderNumber, customer.orderEntries))
         {
             if (ticketRect == null)
                 Debug.LogError("TicketRail's ticket prefab must have a RectTransform.");
@@ -180,7 +180,7 @@ public class TicketRail : MonoBehaviour
             List<Dish> dishes = FindCompletedDishes(dropZone, worldPoint, out bool droppedOnFood);
             if (droppedOnFood)
             {
-                bool orderMatched = OrdersMatch(ticket.OrderedRecipes, dishes);
+                bool orderMatched = OrdersMatch(ticket.OrderedItems, dishes);
                 if (customers != null && customers.TryServeOrder(customerId, orderMatched))
                 {
                     foreach (Dish dish in dishes)
@@ -264,22 +264,23 @@ public class TicketRail : MonoBehaviour
         return dishes;
     }
 
-    private static bool OrdersMatch(IReadOnlyList<Recipe> orderedRecipes, List<Dish> dishes)
+    // Each served dish must match one ordered item's plate/bowl recipe, with nothing left over.
+    private static bool OrdersMatch(IReadOnlyList<MenuEntry> orderedItems, List<Dish> dishes)
     {
-        if (orderedRecipes == null || orderedRecipes.Count != dishes.Count)
+        if (orderedItems == null || orderedItems.Count != dishes.Count)
             return false;
 
-        List<Recipe> unmatchedRecipes = new List<Recipe>(orderedRecipes);
+        List<MenuEntry> unmatched = new List<MenuEntry>(orderedItems);
         foreach (Dish dish in dishes)
         {
-            int matchIndex = unmatchedRecipes.FindIndex(recipe => recipe == dish.CompletedRecipe);
+            int matchIndex = unmatched.FindIndex(entry => entry != null && entry.recipe == dish.CompletedRecipe);
             if (matchIndex < 0)
                 return false;
 
-            unmatchedRecipes.RemoveAt(matchIndex);
+            unmatched.RemoveAt(matchIndex);
         }
 
-        return unmatchedRecipes.Count == 0;
+        return unmatched.Count == 0;
     }
 
     private static void PositionTicketAtPin(RectTransform ticket, RectTransform pin)

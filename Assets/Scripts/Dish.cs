@@ -42,6 +42,7 @@ public abstract class Dish : MonoBehaviour, IDropTarget
             baseRenderer.sprite = sprite;
     }
 
+    /// Returning true tells the Ingredient it was used up; the Ingredient destroys itself.
     public bool TryAccept(Ingredient item)
     {
         if (completed || item == null || item.data == null)
@@ -52,7 +53,6 @@ public abstract class Dish : MonoBehaviour, IDropTarget
 
         visuals.Apply(recipe.steps[stepIndex], stepIndex);
 
-        // The ingredient has been accepted.
         if (tracker.IsComplete(recipe))
         {
             completed = true;
@@ -60,7 +60,6 @@ public abstract class Dish : MonoBehaviour, IDropTarget
             OnRecipeComplete(recipe);
         }
 
-        Destroy(item.gameObject);
         return true;
     }
 

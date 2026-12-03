@@ -5,11 +5,6 @@ public class Ingredient : MonoBehaviour
 {
     public IngredientData data;
     [SerializeField] bool debugLogs;
-    [Header("Baked Visual Swap")]
-    [SerializeField] Sprite cookedSprite; // Drag your 'food1' sprite here
-
-    SpriteRenderer sr;
-
 
     /// Set by Spawner: a rejected copy is thrown away instead of returning to where it spawned.
     [HideInInspector] public bool discardIfRejected;
@@ -33,15 +28,20 @@ public class Ingredient : MonoBehaviour
             var target = hit.GetComponentInParent<IDropTarget>();
             if (target == null) continue;
 
+            // Reset per target, so a target that asks to keep the item and then
+            // rejects it can't leak that request into the next target.
+            keepAfterAccept = false;
+
             if (target.TryAccept(this))
             {
-                if (keepAfterAccept) keepAfterAccept = false;
-                else Destroy(gameObject);
+                if (!keepAfterAccept) Destroy(gameObject);
+                keepAfterAccept = false;
                 return;
             }
             if (debugLogs) Debug.Log($"[Ingredient] {hit.name} rejected {name}");
         }
 
+        keepAfterAccept = false;
         Reject();
     }
 

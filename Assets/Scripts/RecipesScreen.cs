@@ -21,6 +21,12 @@ public class RecipesApp : MonoBehaviour
 
     void OnEnable()
     {
+        if (RecipeBook.Instance == null)
+        {
+            Debug.LogError($"{name}: no RecipeBook found. Add one to the first scene that loads.", this);
+            return;
+        }
+
         RecipeBook.Instance.OnChanged += BuildList;
         ShowList();
     }
@@ -41,28 +47,29 @@ public class RecipesApp : MonoBehaviour
     void BuildList()
     {
         Clear(listContent);
-        foreach (var r in RecipeBook.Instance.allRecipes)
+        foreach (var entry in RecipeBook.Instance.All)
         {
+            if (entry == null) continue;
             var row = Instantiate(rowPrefab, listContent);
-            row.Init(r, RecipeBook.Instance.IsUnlocked(r), ShowDetail);
+            row.Init(entry, RecipeBook.Instance.IsUnlocked(entry), ShowDetail);
         }
     }
 
-    void ShowDetail(Recipe recipe)
+    void ShowDetail(MenuEntry entry)
     {
         listView.SetActive(false);
         detailView.SetActive(true);
-        titleText.text = recipe.displayName;
+        titleText.text = entry.displayName;
         Clear(detailContent);
 
         int stepNum = 1;
 
-        if (recipe.guideLines != null)
-            foreach (var line in recipe.guideLines)
+        if (entry.guideLines != null)
+            foreach (var line in entry.guideLines)
                 AddRow(stepNum++, line.tool, line.icons);
 
-        if (recipe.showAssemblyRow)
-            AddRow(stepNum++, "Assemble", GetAssemblyStack(recipe).ToArray());
+        if (entry.showAssemblyRow && entry.recipe != null)
+            AddRow(stepNum++, "Assemble", GetAssemblyStack(entry.recipe).ToArray());
 
         LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)detailContent);
         if (detailScroll != null) detailScroll.verticalNormalizedPosition = 1f; // scroll to top
@@ -79,9 +86,11 @@ public class RecipesApp : MonoBehaviour
         row.Setup(stepNumber, tool, sprites);
     }
 
+    // Replays the plate/bowl recipe's visual steps to get the final layers, bottom to top.
     List<Sprite> GetAssemblyStack(Recipe recipe)
     {
         var stack = new List<(int step, Sprite sprite)>();
+        if (recipe.steps == null) return new List<Sprite>();
 
         for (int i = 0; i < recipe.steps.Length; i++)
         {
@@ -94,7 +103,11 @@ public class RecipesApp : MonoBehaviour
             }
             if (s == null) continue;
 
-            switch (step.visualAction)
+            var action = step.visualAction;
+            if (step.placementType == Recipe.StepPlacementType.ReplaceWholeSprite)
+                action = Recipe.VisualAction.ReplaceWholePlate;   // same legacy rule as StepVisualizer
+
+            switch (action)
             {
                 case Recipe.VisualAction.AddLayer:
                     stack.Add((i, s));

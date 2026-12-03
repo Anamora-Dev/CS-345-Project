@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
+  m_Name: TomatoSoup_Menu
+  m_EditorClassIdentifier: Assembly-CSharp::MenuItem
+  recipe: {fileID: 11400000, guid: 9617683ef981b3843a48ebf59d71574a, type: 2}
+  displayName: Tomato Soup
+  listIcon: {fileID: -3542334507267592036, guid: 2e3959fd9330e1442b867b6906d9de7e, type: 3}
+  guideLines: []
+  showAssemblyRow: 1
+  ticketIcon: {fileID: -3542334507267592036, guid: 2e3959fd9330e1442b867b6906d9de7e, type: 3}
+  ticketSpecs: []
+  expectedPrepTime: 10
+  menuPrice: 7.99

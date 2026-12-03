@@ -9,13 +9,13 @@ public class RecipeRow : MonoBehaviour
     public TMP_Text label;
     public CanvasGroup group;   // add a CanvasGroup to the prefab root
 
-    public void Init(Recipe recipe, bool unlocked, Action<Recipe> onClick)
+    public void Init(MenuEntry entry, bool unlocked, Action<MenuEntry> onClick)
     {
         if (group == null) group = GetComponent<CanvasGroup>();
-        if (recipe == null) return;
+        if (entry == null) return;
 
-        label.text = recipe.displayName;
-        icon.sprite = recipe.listIcon;
+        label.text = entry.displayName;
+        icon.sprite = entry.listIcon;
         icon.color = unlocked ? Color.white : Color.black;
 
         var button = GetComponent<Button>();
@@ -24,7 +24,7 @@ public class RecipeRow : MonoBehaviour
             button.interactable = unlocked;
             button.onClick.RemoveAllListeners();
             if (onClick != null)
-                button.onClick.AddListener(() => onClick(recipe));
+                button.onClick.AddListener(() => onClick(entry));
         }
 
         if (group != null)

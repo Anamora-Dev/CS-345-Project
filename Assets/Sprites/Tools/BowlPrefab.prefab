@@ -129,7 +129,8 @@ MonoBehaviour:
   baseRenderer: {fileID: 7027298781941019837}
   foodRenderer: {fileID: 3744888280852677806}
   foodAnchor: {fileID: 4222912871570510796}
-  knownRecipes: []
+  knownRecipes:
+  - {fileID: 11400000, guid: 9617683ef981b3843a48ebf59d71574a, type: 2}
   customSnapPoints: []
   orderPerStep: 10
 --- !u!114 &2296834988903614607
