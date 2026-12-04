@@ -10,6 +10,7 @@ public class EODTablet : MonoBehaviour
     [SerializeField] Image TabletOff;
     [SerializeField] GameObject TabletOn;
     [SerializeField] GameObject TabletIntro;
+    [SerializeField] RectTransform Tablet;
     private AudioSource source;
     public AudioClip powerOn, celebrate;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -19,6 +20,7 @@ public class EODTablet : MonoBehaviour
         TabletOn.SetActive(false);
         TabletIntro.SetActive(false);
         source = GetComponent<AudioSource>();
+        Tablet.anchoredPosition = new Vector2(52f, -1000f);
         StartCoroutine(StartShow());
     }
 
@@ -30,6 +32,8 @@ public class EODTablet : MonoBehaviour
 
     IEnumerator StartShow()
     {
+        yield return StartCoroutine(SlideTablet(new Vector2(52f, -72f), 0.75f));
+
         source.PlayOneShot(powerOn);
         yield return StartCoroutine(IntroFade()); //tablet fades on
 
@@ -37,7 +41,7 @@ public class EODTablet : MonoBehaviour
         TabletIntro.transform.localScale = new Vector3(0.04943876f, 0.04943876f, 0.04943876f);
         TabletIntro.SetActive(true);
 
-        yield return StartCoroutine(SmallToBig(new Vector3(0.59929f, 0.59929f, 0.59929f), 1.5f));
+        yield return StartCoroutine(SmallToBig(new Vector3(0.59929f, 0.59929f, 0.59929f), 1f));
 
         yield return new WaitForSecondsRealtime(1f);
         TabletIntro.SetActive(false);
@@ -46,9 +50,24 @@ public class EODTablet : MonoBehaviour
 
     private IEnumerator IntroFade()
     {
-        TabletOff.CrossFadeAlpha(0f, 1.5f, true);
-        yield return new WaitForSecondsRealtime(1.5f);
+        TabletOff.CrossFadeAlpha(0f, 1f, true);
+        yield return new WaitForSecondsRealtime(1f);
         TabletOff.gameObject.SetActive(false);
+    }
+
+    private IEnumerator SlideTablet(Vector2 targetPosition, float duration)
+    {
+        Vector2 startPosition = Tablet.anchoredPosition;
+        float time = 0f;
+
+        while (time < duration)
+        {
+            Tablet.anchoredPosition = Vector2.Lerp(startPosition, targetPosition, Mathf.SmoothStep(0f, 1f, time / duration));
+            time += Time.deltaTime;
+            yield return null;
+        }
+
+        Tablet.anchoredPosition = targetPosition;
     }
 
     private IEnumerator SmallToBig(Vector3 targetScale, float duration)
@@ -69,27 +88,50 @@ public class EODTablet : MonoBehaviour
 
         TabletIntro.transform.localScale = targetScale;
     }
-    public void testReport(){
-        updateReport(120f, 50, 4, 25.5f, 100.75f);
+    
+    private IEnumerator nextDay()
+    {
+        source.PlayOneShot(powerOn);
+        TabletOff.gameObject.SetActive(true);
+        TabletOff.CrossFadeAlpha(1f, 1f, true); 
+
+        yield return new WaitForSecondsRealtime(1f);
+
+        TabletOn.SetActive(false);
+
+        yield return StartCoroutine(SlideTablet(new Vector2(52f, -1000f), 0.75f));
+
+        GameManager gameManager = FindAnyObjectByType<GameManager>();
+        if (gameManager != null)
+        {
+            gameManager.ContinueToNextDay();
+        }
     }
 
-    public void updateReport(float theTime, int customers, int rating, float tips, float earnings)
+    public void nextDayButton()
+    {
+        StartCoroutine(nextDay());
+    }
+    public void testReport(){
+        Debug.Log("Testing report update");
+        updateReport(120f, 50, 4, 25.5f, 100.75f, 5);
+        Debug.Log("Report updated");
+    }
+
+    public void updateReport(float theTime, int customers, int rating, float tips, float earnings, int day)
     {
         TMP_Text timeTook = TabletOn.transform.Find("Time").GetComponent<TMP_Text>();
         TMP_Text customersServed = TabletOn.transform.Find("Customers").GetComponent<TMP_Text>();
         TMP_Text dailyRating = TabletOn.transform.Find("Rating").GetComponent<TMP_Text>();
         TMP_Text dailyTips = TabletOn.transform.Find("Tips").GetComponent<TMP_Text>();
         TMP_Text dailyEarnings = TabletOn.transform.Find("Total").GetComponent<TMP_Text>();
+        TMP_Text complete = TabletIntro.transform.Find("DayTxt").GetComponent<TMP_Text>();
 
-        timeTook.text = "Time Completed: " + theTime;
-        Debug.Log("Time: "+ theTime);
+        timeTook.text = "Time Completed: " + string.Format("{0:00}:{1:00}", Mathf.FloorToInt(theTime / 60), Mathf.FloorToInt(theTime % 60));
         customersServed.text = "Customers Served: " + customers;
-        Debug.Log("Customers Served: " + customers);
         dailyRating.text = "Average Rating: " + rating +" stars";
-        Debug.Log("Average Rating: " + rating);
         dailyTips.text = "Tips Received: $" + tips;
-        Debug.Log("Tips Received: " + tips);
         dailyEarnings.text = "Money Earned: $" + earnings;
-        Debug.Log("Money Earned: " + earnings);
+        complete.text = "Day " + day + " Complete!";
     }
 }

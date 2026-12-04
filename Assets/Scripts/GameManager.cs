@@ -101,6 +101,7 @@ public class GameManager : MonoBehaviour
         if (dayTimeRemaining <= 0f)
         {
             dayEnding = true;
+            timeCompleted();
             StartCoroutine(EndDayTransition());
         }
     }
@@ -147,7 +148,7 @@ public class GameManager : MonoBehaviour
         EODTablet report = FindAnyObjectByType<EODTablet>();
         if (report != null)
         {
-            report.updateReport(timeTook, CustomersServed, dailyStarTotal, DailyTips, DailyEarnings);
+            report.updateReport(timeTook, CustomersServed, dailyStarTotal, DailyTips, DailyEarnings, CurrentDay);
         } else
         {
             Debug.Log("Umm report is null?");
@@ -378,7 +379,12 @@ public class GameManager : MonoBehaviour
         dayTimerText.text = string.Format("{0:00}:{1:00}", totalSeconds / 60, totalSeconds % 60);
     }
 
-    void ContinueToNextDay()
+    void timeCompleted()
+    {
+        timeTook = Mathf.Round((200f - dayTimeRemaining) * 100f) / 100f;
+    }
+
+    public void ContinueToNextDay()
     {
         if (CurrentDay >= 60)
             return;

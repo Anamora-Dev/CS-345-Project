@@ -7,7 +7,8 @@ using System.Collections;
 public class EventManager : MonoBehaviour
 {
     [SerializeField] private GameObject mainMenu;
-    [SerializeField] private GameObject vanPanel;
+    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioClip storyMusic;
     [SerializeField] private ScreenFader fader;
     [System.Serializable] public class StorySlide
     { 
@@ -31,7 +32,6 @@ public class EventManager : MonoBehaviour
         // Show the main menu on start up of the game
         mainMenu.SetActive(true);
         storyPanel.SetActive(false);
-        vanPanel.SetActive(false);
         currentSlideIndex = 0;
     }
 
@@ -39,6 +39,8 @@ public class EventManager : MonoBehaviour
     {
         // Hide the main menu and start the game when you press Start
         mainMenu.SetActive(false);
+        musicSource.clip = storyMusic;
+        musicSource.Play();
         storyPanel.SetActive(true);
         ShowNextSlide();
     }
@@ -71,18 +73,24 @@ public class EventManager : MonoBehaviour
         else
         {
             // All slides have been shown, start the game?
-            if (!leavingIntro)
+            /*if (!leavingIntro)
             {
                 StartCoroutine(GoToVanScene());
-            }
+            }*/
+            StartCoroutine(GoToVanScene());
         }
     }
 
     IEnumerator GoToVanScene()                                   
     {
-        leavingIntro = true;                 
+        //leavingIntro = true;                 
         if (fader != null) yield return fader.FadeOut();
         SceneManager.LoadScene("VanServiceScene");
+    }
+
+    public void skipStory()
+    {
+        StartCoroutine(GoToVanScene());
     }
 
     public void QuitGame()
