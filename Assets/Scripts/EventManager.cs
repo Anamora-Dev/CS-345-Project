@@ -24,7 +24,6 @@ public class EventManager : MonoBehaviour
     public TMP_Text storyText;
     public StorySlide[] storySlides;
     private int currentSlideIndex = 0;
-    private bool leavingIntro = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -73,17 +72,12 @@ public class EventManager : MonoBehaviour
         else
         {
             // All slides have been shown, start the game?
-            /*if (!leavingIntro)
-            {
-                StartCoroutine(GoToVanScene());
-            }*/
             StartCoroutine(GoToVanScene());
         }
     }
 
     IEnumerator GoToVanScene()                                   
     {
-        //leavingIntro = true;                 
         if (fader != null) yield return fader.FadeOut();
         SceneManager.LoadScene("VanServiceScene");
     }
