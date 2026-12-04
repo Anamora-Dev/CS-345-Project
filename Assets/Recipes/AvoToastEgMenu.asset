@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
+  m_Name: AvoToastEgMenu
+  m_EditorClassIdentifier: Assembly-CSharp::MenuItem
+  recipe: {fileID: 11400000, guid: 0a6fa4be2fee0bd47a160c9d5d97041b, type: 2}
+  displayName: 'Avocado Toast [egg]'
+  listIcon: {fileID: -5005974244806611192, guid: dbbc9cf9e63ad6a4d9aae43df48b0e12, type: 3}
+  guideLines:
+  - tool: Toaster
+    icons:
+    - {fileID: -6034732276408302939, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+  - tool: Knife
+    icons:
+    - {fileID: 6468377095134902092, guid: a67c06e99ad76614280bcc9df2a02309, type: 3}
+  - tool: Pan
+    icons:
+    - {fileID: 2496665120342024263, guid: 7a77ec967389a0244a54e9e7328b4baf, type: 3}
+  - tool: 
+    icons:
+    - {fileID: 1560949132901046597, guid: 4deb8d3e949cd674eaa3a6f020a9f916, type: 3}
+    - {fileID: -2706398383695209022, guid: 46c98abb2dc5f4349948d543cbe9b526, type: 3}
+    - {fileID: -2496040466669729985, guid: 9f084ea6887e70a4da1f3d0289be2fce, type: 3}
+    - {fileID: 1864662434203819334, guid: 0b2eb276a83203246a739eaf8983a7ca, type: 3}
+  showAssemblyRow: 1
+  ticketIcon: {fileID: -5005974244806611192, guid: dbbc9cf9e63ad6a4d9aae43df48b0e12, type: 3}
+  ticketSpecs:
+  - Egg
+  expectedPrepTime: 15
+  menuPrice: 9.99

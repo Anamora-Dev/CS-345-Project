@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e439c247c3480884f9d0d6e8f3703ca7
+guid: a505cbf9921d7b84f8a9695e7863411f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6543552402118267609
-    second: Ticket-Reciept-Holder-On-Counter2_0
+      213: -4740251911841682349
+    second: c15ddf9b-d253-452e-9fc0-a9791db36461-1.png (1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,17 +98,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Ticket-Reciept-Holder-On-Counter2_0
+      name: c15ddf9b-d253-452e-9fc0-a9791db36461-1.png (1)_0
       rect:
         serializedVersion: 2
-        x: 53
+        x: 2
         y: 2
-        width: 86
-        height: 188
+        width: 764
+        height: 376
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9d2d9619d3e5fca50800000000000000
-      internalID: 6543552402118267609
+      spriteID: 35c6fc8400e373eb0800000000000000
+      internalID: -4740251911841682349
       vertices: []
       indices: 
       edges: []
@@ -137,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Ticket-Reciept-Holder-On-Counter2_0: 6543552402118267609
+      c15ddf9b-d253-452e-9fc0-a9791db36461-1.png (1)_0: -4740251911841682349
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

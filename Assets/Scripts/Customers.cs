@@ -41,7 +41,6 @@ public class Customers : MonoBehaviour
     public string[] foodNames;
     public float[] foodPrices;
     public TicketRail ticketRail;
-    [SerializeField] private MenuDatabase menuDatabase;
 
     private readonly Dictionary<int, GameObject> spawnedCustomers = new Dictionary<int, GameObject>();
     private readonly List<int> orderQueue = new List<int>();
@@ -101,36 +100,41 @@ public class Customers : MonoBehaviour
             return false;
         }
 
-        if (menuDatabase == null || menuDatabase.unlockedRecipes == null ||
-            menuDatabase.unlockedRecipes.Count == 0)
+        RecipeBook book = RecipeBook.Instance;
+        if (book == null || book.Database == null || book.UnlockedCount == 0)
         {
-            Debug.LogError("Customers needs a MenuDatabase with at least one unlocked recipe.", this);
+            Debug.LogError("Customers needs a RecipeBook in the scene with a MenuDatabase and at least one unlocked item.", this);
             return false;
         }
 
         bool validMenu = true;
-        foreach (Recipe recipe in menuDatabase.unlockedRecipes)
+        foreach (MenuEntry entry in book.All)
         {
-            if (recipe == null)
+            if (entry == null)
             {
-                Debug.LogError("MenuDatabase contains an empty unlocked recipe entry.", menuDatabase);
+                Debug.LogError("MenuDatabase contains an empty menu entry.", book.Database);
                 validMenu = false;
                 continue;
             }
 
-            if (string.IsNullOrWhiteSpace(recipe.displayName))
+            if (entry.recipe == null)
             {
-                Debug.LogError("Orderable recipe '" + recipe.name + "' needs a display name.", recipe);
+                Debug.LogError("Menu entry '" + entry.name + "' needs its plate/bowl Recipe assigned.", entry);
                 validMenu = false;
             }
-            if (recipe.menuPrice <= 0f)
+            if (string.IsNullOrWhiteSpace(entry.displayName))
             {
-                Debug.LogError("Orderable recipe '" + recipe.name + "' needs a menu price greater than zero.", recipe);
+                Debug.LogError("Menu entry '" + entry.name + "' needs a display name.", entry);
                 validMenu = false;
             }
-            if (GetRecipeIcon(recipe) == null)
+            if (entry.menuPrice <= 0f)
             {
-                Debug.LogError("Orderable recipe '" + recipe.name + "' needs a ticket icon or list icon.", recipe);
+                Debug.LogError("Menu entry '" + entry.name + "' needs a menu price greater than zero.", entry);
+                validMenu = false;
+            }
+            if (GetIcon(entry) == null)
+            {
+                Debug.LogError("Menu entry '" + entry.name + "' needs a ticket icon or list icon.", entry);
                 validMenu = false;
             }
         }
@@ -363,24 +367,24 @@ public class Customers : MonoBehaviour
 
             int currentDay = GameManager.Instance.CurrentDay;
             int itemCount = currentDay <= 5 ? 1 : Random.Range(1, 3);
-            Recipe[] orderRecipes = new Recipe[itemCount];
-            for (int i = 0; i < orderRecipes.Length; i++)
+            MenuEntry[] orderEntries = new MenuEntry[itemCount];
+            for (int i = 0; i < orderEntries.Length; i++)
             {
-                orderRecipes[i] = menuDatabase.PickWeightedRecipe(0);
-                if (orderRecipes[i] == null)
+                orderEntries[i] = RecipeBook.Instance.PickWeighted(0); // TODO: pass the current location index
+                if (orderEntries[i] == null)
                 {
-                    Debug.LogError("MenuDatabase could not choose a recipe for the customer order.", menuDatabase);
+                    Debug.LogError("RecipeBook could not choose a menu entry for the customer order.", this);
                     return;
                 }
             }
 
-            foodImage1.sprite = GetRecipeIcon(orderRecipes[0]);
-            foodImage2.sprite = orderRecipes.Length > 1 ? GetRecipeIcon(orderRecipes[1]) : null;
-            if (orderRecipes.Length == 1)
+            foodImage1.sprite = GetIcon(orderEntries[0]);
+            foodImage2.sprite = orderEntries.Length > 1 ? GetIcon(orderEntries[1]) : null;
+            if (orderEntries.Length == 1)
                 foodImage1.rectTransform.anchoredPosition = Vector2.zero;
             foodImage1.enabled = true;
-            foodImage2.enabled = orderRecipes.Length > 1;
-            behavior.SetRecipeOrder(nextOrderNumber++, orderRecipes);
+            foodImage2.enabled = orderEntries.Length > 1;
+            behavior.SetMenuOrder(nextOrderNumber++, orderEntries);
             SetupBubbleClick(customerId, bubbleTransform, behavior);
         }
 
@@ -466,7 +470,7 @@ public class Customers : MonoBehaviour
         if (GameManager.Instance == null)
             Debug.LogError("Cannot record the served order because GameManager is unavailable.", this);
         else
-            GameManager.Instance.RecordRecipeOrderServed(behavior.orderRecipes, matched);
+            GameManager.Instance.RecordOrderServed(behavior.orderEntries, matched);
         OrderServed?.Invoke(customerId, matched);
         return true;
     }
@@ -485,8 +489,8 @@ public class Customers : MonoBehaviour
         return 5f;
     }
 
-    private static Sprite GetRecipeIcon(Recipe recipe)
+    private static Sprite GetIcon(MenuEntry entry)
     {
-        return recipe.ticketIcon != null ? recipe.ticketIcon : recipe.listIcon;
+        return entry.ticketIcon != null ? entry.ticketIcon : entry.listIcon;
     }
 }

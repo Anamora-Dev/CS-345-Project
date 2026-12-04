@@ -2,26 +2,77 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// Runtime menu state: which items are unlocked this playthrough, and picking
+/// what a customer orders. Reads its data from a MenuDatabase asset and never
+/// writes back to it, so unlocking in Play mode doesn't change the asset.
 public class RecipeBook : MonoBehaviour
 {
     public static RecipeBook Instance { get; private set; }
 
-    public Recipe[] allRecipes;        // every recipe, in the order you want listed
-    public Recipe[] startUnlocked;     // the ones available at the start
+    [SerializeField] MenuDatabase database;
 
-    HashSet<Recipe> unlocked = new HashSet<Recipe>();
+    readonly HashSet<MenuEntry> unlocked = new();
+
+    /// Fired when something gets unlocked (Recipes app listens to refresh greyed-out items).
     public event Action OnChanged;
+
+    public MenuDatabase Database => database;
+
+    /// Every menu item, in display order (locked ones included).
+    public IReadOnlyList<MenuEntry> All =>
+        database != null ? database.allEntries : (IReadOnlyList<MenuEntry>)Array.Empty<MenuEntry>();
+
+    public int UnlockedCount => unlocked.Count;
 
     void Awake()
     {
+        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
-        foreach (var r in startUnlocked) unlocked.Add(r);
+
+        // Keep unlocks when switching between the van, kitchen and end-of-day scenes.
+        // (RecipeBook must be on a root object, not a child, for this to work.)
+        if (transform.parent == null)
+            DontDestroyOnLoad(gameObject);
+        else
+            Debug.LogWarning("RecipeBook should be on a root GameObject so it survives scene changes.", this);
+
+        if (database == null)
+        {
+            Debug.LogError("RecipeBook needs a MenuDatabase assigned.", this);
+            return;
+        }
+
+        foreach (var e in database.startUnlocked)
+            if (e != null) unlocked.Add(e);
     }
 
-    public bool IsUnlocked(Recipe r) => unlocked.Contains(r);
+    public bool IsUnlocked(MenuEntry entry) => entry != null && unlocked.Contains(entry);
 
-    public void Unlock(Recipe r)
+    public void Unlock(MenuEntry entry)
     {
-        if (unlocked.Add(r)) OnChanged?.Invoke();
+        if (entry != null && unlocked.Add(entry)) OnChanged?.Invoke();
+    }
+
+    /// Picks a random unlocked item, weighted by the location's profile.
+    public MenuEntry PickWeighted(int locationIndex)
+    {
+        if (database == null) return null;
+
+        float total = 0f;
+        foreach (var e in database.allEntries)
+            if (IsUnlocked(e)) total += database.GetWeight(e, locationIndex);
+
+        if (total <= 0f) return null;
+
+        float roll = UnityEngine.Random.Range(0f, total);
+        MenuEntry last = null;
+        foreach (var e in database.allEntries)
+        {
+            if (!IsUnlocked(e)) continue;
+            last = e;
+            roll -= database.GetWeight(e, locationIndex);
+            if (roll <= 0f) return e;
+        }
+        return last;
     }
 }

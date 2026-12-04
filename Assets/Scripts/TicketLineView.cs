@@ -46,7 +46,7 @@ public class TicketLineView : MonoBehaviour
         }
     }
 
-    public void Setup(Recipe recipe, bool isCompleted = false)
+    public void Setup(MenuEntry entry, bool isCompleted = false)
     {
         if (receiptPriceText != null)
             receiptPriceText.gameObject.SetActive(false);
@@ -64,7 +64,7 @@ public class TicketLineView : MonoBehaviour
             initializedColor = true;
         }
 
-        if (recipe == null)
+        if (entry == null)
         {
             ApplyBackground(0);
             ApplyIcon(null);
@@ -72,14 +72,14 @@ public class TicketLineView : MonoBehaviour
             return;
         }
 
-        var validSpecs = recipe.ticketSpecs?
+        var validSpecs = entry.ticketSpecs?
             .Where(s => !string.IsNullOrWhiteSpace(s))
             .ToArray();
 
         int count = validSpecs != null ? validSpecs.Length : 0;
 
         ApplyBackground(count);
-        ApplyIcon(recipe.ticketIcon);
+        ApplyIcon(entry.ticketIcon != null ? entry.ticketIcon : entry.listIcon);
         ApplySpecs(validSpecs, count, isCompleted);
     }
 

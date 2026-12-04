@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// Builds and shows a receipt for a customer's order:
-/// order number, each food item with its price, subtotal, tax, and total.
+/// order number, each menu item with its price, subtotal, tax, and total.
 /// Put this on an always-active empty object (not on the panel itself).
 public class ReceiptUI : MonoBehaviour
 {
@@ -20,9 +20,10 @@ public class ReceiptUI : MonoBehaviour
         if (closeButton != null) closeButton.onClick.AddListener(Hide);
     }
 
+    // The Customers parameter isn't needed anymore, but it stays so OrderBubble doesn't have to change.
     public void Show(Customers customers, CustomerBehavior customer)
     {
-        if (customer == null || customer.orderItems == null || customer.orderItems.Length == 0) return;
+        if (customer == null || customer.orderEntries == null || customer.orderEntries.Length == 0) return;
 
         float subtotal = 0f;
         var sb = new StringBuilder();
@@ -31,12 +32,11 @@ public class ReceiptUI : MonoBehaviour
         sb.AppendLine("Order #" + customer.orderNumber.ToString("0000"));
         sb.AppendLine();
 
-        foreach (int itemIndex in customer.orderItems)
+        foreach (MenuEntry entry in customer.orderEntries)
         {
-            string name = customers.GetFoodName(itemIndex);
-            float price = customers.GetFoodPrice(itemIndex);
-            subtotal += price;
-            sb.AppendLine(name + "<pos=72%>" + Money(price));   // lines the prices up in a column
+            if (entry == null) continue;
+            subtotal += entry.menuPrice;
+            sb.AppendLine(entry.displayName + "<pos=72%>" + Money(entry.menuPrice));   // lines the prices up in a column
         }
 
         float tax = Mathf.Round(subtotal * taxRate * 100f) / 100f;

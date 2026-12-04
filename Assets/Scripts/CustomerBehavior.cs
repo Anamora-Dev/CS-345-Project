@@ -16,15 +16,16 @@ public class CustomerBehavior : MonoBehaviour
     public CustomerMood mood;
     public float moodChangeTimer;
 
-    private Image bodyImage;
+    public CustomerOrder order;     // items + ticket number for this customer
+    public bool ticketTaken;        // true once the player clicked the bubble
+    public Image bodyImage;
     private CustomerState state;
 
     public CustomerState State => state;
     public bool OrderAccepted { get; private set; }
     public bool? ServedOrderMatched { get; private set; }
     public int orderNumber;
-    public int[] orderItems;
-    public Recipe[] orderRecipes;
+    public MenuEntry[] orderEntries;
 
     public void Initialize(CustomerAppearance customerAppearance)
     {
@@ -98,16 +99,10 @@ public class CustomerBehavior : MonoBehaviour
         }
     }
 
-    public void SetOrder(int number, int[] items)
+    public void SetMenuOrder(int number, MenuEntry[] entries)
     {
         orderNumber = number;
-        orderItems = items;
-    }
-
-    public void SetRecipeOrder(int number, Recipe[] recipes)
-    {
-        orderNumber = number;
-        orderRecipes = recipes;
+        orderEntries = entries;
     }
 
     private void Update()

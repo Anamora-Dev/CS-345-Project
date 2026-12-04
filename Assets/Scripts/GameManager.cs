@@ -313,7 +313,7 @@ public class GameManager : MonoBehaviour
         UpdateKitchenHud();
     }
 
-    public void RecordRecipeOrderServed(IReadOnlyList<Recipe> recipes, bool orderMatched)
+    public void RecordOrderServed(IReadOnlyList<MenuEntry> items, bool orderMatched)
     {
         if (dayEnding)
             return;
@@ -322,23 +322,23 @@ public class GameManager : MonoBehaviour
 
         if (orderMatched)
         {
-            if (recipes == null || recipes.Count == 0)
+            if (items == null || items.Count == 0)
             {
-                Debug.LogError("Cannot record earnings for a served order without recipes.", this);
+                Debug.LogError("Cannot record earnings for a served order without items.", this);
             }
             else
             {
                 float orderEarnings = 0f;
-                foreach (Recipe recipe in recipes)
+                foreach (MenuEntry entry in items)
                 {
-                    if (recipe == null || recipe.menuPrice < 0f)
+                    if (entry == null || entry.menuPrice < 0f)
                     {
-                        Debug.LogError("Cannot record earnings for an order with an invalid recipe price.", this);
+                        Debug.LogError("Cannot record earnings for an order with an invalid menu price.", this);
                         orderEarnings = 0f;
                         break;
                     }
 
-                    orderEarnings += recipe.menuPrice;
+                    orderEarnings += entry.menuPrice;
                 }
 
                 DailyEarnings = Mathf.Round((DailyEarnings + orderEarnings) * 100f) / 100f;

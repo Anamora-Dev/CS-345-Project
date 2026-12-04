@@ -40,8 +40,8 @@ public class TicketView : MonoBehaviour
     public int TicketNumber => currentOrder != null ? currentOrder.ticketNumber : -1;
     public bool IsExpired => currentOrder == null || currentOrder.isExpired;
     public float ElapsedSeconds => Time.time - startTime;
-    public IReadOnlyList<Recipe> OrderedRecipes =>
-        currentOrder != null ? currentOrder.recipes : null;
+    public IReadOnlyList<MenuEntry> OrderedItems =>
+        currentOrder != null ? currentOrder.items : null;
 
     private void Awake()
     {
@@ -73,7 +73,7 @@ public class TicketView : MonoBehaviour
         if (ticketNumberText != null)
             ticketNumberText.text = $"#{currentOrder.ticketNumber:000}";
 
-        int count = currentOrder.recipes != null ? currentOrder.recipes.Count : 0;
+        int count = currentOrder.items != null ? currentOrder.items.Count : 0;
         if (itemCountText != null)
             itemCountText.text = count == 1 ? "1 item" : $"{count} items";
 
@@ -150,11 +150,11 @@ public class TicketView : MonoBehaviour
         return true;
     }
 
-    public bool SetupRecipeReceipt(int orderNumber, IReadOnlyList<Recipe> recipes)
+    public bool SetupRecipeReceipt(int orderNumber, IReadOnlyList<MenuEntry> items)
     {
-        if (recipes == null || recipes.Count == 0)
+        if (items == null || items.Count == 0)
         {
-            Debug.LogError("Cannot build a ticket receipt without recipe items.");
+            Debug.LogError("Cannot build a ticket receipt without menu items.");
             return false;
         }
 
@@ -164,12 +164,12 @@ public class TicketView : MonoBehaviour
             return false;
         }
 
-        foreach (Recipe recipe in recipes)
+        foreach (MenuEntry entry in items)
         {
-            if (recipe == null || string.IsNullOrWhiteSpace(recipe.displayName) ||
-                recipe.menuPrice <= 0f || (recipe.ticketIcon == null && recipe.listIcon == null))
+            if (entry == null || string.IsNullOrWhiteSpace(entry.displayName) ||
+                entry.menuPrice <= 0f || (entry.ticketIcon == null && entry.listIcon == null))
             {
-                Debug.LogError("Every ticket recipe needs a display name, positive menu price, and ticket or list icon.");
+                Debug.LogError("Every ticket item needs a display name, positive menu price, and ticket or list icon.");
                 return false;
             }
         }
@@ -177,7 +177,7 @@ public class TicketView : MonoBehaviour
         currentOrder = new CustomerOrder
         {
             ticketNumber = orderNumber,
-            recipes = new List<Recipe>(recipes)
+            items = new List<MenuEntry>(items)
         };
         currentOrder.EnsureStateArrays();
         totalExpectedTime = 0f;
@@ -195,13 +195,13 @@ public class TicketView : MonoBehaviour
         ClearBody();
 
         float subtotal = 0f;
-        foreach (Recipe recipe in recipes)
+        foreach (MenuEntry entry in items)
         {
-            subtotal += recipe.menuPrice;
+            subtotal += entry.menuPrice;
             AddReceiptLine(
-                recipe.ticketIcon != null ? recipe.ticketIcon : recipe.listIcon,
-                recipe.displayName,
-                recipe.menuPrice);
+                entry.ticketIcon != null ? entry.ticketIcon : entry.listIcon,
+                entry.displayName,
+                entry.menuPrice);
         }
 
         const float taxRate = 0.05f;
@@ -224,34 +224,29 @@ public class TicketView : MonoBehaviour
         spawnedLines.Add(line);
     }
 
-    // Backwards-compatible overload if passing raw recipes directly
-    public void Setup(int ticketNumber, IReadOnlyList<Recipe> recipes)
+    // Convenience overload: build a ticket straight from a list of menu items
+    public void Setup(int ticketNumber, IReadOnlyList<MenuEntry> items)
     {
         var order = new CustomerOrder
         {
             ticketNumber = ticketNumber,
-            recipes = recipes != null ? new List<Recipe>(recipes) : new List<Recipe>()
+            items = items != null ? new List<MenuEntry>(items) : new List<MenuEntry>()
         };
         Setup(order);
     }
 
+    /// Pass the finished plate/bowl's Recipe; it's matched against each item's recipe.
     public bool TryMarkItemComplete(Recipe deliveredRecipe)
     {
-        if (currentOrder == null || currentOrder.isExpired || deliveredRecipe == null)
+        if (currentOrder == null || currentOrder.isExpired)
             return false;
 
-        currentOrder.EnsureStateArrays();
-        for (int i = 0; i < currentOrder.recipes.Count; i++)
-        {
-            if (!currentOrder.itemCompleted[i] && currentOrder.recipes[i] == deliveredRecipe)
-            {
-                currentOrder.itemCompleted[i] = true;
-                if (i < spawnedLines.Count)
-                    spawnedLines[i].Setup(currentOrder.recipes[i], true);
-                return true;
-            }
-        }
-        return false;
+        int i = currentOrder.CompleteFirstMatching(deliveredRecipe);
+        if (i < 0) return false;
+
+        if (i < spawnedLines.Count)
+            spawnedLines[i].Setup(currentOrder.items[i], true);
+        return true;
     }
 
     private void Update()
@@ -298,15 +293,15 @@ public class TicketView : MonoBehaviour
     private void RebuildLines()
     {
         ClearBody();
-        if (currentOrder == null || currentOrder.recipes == null) return;
+        if (currentOrder == null || currentOrder.items == null) return;
 
-        for (int i = 0; i < currentOrder.recipes.Count; i++)
+        for (int i = 0; i < currentOrder.items.Count; i++)
         {
             var line = Instantiate(linePrefab, body);
             bool done = currentOrder.itemCompleted != null &&
                         i < currentOrder.itemCompleted.Length &&
                         currentOrder.itemCompleted[i];
-            line.Setup(currentOrder.recipes[i], done);
+            line.Setup(currentOrder.items[i], done);
             spawnedLines.Add(line);
         }
 

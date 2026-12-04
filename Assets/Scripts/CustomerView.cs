@@ -37,15 +37,17 @@ public class CustomerView : MonoBehaviour, IPointerClickHandler
         }
         spawnedIcons.Clear();
 
-        if (speechBubble == null || itemIconPrefab == null || Order?.recipes == null)
+        if (speechBubble == null || itemIconPrefab == null || Order?.items == null)
             return;
 
-        foreach (var recipe in Order.recipes)
+        foreach (var entry in Order.items)
         {
-            if (recipe == null) continue;
+            if (entry == null) continue;
+            Sprite sprite = entry.ticketIcon != null ? entry.ticketIcon : entry.listIcon;
+
             var icon = Instantiate(itemIconPrefab, speechBubble);
-            icon.sprite = recipe.ticketIcon;
-            icon.enabled = recipe.ticketIcon != null;
+            icon.sprite = sprite;
+            icon.enabled = sprite != null;
             icon.preserveAspect = true;
             icon.raycastTarget = false;
             spawnedIcons.Add(icon);

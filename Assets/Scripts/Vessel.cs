@@ -44,6 +44,7 @@ public class Vessel : MonoBehaviour, IDropTarget
     int servingsLeft;
     Vector3 fillScale;
     float fillWidth;
+    Draggable ownDrag;    // set if the pot itself can be moved around
 
     bool HasLid => lid != null && lidSnapPoint != null;
     bool IsLidOn => HasLid && Vector2.Distance(lidSnapPoint.position, transform.position) <= snapDistance;
@@ -52,6 +53,7 @@ public class Vessel : MonoBehaviour, IDropTarget
     {
         cam = Camera.main;
         if (!vesselRenderer) vesselRenderer = GetComponent<SpriteRenderer>();
+        ownDrag = GetComponent<Draggable>();
 
         tracker = new RecipeTracker(recipes);
         visuals = new StepVisualizer(this, vesselRenderer, null, visualAnchor, customSnapPoints,
@@ -70,6 +72,14 @@ public class Vessel : MonoBehaviour, IDropTarget
 
     public bool TryAccept(Ingredient item)
     {
+        // Dropping a scoop back into the pot puts the serving back instead of losing it.
+        if (serving && IsScoopOf(item, servingRecipe))
+        {
+            if (servingRecipe.servings > 0) servingsLeft++;
+            Log($"scoop returned, {servingsLeft} left");
+            return true;
+        }
+
         if (cooking || serving || readyRecipe != null) { Log("busy, rejected " + item.name); return false; }
         if (IsLidOn) { Log("lid is on, rejected " + item.name); return false; }   // lid must be off to add things
 
@@ -169,9 +179,14 @@ public class Vessel : MonoBehaviour, IDropTarget
 
         serving = true;
         servingRecipe = recipe;
+        if (ownDrag) ownDrag.canDrag = false;   // while serving, clicking the pot scoops instead of moving it
         servingsLeft = recipe.servings > 0 ? recipe.servings : int.MaxValue;
         Log($"done cooking, {(recipe.servings > 0 ? recipe.servings.ToString() : "unlimited")} servings");
     }
+
+    static bool IsScoopOf(Ingredient item, Recipe recipe) =>
+        item != null && item.data != null && recipe != null &&
+        recipe.cookedOutput != null && item.data == recipe.cookedOutput.data;
 
     void Update()
     {
@@ -183,8 +198,8 @@ public class Vessel : MonoBehaviour, IDropTarget
         bool onMe = false;
         foreach (Collider2D c in Physics2D.OverlapPointAll(w))
         {
+            if (c.GetComponentInParent<Vessel>() == this) { onMe = true; continue; }
             if (c.GetComponentInParent<Draggable>() != null) return;   // grabbing something else (e.g. the lid)
-            if (c.GetComponentInParent<Vessel>() == this) onMe = true;
         }
         if (!onMe) return;
 
@@ -219,6 +234,7 @@ public class Vessel : MonoBehaviour, IDropTarget
         servingsLeft = 0;
         serving = false;
         cooking = false;
+        if (ownDrag) ownDrag.canDrag = true;
         if (emptySprite) vesselRenderer.sprite = emptySprite;
         if (progressBar) progressBar.SetActive(false);
         if (steamEffect) steamEffect.SetActive(false);

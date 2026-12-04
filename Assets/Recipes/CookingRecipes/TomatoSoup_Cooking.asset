@@ -32,7 +32,7 @@ MonoBehaviour:
     overrideSortingLayer: 0
     sortingLayerName: 
   cookTime: 10
-  cookedOutput: {fileID: 0}
+  cookedOutput: {fileID: -2493704178172511946, guid: b9e57a88995bf464aaf292d46c900009, type: 3}
   outputMode: 1
   finishedVesselSprite: {fileID: -2533678682123902199, guid: e56bd9a874f6a5042b12bbfed8f99004, type: 3}
   servings: 4
