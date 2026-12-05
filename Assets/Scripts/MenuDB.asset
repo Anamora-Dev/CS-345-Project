@@ -17,11 +17,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0a64e3e68e7e1f2478b6e1f06f7dfc9b, type: 2}
   - {fileID: 11400000, guid: 111e515868775474ca1ec77a209ffb2f, type: 2}
   - {fileID: 11400000, guid: 5f1ac6f8704abd7469a4893c8b0d2070, type: 2}
+  - {fileID: 11400000, guid: fb0c4855ea04fb142b40ee4aa4840a98, type: 2}
   startUnlocked:
   - {fileID: 11400000, guid: 9486e6d8961423a40b8b1b38477fa015, type: 2}
   - {fileID: 11400000, guid: 0a64e3e68e7e1f2478b6e1f06f7dfc9b, type: 2}
   - {fileID: 11400000, guid: 111e515868775474ca1ec77a209ffb2f, type: 2}
   - {fileID: 11400000, guid: 5f1ac6f8704abd7469a4893c8b0d2070, type: 2}
+  - {fileID: 11400000, guid: fb0c4855ea04fb142b40ee4aa4840a98, type: 2}
   locations:
   - locationName: Campus
     weights: []

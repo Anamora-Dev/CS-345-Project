@@ -26,7 +26,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 190896266922878338}
@@ -58,7 +58,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.192, y: 0.237, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 190896266922878338}
@@ -108,8 +108,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -81679761
+  m_SortingLayer: 12
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
@@ -205,8 +205,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -1778389643
-  m_SortingLayer: 7
+  m_SortingLayerID: -81679761
+  m_SortingLayer: 12
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 9017829608886272316, guid: d601743822435d14ebb9a9159d8aadc1, type: 3}
@@ -235,9 +235,11 @@ MonoBehaviour:
   baseRenderer: {fileID: 6168813864443309271}
   foodRenderer: {fileID: 7827356054689894490}
   foodAnchor: {fileID: 3306169510442079169}
-  knownRecipes: []
+  knownRecipes:
+  - {fileID: 11400000, guid: 8002f902a2b37dc47a97b9fe170cbad8, type: 2}
   customSnapPoints: []
   orderPerStep: 10
+  design: {fileID: 11400000, guid: 5613e8c9ada17cf4aa2890ddbcb384ef, type: 2}
 --- !u!61 &24608167796734838
 BoxCollider2D:
   m_ObjectHideFlags: 0

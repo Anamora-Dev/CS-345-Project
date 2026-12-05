@@ -29,11 +29,15 @@ public abstract class Dish : MonoBehaviour, IDropTarget
 
     public Recipe CompletedRecipe { get; private set; }
 
+    /// Cups return true, so a ReplaceWholePlate step swaps the cup's own sprite
+    /// (e.g. empty mug -> full mug) instead of drawing a second image on top.
+    protected virtual bool SwapsBaseSpriteOnReplace => false;
+
     void Awake()
     {
         tracker = new RecipeTracker(knownRecipes);
         visuals = new StepVisualizer(this, baseRenderer, foodRenderer, foodAnchor,
-            customSnapPoints, orderPerStep, false, false);
+            customSnapPoints, orderPerStep, SwapsBaseSpriteOnReplace, false);
     }
 
     protected void SetBaseSprite(Sprite sprite)
@@ -42,13 +46,22 @@ public abstract class Dish : MonoBehaviour, IDropTarget
             baseRenderer.sprite = sprite;
     }
 
-    /// Returning true tells the Ingredient it was used up; the Ingredient destroys itself.
+    /// Dragged ingredients land here. Returning true tells the Ingredient it was used up.
     public bool TryAccept(Ingredient item)
     {
-        if (completed || item == null || item.data == null)
+        if (item == null)
             return false;
 
-        if (!tracker.TryAdd(item.data, out Recipe recipe, out int stepIndex))
+        return TryAdd(item.data);
+    }
+
+    /// Machines (espresso machine, etc.) add ingredient data directly, with no Ingredient object.
+    public bool TryAdd(IngredientData data)
+    {
+        if (completed || data == null)
+            return false;
+
+        if (!tracker.TryAdd(data, out Recipe recipe, out int stepIndex))
             return false;
 
         visuals.Apply(recipe.steps[stepIndex], stepIndex);
