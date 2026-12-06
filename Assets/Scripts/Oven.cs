@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Oven : MonoBehaviour
 {
@@ -27,7 +28,8 @@ public class Oven : MonoBehaviour
 
     [Header("Feedback")]
     [SerializeField] GameObject progressBar;
-    [SerializeField] Transform fillPivot;
+    //[SerializeField] Transform fillPivot;
+    [SerializeField] Image fillImage;
 
     Tray tray;
 
@@ -51,11 +53,11 @@ public class Oven : MonoBehaviour
         if (progressBar)
             progressBar.SetActive(false);
 
-        if (fillPivot)
+        /*if (fillPivot)
         {
             fillScale = fillPivot.localScale;
             fillWidth = fillScale.x;
-        }
+        }*/
 
         if (ovenRenderer && idleClosedSprite)
             ovenRenderer.sprite = idleClosedSprite;
@@ -284,6 +286,7 @@ public class Oven : MonoBehaviour
             ovenRenderer.sprite = cookingSprite;
 
         if (progressBar)
+            SetProgress(0f);
             progressBar.SetActive(true);
 
         tray.SetLocked(true);
@@ -370,14 +373,15 @@ public class Oven : MonoBehaviour
 
     void SetProgress(float p)
     {
-        if (!fillPivot)
+        if (!fillImage)
             return;
 
-        p = Mathf.Clamp01(p);
+        fillImage.fillAmount = Mathf.Clamp01(p);
+    }
+}
 
-        float width = fillWidth * p;
 
-        fillPivot.localScale = new Vector3(
+        /*fillPivot.localScale = new Vector3(
             width,
             fillScale.y,
             fillScale.z
@@ -389,4 +393,4 @@ public class Oven : MonoBehaviour
             fillPivot.localPosition.z
         );
     }
-}
+}*/

@@ -1,10 +1,13 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CuttingBoard : MonoBehaviour
 {
     public Transform snapPoint;
     public Draggable knife;
     public GameObject halvesPrefab;
+    public GameObject progressBar;
+    public Image timerFillImage; //need to show progress bar for upgrade
 
     Collider2D col;
     Draggable currentAvo;

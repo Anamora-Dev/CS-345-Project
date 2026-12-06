@@ -1,11 +1,13 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Pan : MonoBehaviour
 {
     public Transform eggSpot;
     public GameObject progressBar;
-    public Transform fillPivot;
+    //public Transform fillPivot;
+    public Image timerFillImage;
     public float cookTime = 3f;
     public GameObject friedEggPrefab;   // replaces friedEggSprite
 
@@ -22,8 +24,8 @@ public class Pan : MonoBehaviour
 
         progressBar.SetActive(false);
 
-        originalScale = fillPivot.localScale;
-        originalWidth = originalScale.x;
+        //originalScale = fillPivot.localScale;
+        //originalWidth = originalScale.x;
     }
 
     public bool TryCook(Draggable egg)
@@ -52,6 +54,7 @@ public class Pan : MonoBehaviour
             egg.transform.position.z
         );
 
+        SetProgress(0f); //reset progress bar to 0
         progressBar.SetActive(true);
 
         float t = 0f;
@@ -88,7 +91,7 @@ public class Pan : MonoBehaviour
 
     void SetProgress(float p)
     {
-        p = Mathf.Clamp01(p);
+        /*p = Mathf.Clamp01(p);
 
         float width = originalWidth * p;
 
@@ -98,6 +101,7 @@ public class Pan : MonoBehaviour
             -(originalWidth - width) / 2f,
             fillPivot.localPosition.y,
             fillPivot.localPosition.z
-        );
+        );*/
+        timerFillImage.fillAmount = Mathf.Clamp01(p);
     }
 }
