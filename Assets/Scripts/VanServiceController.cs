@@ -107,15 +107,14 @@ public class VanServiceController : MonoBehaviour
 
         yield return Walk(customerStart.position, customerStop.position); // 3. customer walks up
 
-        Order order = OrderDatabase.GetRandom();    // 4. customer says their order
         bubble.SetActive(true);
-        yield return Type(order.customerLine);
+        yield return Type("Hello, I would like to order some food!");
 
-        yield return WaitForContinue("Take order");
+        yield return WaitForContinue("Day " + gm.CurrentDay);
         if (gm.IsDayEnding)
             yield break;
 
-        gm.StartOrder(order);                       // timer starts now
+        gm.StartDay();
         yield return fader.FadeOut();
         if (gm.IsDayEnding)
             yield break;

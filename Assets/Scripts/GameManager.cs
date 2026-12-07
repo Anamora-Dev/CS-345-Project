@@ -284,13 +284,21 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void StartOrder(Order order)
+    public void StartDay()
     {
         if (dayEnding)
             return;
 
         if (!dayTimerStarted)
             StartDayTimer();
+    }
+
+    public void StartOrder(Order order)
+    {
+        if (dayEnding)
+            return;
+
+        StartDay();
 
         CurrentOrder = order;
         OrderStartTime = Time.time;
