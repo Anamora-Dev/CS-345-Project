@@ -56,6 +56,7 @@ public class GameManager : MonoBehaviour
     private TMP_Text customersServedText;
     private TMP_Text dailyEarningsText;
     private float dayTimeRemaining;
+    private float dayDurationSeconds;
     private bool dayTimerStarted;
     private bool dayEnding;
     private int dailyStarTotal;
@@ -360,7 +361,8 @@ public class GameManager : MonoBehaviour
     void StartDayTimer()
     {
         CurrentDay = Mathf.Clamp(CurrentDay, 1, 60);
-        dayTimeRemaining = 200f;
+        dayDurationSeconds = GetDayDurationMinutes(CurrentDay) * 60f;
+        dayTimeRemaining = dayDurationSeconds;
         dayTimerStarted = true;
         lastDisplayedSecond = -1;
         UpdateDayTimerText();
@@ -381,7 +383,7 @@ public class GameManager : MonoBehaviour
 
     void timeCompleted()
     {
-        timeTook = Mathf.Round((200f - dayTimeRemaining) * 100f) / 100f;
+        timeTook = Mathf.Round((dayDurationSeconds - dayTimeRemaining) * 100f) / 100f;
     }
 
     public void ContinueToNextDay()
@@ -394,6 +396,7 @@ public class GameManager : MonoBehaviour
         CustomersServed = 0;
         dailyStarTotal = 0;
         dayTimerStarted = false;
+        dayDurationSeconds = 0f;
         dayEnding = false;
         dayTimeRemaining = 0f;
         lastDisplayedSecond = -1;
