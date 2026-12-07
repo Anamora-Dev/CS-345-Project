@@ -12,12 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f6e3293361d2ec4ca48c85507837e03, type: 3}
   m_Name: MenuDB
   m_EditorClassIdentifier: Assembly-CSharp::MenuDatabase
-  allRecipes:
-  - {fileID: 11400000, guid: 0a6fa4be2fee0bd47a160c9d5d97041b, type: 2}
-  - {fileID: 11400000, guid: 3178e40b35bfb6c42b3b93f78fd17489, type: 2}
-  - {fileID: 11400000, guid: 2d5eaf1bb79cc364b9e2ee6c20ddbe87, type: 2}
-  unlockedRecipes:
-  - {fileID: 11400000, guid: 0a6fa4be2fee0bd47a160c9d5d97041b, type: 2}
-  - {fileID: 11400000, guid: 3178e40b35bfb6c42b3b93f78fd17489, type: 2}
-  - {fileID: 11400000, guid: 2d5eaf1bb79cc364b9e2ee6c20ddbe87, type: 2}
-  locations: []
+  allEntries:
+  - {fileID: 11400000, guid: 9486e6d8961423a40b8b1b38477fa015, type: 2}
+  - {fileID: 11400000, guid: 0a64e3e68e7e1f2478b6e1f06f7dfc9b, type: 2}
+  - {fileID: 11400000, guid: 111e515868775474ca1ec77a209ffb2f, type: 2}
+  - {fileID: 11400000, guid: 5f1ac6f8704abd7469a4893c8b0d2070, type: 2}
+  - {fileID: 11400000, guid: fb0c4855ea04fb142b40ee4aa4840a98, type: 2}
+  startUnlocked:
+  - {fileID: 11400000, guid: 9486e6d8961423a40b8b1b38477fa015, type: 2}
+  - {fileID: 11400000, guid: 0a64e3e68e7e1f2478b6e1f06f7dfc9b, type: 2}
+  - {fileID: 11400000, guid: 111e515868775474ca1ec77a209ffb2f, type: 2}
+  - {fileID: 11400000, guid: 5f1ac6f8704abd7469a4893c8b0d2070, type: 2}
+  - {fileID: 11400000, guid: fb0c4855ea04fb142b40ee4aa4840a98, type: 2}
+  locations:
+  - locationName: Campus
+    weights: []

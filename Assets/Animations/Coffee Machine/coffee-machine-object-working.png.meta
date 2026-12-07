@@ -1,0 +1,1718 @@
+fileFormatVersion: 2
+guid: 5644f3c8a5c48914ead801208abf75d9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2947413675827901210
+    second: coffee-machine-object-working_0
+  - first:
+      213: -4547437498808770581
+    second: coffee-machine-object-working_1
+  - first:
+      213: -3728540093992074836
+    second: coffee-machine-object-working_2
+  - first:
+      213: -7146507423058726593
+    second: coffee-machine-object-working_3
+  - first:
+      213: 4375070276216142282
+    second: coffee-machine-object-working_4
+  - first:
+      213: -4277978369005259510
+    second: coffee-machine-object-working_5
+  - first:
+      213: -1631842615918827265
+    second: coffee-machine-object-working_6
+  - first:
+      213: -3969989593953795569
+    second: coffee-machine-object-working_7
+  - first:
+      213: -5256615393468810745
+    second: coffee-machine-object-working_8
+  - first:
+      213: -6946959457238972788
+    second: coffee-machine-object-working_9
+  - first:
+      213: 4897211196458450470
+    second: coffee-machine-object-working_10
+  - first:
+      213: -495940521420484404
+    second: coffee-machine-object-working_11
+  - first:
+      213: 4960031755493195796
+    second: coffee-machine-object-working_12
+  - first:
+      213: -7512873775976686411
+    second: coffee-machine-object-working_13
+  - first:
+      213: 8957010911567534718
+    second: coffee-machine-object-working_14
+  - first:
+      213: 887357912594862687
+    second: coffee-machine-object-working_15
+  - first:
+      213: 2343801030263690732
+    second: coffee-machine-object-working_16
+  - first:
+      213: 4662837518180683744
+    second: coffee-machine-object-working_17
+  - first:
+      213: 3204390070610078993
+    second: coffee-machine-object-working_18
+  - first:
+      213: 7988154244073635217
+    second: coffee-machine-object-working_19
+  - first:
+      213: 5348675547506106033
+    second: coffee-machine-object-working_20
+  - first:
+      213: -8150905791589961368
+    second: coffee-machine-object-working_21
+  - first:
+      213: 6580533454749996754
+    second: coffee-machine-object-working_22
+  - first:
+      213: -8291479312139470989
+    second: coffee-machine-object-working_23
+  - first:
+      213: 7645817836203047729
+    second: coffee-machine-object-working_24
+  - first:
+      213: 454168688123160654
+    second: coffee-machine-object-working_25
+  - first:
+      213: 6611284068228086296
+    second: coffee-machine-object-working_26
+  - first:
+      213: 4344263918052658843
+    second: coffee-machine-object-working_27
+  - first:
+      213: 2714480128785289674
+    second: coffee-machine-object-working_28
+  - first:
+      213: 1963014906533317488
+    second: coffee-machine-object-working_29
+  - first:
+      213: 4958610675834719819
+    second: coffee-machine-object-working_30
+  - first:
+      213: 7401951428088854786
+    second: coffee-machine-object-working_31
+  - first:
+      213: 5948877052105217576
+    second: coffee-machine-object-working_32
+  - first:
+      213: 620636892927542380
+    second: coffee-machine-object-working_33
+  - first:
+      213: 7962032044545824564
+    second: coffee-machine-object-working_34
+  - first:
+      213: 1479955338563688738
+    second: coffee-machine-object-working_35
+  - first:
+      213: 7332471446840145492
+    second: coffee-machine-object-working_36
+  - first:
+      213: 8733688515229243119
+    second: coffee-machine-object-working_37
+  - first:
+      213: 6887989979824545847
+    second: coffee-machine-object-working_38
+  - first:
+      213: -8145507841420580031
+    second: coffee-machine-object-working_39
+  - first:
+      213: 3190826456697624035
+    second: coffee-machine-object-working_40
+  - first:
+      213: 593226503084572693
+    second: coffee-machine-object-working_41
+  - first:
+      213: -41543095974397157
+    second: coffee-machine-object-working_42
+  - first:
+      213: -137524172048349087
+    second: coffee-machine-object-working_43
+  - first:
+      213: 4695942797641837606
+    second: coffee-machine-object-working_44
+  - first:
+      213: 9217530533978958530
+    second: coffee-machine-object-working_45
+  - first:
+      213: 7012930548418697501
+    second: coffee-machine-object-working_46
+  - first:
+      213: 5117772936543833149
+    second: coffee-machine-object-working_47
+  - first:
+      213: 3986636331115155158
+    second: coffee-machine-object-working_48
+  - first:
+      213: 6248269806463252426
+    second: coffee-machine-object-working_49
+  - first:
+      213: 8909250328270152547
+    second: coffee-machine-object-working_50
+  - first:
+      213: -2526846431096902241
+    second: coffee-machine-object-working_51
+  - first:
+      213: -5590742123133336001
+    second: coffee-machine-object-working_52
+  - first:
+      213: 2499654166630069040
+    second: coffee-machine-object-working_53
+  - first:
+      213: 8017514965735453251
+    second: coffee-machine-object-working_54
+  - first:
+      213: 734620761801177642
+    second: coffee-machine-object-working_55
+  - first:
+      213: -9174010468218151128
+    second: coffee-machine-object-working_56
+  - first:
+      213: -3162178176642451076
+    second: coffee-machine-object-working_57
+  - first:
+      213: -6275105589252487825
+    second: coffee-machine-object-working_58
+  - first:
+      213: 8164453071822597383
+    second: coffee-machine-object-working_59
+  - first:
+      213: -5158664327194037598
+    second: coffee-machine-object-working_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 53
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: coffee-machine-object-working_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 2292
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13b9d14f1157e820800000000000000
+      internalID: 2947413675827901210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_1
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 2292
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef563d20b144e0c0800000000000000
+      internalID: -4547437498808770581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_2
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 2292
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca10dc60a80914cc0800000000000000
+      internalID: -3728540093992074836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_3
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 2292
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3174efcc5182dc90800000000000000
+      internalID: -7146507423058726593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_4
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 2292
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9bb317c3f57bc30800000000000000
+      internalID: 4375070276216142282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_5
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 2292
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05f2aec65191a4c0800000000000000
+      internalID: -4277978369005259510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_6
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 2292
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff860d469c78a59e0800000000000000
+      internalID: -1631842615918827265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_7
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 2292
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f02036a8f73c7e8c0800000000000000
+      internalID: -3969989593953795569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_8
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 1966
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70af07f7620cc07b0800000000000000
+      internalID: -5256615393468810745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_9
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 1966
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c860b322e21779f90800000000000000
+      internalID: -6946959457238972788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_10
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 1966
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62eb8faf2a366f340800000000000000
+      internalID: 4897211196458450470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_11
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 1966
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0920f29b01e19f0800000000000000
+      internalID: -495940521420484404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_12
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 1966
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41044dc2a9295d440800000000000000
+      internalID: 4960031755493195796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_13
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 1966
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bcdf8c0b19ecb790800000000000000
+      internalID: -7512873775976686411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_14
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 1966
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ad741c7f1bd4c70800000000000000
+      internalID: 8957010911567534718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_15
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 1966
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5259d0f157805c00800000000000000
+      internalID: 887357912594862687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_16
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 1640
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce5df097e9ad68020800000000000000
+      internalID: 2343801030263690732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_17
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 1640
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ef068c940ab5b040800000000000000
+      internalID: 4662837518180683744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_18
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 1640
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11da088aac7487c20800000000000000
+      internalID: 3204390070610078993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_19
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 1640
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19db90146ff9bde60800000000000000
+      internalID: 7988154244073635217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_20
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 1640
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be5beb62105a3a40800000000000000
+      internalID: 5348675547506106033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_21
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 1640
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8613b9e2e5a22ee80800000000000000
+      internalID: -8150905791589961368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_22
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 1640
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d692fadf40c25b50800000000000000
+      internalID: 6580533454749996754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_23
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 1640
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3773d69ee7fbeec80800000000000000
+      internalID: -8291479312139470989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_24
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 1314
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b7a3010d66b1a60800000000000000
+      internalID: 7645817836203047729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_25
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 1314
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48afabf3088d4600800000000000000
+      internalID: 454168688123160654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_26
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 1314
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a3febf4dfffbb50800000000000000
+      internalID: 6611284068228086296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_27
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 1314
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e431e340de94c30800000000000000
+      internalID: 4344263918052658843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_28
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 1314
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac19a129b45cba520800000000000000
+      internalID: 2714480128785289674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_29
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 1314
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b07b038a70e3b10800000000000000
+      internalID: 1963014906533317488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_30
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 1314
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e8698432680d440800000000000000
+      internalID: 4958610675834719819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_31
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 1314
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2097eeb4b9309b660800000000000000
+      internalID: 7401951428088854786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_32
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 988
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826543f0928ae8250800000000000000
+      internalID: 5948877052105217576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_33
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 988
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c64c27147f1fc9800800000000000000
+      internalID: 620636892927542380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_34
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 988
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4375e69b5f1de7e60800000000000000
+      internalID: 7962032044545824564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_35
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 988
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 229188e0a8bd98410800000000000000
+      internalID: 1479955338563688738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_36
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 988
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456f99a8eeb22c560800000000000000
+      internalID: 7332471446840145492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_37
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 988
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe6d5297e6b443970800000000000000
+      internalID: 8733688515229243119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_38
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 988
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73064eb746e079f50800000000000000
+      internalID: 6887989979824545847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_39
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 988
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ba7f466c755fe80800000000000000
+      internalID: -8145507841420580031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_40
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 662
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e55163b1c7184c20800000000000000
+      internalID: 3190826456697624035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_41
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 662
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51004bb8c509b3800800000000000000
+      internalID: 593226503084572693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_42
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 662
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1b739936c86c6ff0800000000000000
+      internalID: -41543095974397157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_43
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 662
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16847018e7a671ef0800000000000000
+      internalID: -137524172048349087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_44
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 662
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ceef228175b2140800000000000000
+      internalID: 4695942797641837606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_45
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 662
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cae1202f2f3bef70800000000000000
+      internalID: 9217530533978958530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_46
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 662
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d195bfc7d2fe25160800000000000000
+      internalID: 7012930548418697501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_47
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 662
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c8dc3ee5bf50740800000000000000
+      internalID: 5117772936543833149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_48
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 336
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de09ccfe90635730800000000000000
+      internalID: 3986636331115155158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_49
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 336
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac77a03c84056b650800000000000000
+      internalID: 6248269806463252426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_50
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 336
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 363239768f304ab70800000000000000
+      internalID: 8909250328270152547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_51
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 336
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9d61880f86deecd0800000000000000
+      internalID: -2526846431096902241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_52
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 336
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3603d7f8a1b962b0800000000000000
+      internalID: -5590742123133336001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_53
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 336
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0337f47883e80b220800000000000000
+      internalID: 2499654166630069040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_54
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 336
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3423a0af16fe34f60800000000000000
+      internalID: 8017514965735453251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_55
+      rect:
+        serializedVersion: 2
+        x: 2054
+        y: 336
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a39cfc0b5e13a00800000000000000
+      internalID: 734620761801177642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_56
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 10
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82f542cc51e5fa080800000000000000
+      internalID: -9174010468218151128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_57
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 10
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79fbb8c3bfad14d0800000000000000
+      internalID: -3162178176642451076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_58
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 10
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f658988a6b85ae8a0800000000000000
+      internalID: -6275105589252487825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_59
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 10
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d255bcfc6fd4170800000000000000
+      internalID: 8164453071822597383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coffee-machine-object-working_60
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 10
+        width: 251
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2be1e402eb868b0800000000000000
+      internalID: -5158664327194037598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      coffee-machine-object-working_0: 2947413675827901210
+      coffee-machine-object-working_1: -4547437498808770581
+      coffee-machine-object-working_10: 4897211196458450470
+      coffee-machine-object-working_11: -495940521420484404
+      coffee-machine-object-working_12: 4960031755493195796
+      coffee-machine-object-working_13: -7512873775976686411
+      coffee-machine-object-working_14: 8957010911567534718
+      coffee-machine-object-working_15: 887357912594862687
+      coffee-machine-object-working_16: 2343801030263690732
+      coffee-machine-object-working_17: 4662837518180683744
+      coffee-machine-object-working_18: 3204390070610078993
+      coffee-machine-object-working_19: 7988154244073635217
+      coffee-machine-object-working_2: -3728540093992074836
+      coffee-machine-object-working_20: 5348675547506106033
+      coffee-machine-object-working_21: -8150905791589961368
+      coffee-machine-object-working_22: 6580533454749996754
+      coffee-machine-object-working_23: -8291479312139470989
+      coffee-machine-object-working_24: 7645817836203047729
+      coffee-machine-object-working_25: 454168688123160654
+      coffee-machine-object-working_26: 6611284068228086296
+      coffee-machine-object-working_27: 4344263918052658843
+      coffee-machine-object-working_28: 2714480128785289674
+      coffee-machine-object-working_29: 1963014906533317488
+      coffee-machine-object-working_3: -7146507423058726593
+      coffee-machine-object-working_30: 4958610675834719819
+      coffee-machine-object-working_31: 7401951428088854786
+      coffee-machine-object-working_32: 5948877052105217576
+      coffee-machine-object-working_33: 620636892927542380
+      coffee-machine-object-working_34: 7962032044545824564
+      coffee-machine-object-working_35: 1479955338563688738
+      coffee-machine-object-working_36: 7332471446840145492
+      coffee-machine-object-working_37: 8733688515229243119
+      coffee-machine-object-working_38: 6887989979824545847
+      coffee-machine-object-working_39: -8145507841420580031
+      coffee-machine-object-working_4: 4375070276216142282
+      coffee-machine-object-working_40: 3190826456697624035
+      coffee-machine-object-working_41: 593226503084572693
+      coffee-machine-object-working_42: -41543095974397157
+      coffee-machine-object-working_43: -137524172048349087
+      coffee-machine-object-working_44: 4695942797641837606
+      coffee-machine-object-working_45: 9217530533978958530
+      coffee-machine-object-working_46: 7012930548418697501
+      coffee-machine-object-working_47: 5117772936543833149
+      coffee-machine-object-working_48: 3986636331115155158
+      coffee-machine-object-working_49: 6248269806463252426
+      coffee-machine-object-working_5: -4277978369005259510
+      coffee-machine-object-working_50: 8909250328270152547
+      coffee-machine-object-working_51: -2526846431096902241
+      coffee-machine-object-working_52: -5590742123133336001
+      coffee-machine-object-working_53: 2499654166630069040
+      coffee-machine-object-working_54: 8017514965735453251
+      coffee-machine-object-working_55: 734620761801177642
+      coffee-machine-object-working_56: -9174010468218151128
+      coffee-machine-object-working_57: -3162178176642451076
+      coffee-machine-object-working_58: -6275105589252487825
+      coffee-machine-object-working_59: 8164453071822597383
+      coffee-machine-object-working_6: -1631842615918827265
+      coffee-machine-object-working_60: -5158664327194037598
+      coffee-machine-object-working_7: -3969989593953795569
+      coffee-machine-object-working_8: -5256615393468810745
+      coffee-machine-object-working_9: -6946959457238972788
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

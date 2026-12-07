@@ -35,6 +35,8 @@ public class GameManager : MonoBehaviour
 
     [Header("Day")]
     [Range(1, 60)] public int CurrentDay = 1;
+    public float timeTook { get; private set; }
+    public float DailyTips { get; private set; }
     public float DailyEarnings { get; private set; }
     public int CustomersServed { get; private set; }
     public float DailyRating => CustomersServed == 0 ? 0f : dailyStarTotal / (float)CustomersServed;
@@ -99,6 +101,7 @@ public class GameManager : MonoBehaviour
         if (dayTimeRemaining <= 0f)
         {
             dayEnding = true;
+            timeCompleted();
             StartCoroutine(EndDayTransition());
         }
     }
@@ -135,9 +138,22 @@ public class GameManager : MonoBehaviour
         }
 
         if (scene.name == EndOfDayScene)
-            ShowEndOfDaySummary();
+            //ShowEndOfDaySummary();
+            EODReport();
     }
 
+    void EODReport()
+    {
+        //on start, shut tablet off
+        EODTablet report = FindAnyObjectByType<EODTablet>();
+        if (report != null)
+        {
+            report.updateReport(timeTook, CustomersServed, dailyStarTotal, DailyTips, DailyEarnings, CurrentDay);
+        } else
+        {
+            Debug.Log("Umm report is null?");
+        }
+    }
     void ShowEndOfDaySummary()
     {
         TMP_Text titleText = FindEndOfDayText("EndOfDayTitle");
@@ -297,7 +313,7 @@ public class GameManager : MonoBehaviour
         UpdateKitchenHud();
     }
 
-    public void RecordRecipeOrderServed(IReadOnlyList<Recipe> recipes, bool orderMatched)
+    public void RecordOrderServed(IReadOnlyList<MenuEntry> items, bool orderMatched)
     {
         if (dayEnding)
             return;
@@ -306,23 +322,23 @@ public class GameManager : MonoBehaviour
 
         if (orderMatched)
         {
-            if (recipes == null || recipes.Count == 0)
+            if (items == null || items.Count == 0)
             {
-                Debug.LogError("Cannot record earnings for a served order without recipes.", this);
+                Debug.LogError("Cannot record earnings for a served order without items.", this);
             }
             else
             {
                 float orderEarnings = 0f;
-                foreach (Recipe recipe in recipes)
+                foreach (MenuEntry entry in items)
                 {
-                    if (recipe == null || recipe.menuPrice < 0f)
+                    if (entry == null || entry.menuPrice < 0f)
                     {
-                        Debug.LogError("Cannot record earnings for an order with an invalid recipe price.", this);
+                        Debug.LogError("Cannot record earnings for an order with an invalid menu price.", this);
                         orderEarnings = 0f;
                         break;
                     }
 
-                    orderEarnings += recipe.menuPrice;
+                    orderEarnings += entry.menuPrice;
                 }
 
                 DailyEarnings = Mathf.Round((DailyEarnings + orderEarnings) * 100f) / 100f;
@@ -363,7 +379,12 @@ public class GameManager : MonoBehaviour
         dayTimerText.text = string.Format("{0:00}:{1:00}", totalSeconds / 60, totalSeconds % 60);
     }
 
-    void ContinueToNextDay()
+    void timeCompleted()
+    {
+        timeTook = Mathf.Round((200f - dayTimeRemaining) * 100f) / 100f;
+    }
+
+    public void ContinueToNextDay()
     {
         if (CurrentDay >= 60)
             return;

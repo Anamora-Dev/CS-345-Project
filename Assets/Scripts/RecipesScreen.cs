@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class RecipesApp : MonoBehaviour
@@ -9,17 +10,23 @@ public class RecipesApp : MonoBehaviour
     public GameObject detailView;
 
     [Header("List")]
-    public Transform listContent;       // Scroll View > Viewport > Content
+    public Transform listContent;
     public RecipeRow rowPrefab;
 
     [Header("Detail")]
     public TMP_Text titleText;
     public Transform detailContent;
-    public GameObject guideRowPrefab;
-    public GameObject iconPrefab;
+    public ScrollRect detailScroll;
+    public RecipeGuideStepRow guideRowPrefab;
 
     void OnEnable()
     {
+        if (RecipeBook.Instance == null)
+        {
+            Debug.LogError($"{name}: no RecipeBook found. Add one to the first scene that loads.", this);
+            return;
+        }
+
         RecipeBook.Instance.OnChanged += BuildList;
         ShowList();
     }
@@ -39,45 +46,51 @@ public class RecipesApp : MonoBehaviour
 
     void BuildList()
     {
-        Debug.Log("BuildList: " + RecipeBook.Instance.allRecipes.Length + " recipes");
         Clear(listContent);
-        foreach (var r in RecipeBook.Instance.allRecipes)
+        foreach (var entry in RecipeBook.Instance.All)
         {
+            if (entry == null) continue;
             var row = Instantiate(rowPrefab, listContent);
-            row.Init(r, RecipeBook.Instance.IsUnlocked(r), ShowDetail);
+            row.Init(entry, RecipeBook.Instance.IsUnlocked(entry), ShowDetail);
         }
     }
 
-    void ShowDetail(Recipe recipe)
+    void ShowDetail(MenuEntry entry)
     {
         listView.SetActive(false);
         detailView.SetActive(true);
-        titleText.text = recipe.displayName;
+        titleText.text = entry.displayName;
         Clear(detailContent);
 
-        if (recipe.guideLines != null)
-            foreach (var line in recipe.guideLines)
-                AddRow(line.icons);
+        int stepNum = 1;
 
-        if (recipe.showAssemblyRow)
-            AddRow(GetAssemblyStack(recipe).ToArray());
+        if (entry.guideLines != null)
+            foreach (var line in entry.guideLines)
+                AddRow(stepNum++, line.tool, line.icons);
+
+        if (entry.showAssemblyRow && entry.recipe != null)
+            AddRow(stepNum++, "Assemble", GetAssemblyStack(entry.recipe).ToArray());
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)detailContent);
+        if (detailScroll != null) detailScroll.verticalNormalizedPosition = 1f; // scroll to top
     }
 
-    void AddRow(Sprite[] sprites)
+    void AddRow(int stepNumber, string tool, Sprite[] sprites)
     {
-        var row = Instantiate(guideRowPrefab, detailContent);
-        foreach (var s in sprites)
+        if (guideRowPrefab == null)
         {
-            if (s == null) continue;
-            var icon = Instantiate(iconPrefab, row.transform);
-            icon.GetComponent<UnityEngine.UI.Image>().sprite = s;
+            Debug.LogError($"{name}: guideRowPrefab is not assigned on RecipesApp", this);
+            return;
         }
+        var row = Instantiate(guideRowPrefab, detailContent);
+        row.Setup(stepNumber, tool, sprites);
     }
 
-    // Simulates the plate's visuals step by step to get the final layer order
+    // Replays the plate/bowl recipe's visual steps to get the final layers, bottom to top.
     List<Sprite> GetAssemblyStack(Recipe recipe)
     {
         var stack = new List<(int step, Sprite sprite)>();
+        if (recipe.steps == null) return new List<Sprite>();
 
         for (int i = 0; i < recipe.steps.Length; i++)
         {
@@ -90,7 +103,11 @@ public class RecipesApp : MonoBehaviour
             }
             if (s == null) continue;
 
-            switch (step.visualAction)
+            var action = step.visualAction;
+            if (step.placementType == Recipe.StepPlacementType.ReplaceWholeSprite)
+                action = Recipe.VisualAction.ReplaceWholePlate;   // same legacy rule as StepVisualizer
+
+            switch (action)
             {
                 case Recipe.VisualAction.AddLayer:
                     stack.Add((i, s));
@@ -114,6 +131,11 @@ public class RecipesApp : MonoBehaviour
 
     void Clear(Transform parent)
     {
-        foreach (Transform child in parent) Destroy(child.gameObject);
+        for (int i = parent.childCount - 1; i >= 0; i--)
+        {
+            var child = parent.GetChild(i).gameObject;
+            child.SetActive(false);   // layout ignores it immediately
+            Destroy(child);
+        }
     }
 }
