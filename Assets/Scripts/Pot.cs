@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// Put this on the POT. Drives the whole recipe:
 /// lid off -> tomato -> basil -> lid back on -> cooks.
@@ -22,6 +23,8 @@ public class PotController : MonoBehaviour
     [SerializeField] private float snapDistance = 1f;      // how close the lid must be to snap on
     [SerializeField] private float ingredientDropRadius = 1.2f; // how close an ingredient must be to count
     [SerializeField] private float cookTime = 3f;
+    [SerializeField] GameObject progressBar;
+    [SerializeField] Image timerFillImage;
     [SerializeField] private GameObject steamEffect;       // optional, shown while cooking
 
     public PotState State { get; private set; } = PotState.Empty;
@@ -80,8 +83,17 @@ public class PotController : MonoBehaviour
     {
         State = PotState.Cooking;
         if (steamEffect != null) steamEffect.SetActive(true);
+        if (progressBar) progressBar.SetActive(true);
 
-        yield return new WaitForSeconds(cookTime);
+        float t = 0f;
+        while (t < cookTime)
+        {
+            t += Time.deltaTime;
+            SetProgress(t / cookTime);
+            yield return null;
+        }
+        SetProgress(1f);
+        yield return new WaitForSeconds(0.2f);  
 
         potRenderer.sprite = cookedSprite;
         if (steamEffect != null) steamEffect.SetActive(false);
@@ -103,5 +115,11 @@ public class PotController : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, snapDistance);
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, ingredientDropRadius);
+    }
+
+    void SetProgress(float progress)
+    {
+        if (timerFillImage != null)
+            timerFillImage.fillAmount = Mathf.Clamp01(progress);
     }
 }

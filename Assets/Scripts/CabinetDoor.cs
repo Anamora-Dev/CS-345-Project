@@ -8,6 +8,7 @@ public class CabinetDoor : MonoBehaviour
 
     [SerializeField] private Collider2D closedCollider;
     [SerializeField] private Collider2D openCollider;
+    [SerializeField] AudioSource cabinetSound;
 
     private Camera cam;
     private bool isOpen;
@@ -37,7 +38,11 @@ public class CabinetDoor : MonoBehaviour
         if (activeCollider != null && activeCollider.OverlapPoint(mouseWorld))
         {
             bool opening = !isOpen;
-            SetOpen(!isOpen);
+            SetOpen(opening);
+            if (cabinetSound != null ) {
+                cabinetSound.time = 0.3f;
+                cabinetSound?.Play();
+            }
 
             if (opening)
                 JustOpened = true;

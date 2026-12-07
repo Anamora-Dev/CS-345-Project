@@ -33,6 +33,7 @@ public class Vessel : MonoBehaviour, IDropTarget
     [Header("Cooking feedback (optional)")]
     [SerializeField] GameObject progressBar;
     [SerializeField] Transform fillPivot;
+    [SerializeField] AudioSource cookingSound;
     [SerializeField] GameObject steamEffect;
 
     RecipeTracker tracker;
@@ -129,6 +130,7 @@ public class Vessel : MonoBehaviour, IDropTarget
         cooking = true;
         if (steamEffect) steamEffect.SetActive(true);
         if (progressBar) progressBar.SetActive(true);
+        if (cookingSound) cookingSound.Play();
 
         float t = 0f;
         while (t < recipe.cookTime)
@@ -142,7 +144,7 @@ public class Vessel : MonoBehaviour, IDropTarget
 
         if (progressBar) progressBar.SetActive(false);
         if (steamEffect) steamEffect.SetActive(false);
-
+        if (cookingSound) cookingSound.Stop();
         if (recipe.outputMode == Recipe.OutputMode.BecomeSpawner)
         {
             BeginServing(recipe);

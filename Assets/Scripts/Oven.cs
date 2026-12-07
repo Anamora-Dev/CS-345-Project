@@ -30,6 +30,7 @@ public class Oven : MonoBehaviour
     [SerializeField] GameObject progressBar;
     //[SerializeField] Transform fillPivot;
     [SerializeField] Image fillImage;
+    [SerializeField] AudioSource ovenDing;
 
     Tray tray;
 
@@ -304,6 +305,8 @@ public class Oven : MonoBehaviour
             yield return null;
         }
 
+        if (ovenDing)
+            ovenDing.Play();
         SetProgress(1f);
 
         // Replace each recognized ingredient with its cooked output.

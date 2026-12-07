@@ -11,6 +11,7 @@ public class Door : MonoBehaviour
 
     [Tooltip("Spawners (or anything else) that should only exist while this door is open.")]
     [SerializeField] private GameObject[] contents;
+    [SerializeField] AudioSource doorSound;
 
     private Camera cam;
     private bool isOpen;
@@ -44,6 +45,10 @@ public class Door : MonoBehaviour
         {
             bool opening = !isOpen;
             SetOpen(opening);
+            if (doorSound != null ) {
+                doorSound.time = 0.3f;
+                doorSound?.Play();
+            }
 
             if (opening)
                 openedFrame = Time.frameCount;
