@@ -445,6 +445,8 @@ public class Customers : MonoBehaviour
             return false;
 
         behavior.RecordServedOrder(matched);
+        if (!matched)
+            behavior.BecomeAngry();
         behavior.StartLeaving();
         if (GameManager.Instance == null)
             Debug.LogError("Cannot record the served order because GameManager is unavailable.", this);

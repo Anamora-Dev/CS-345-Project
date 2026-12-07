@@ -327,10 +327,10 @@ public class GameManager : MonoBehaviour
         if (dayEnding)
             return;
 
-        CustomersServed++;
-
         if (orderMatched)
         {
+            CustomersServed++;
+
             if (items == null || items.Count == 0)
             {
                 Debug.LogError("Cannot record earnings for a served order without items.", this);

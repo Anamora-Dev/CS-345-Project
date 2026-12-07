@@ -99,6 +99,13 @@ public class CustomerBehavior : MonoBehaviour
         }
     }
 
+    public void BecomeAngry()
+    {
+        mood = CustomerMood.Angry;
+        if (bodyImage != null && appearance != null)
+            bodyImage.sprite = appearance.angrySprite;
+    }
+
     public void SetMenuOrder(int number, MenuEntry[] entries)
     {
         orderNumber = number;
