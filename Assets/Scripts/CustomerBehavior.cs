@@ -112,11 +112,16 @@ public class CustomerBehavior : MonoBehaviour
 
         moodChangeTimer += Time.deltaTime;
 
-        if (moodChangeTimer >= 30f && mood == CustomerMood.Default)
+        int day = Mathf.Clamp(GameManager.Instance.CurrentDay, 1, 60);
+        float annoyedAfter = day <= 20 ? 60f : day <= 40 ? 45f : 30f;
+        float angryAfter = day <= 20 ? 120f : day <= 40 ? 90f : 60f;
+        float leaveAfter = day <= 20 ? 180f : day <= 40 ? 120f : 90f;
+
+        if (moodChangeTimer >= annoyedAfter && mood == CustomerMood.Default)
             ChangeMood();
-        else if (moodChangeTimer >= 60f && mood == CustomerMood.Annoyed)
+        else if (moodChangeTimer >= angryAfter && mood == CustomerMood.Annoyed)
             ChangeMood();
-        else if (moodChangeTimer >= 90f && mood == CustomerMood.Angry)
+        else if (moodChangeTimer >= leaveAfter && mood == CustomerMood.Angry)
             StartLeaving();
     }
 }
