@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 63580e75d059907468155ac91a4e8d5c
+guid: 26776dcfdf0d8bc4481203aaf9132eb5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -73812088644003407
-    second: mintplant_0
+      213: 4999487572949306710
+    second: pixel-lily-tattoo-stockcake-1.png_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: mintplant_0
+      name: pixel-lily-tattoo-stockcake-1.png_0
       rect:
         serializedVersion: 2
-        x: 421
-        y: 23
-        width: 437
-        height: 746
+        x: 0
+        y: 0
+        width: 300
+        height: 261
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1b99e34eb44c9fef0800000000000000
-      internalID: -73812088644003407
+      spriteID: 65d8f9c857fb16540800000000000000
+      internalID: 4999487572949306710
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      mintplant_0: -73812088644003407
+      pixel-lily-tattoo-stockcake-1.png_0: 4999487572949306710
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

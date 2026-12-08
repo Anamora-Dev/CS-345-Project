@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9aa754ecbe133a24d9036bcc2212531f
+guid: ec1f4a2c857fa4c4e9bdd9a385785978
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4932088925097184375
-    second: pixel-plant-flower-pot-vector-illustration_1316704-41524-1.png_0
+      213: -9216683464888142297
+    second: sheet (3)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pixel-plant-flower-pot-vector-illustration_1316704-41524-1.png_0
+      name: sheet (3)_0
       rect:
         serializedVersion: 2
-        x: 116
-        y: 14
-        width: 146
-        height: 185
+        x: 0
+        y: 0
+        width: 1053
+        height: 718
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 983b1f20143bd8bb0800000000000000
-      internalID: -4932088925097184375
+      spriteID: 72630248833c71080800000000000000
+      internalID: -9216683464888142297
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pixel-plant-flower-pot-vector-illustration_1316704-41524-1.png_0: -4932088925097184375
+      sheet (3)_0: -9216683464888142297
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
