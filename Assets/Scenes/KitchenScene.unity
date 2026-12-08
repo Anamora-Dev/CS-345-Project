@@ -8116,7 +8116,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fa16e8c64d0d6045965ef9821782cca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
-  prefab: {fileID: 0}
+  prefab: {fileID: 3236025606267294181, guid: e4837e64ebc731d4ea299e33dd290b01, type: 3}
   door: {fileID: 2133422730}
   interactable: 1
 --- !u!114 &659379644
@@ -8131,7 +8131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fa16e8c64d0d6045965ef9821782cca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
-  prefab: {fileID: 0}
+  prefab: {fileID: 1894178788821398106, guid: 06de53b783938fa4b812931a60f60a0d, type: 3}
   door: {fileID: 2133422730}
   interactable: 1
 --- !u!1 &675333929
@@ -10550,7 +10550,7 @@ Transform:
   m_GameObject: {fileID: 865720054}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.35931158, y: 0.053750634, z: 0}
+  m_LocalPosition: {x: -0.03, y: -0.59, z: 0}
   m_LocalScale: {x: 0.55, y: 0.55, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
