@@ -447,11 +447,15 @@ public class Customers : MonoBehaviour
         behavior.RecordServedOrder(matched);
         if (!matched)
             behavior.BecomeAngry();
-        behavior.StartLeaving();
+
+        int stars = 0;
         if (GameManager.Instance == null)
             Debug.LogError("Cannot record the served order because GameManager is unavailable.", this);
         else
-            GameManager.Instance.RecordOrderServed(behavior.orderEntries, matched, behavior.mood);
+            stars = GameManager.Instance.RecordOrderServed(behavior.orderEntries, matched, behavior.mood);
+
+        behavior.ShowRatingStars(stars);
+        behavior.StartLeaving();
         OrderServed?.Invoke(customerId, matched);
         return true;
     }

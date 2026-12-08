@@ -115,11 +115,11 @@ public class EODTablet : MonoBehaviour
     }
     public void testReport(){
         Debug.Log("Testing report update");
-        updateReport(120f, 50, 4, 25.5f, 100.75f, 5);
+        updateReport(120f, 50, 2.4f, 25.5f, 100.75f, 5);
         Debug.Log("Report updated");
     }
 
-    public void updateReport(float theTime, int customers, int rating, float tips, float earnings, int day)
+    public void updateReport(float theTime, int customers, float rating, float tips, float earnings, int day)
     {
         TMP_Text timeTook = TabletOn.transform.Find("Time").GetComponent<TMP_Text>();
         TMP_Text customersServed = TabletOn.transform.Find("Customers").GetComponent<TMP_Text>();
@@ -130,7 +130,7 @@ public class EODTablet : MonoBehaviour
 
         timeTook.text = "Time Completed: " + string.Format("{0:00}:{1:00}", Mathf.FloorToInt(theTime / 60), Mathf.FloorToInt(theTime % 60));
         customersServed.text = "Customers Served: " + customers;
-        dailyRating.text = "Average Rating: " + rating +" stars";
+        dailyRating.text = "Average Rating: " + rating.ToString("0.0", CultureInfo.InvariantCulture) + " stars";
         dailyTips.text = "Tips Received: $" + tips.ToString("0.00", CultureInfo.InvariantCulture);
         dailyEarnings.text = "Money Earned: $" + earnings;
         complete.text = "Day " + day + " Complete!";

@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
     public float DailyTips { get; private set; }
     public float DailyEarnings { get; private set; }
     public int CustomersServed { get; private set; }
-    public float DailyRating => CustomersServed == 0 ? 0f : dailyStarTotal / (float)CustomersServed;
+    public float DailyRating => dailyRatingCount == 0 ? 0f : dailyStarTotal / (float)dailyRatingCount;
     public bool IsDayEnding => dayEnding;
 
     [Header("Current order (read by the kitchen scene)")]
@@ -61,6 +61,7 @@ public class GameManager : MonoBehaviour
     private bool dayTimerStarted;
     private bool dayEnding;
     private int dailyStarTotal;
+    private int dailyRatingCount;
     private int lastDisplayedSecond = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -150,7 +151,7 @@ public class GameManager : MonoBehaviour
         EODTablet report = FindAnyObjectByType<EODTablet>();
         if (report != null)
         {
-            report.updateReport(timeTook, CustomersServed, dailyStarTotal, DailyTips, DailyEarnings, CurrentDay);
+            report.updateReport(timeTook, CustomersServed, DailyRating, DailyTips, DailyEarnings, CurrentDay);
         } else
         {
             Debug.Log("Umm report is null?");
@@ -320,16 +321,23 @@ public class GameManager : MonoBehaviour
         DailyEarnings = Mathf.Round((DailyEarnings + payout.total) * 100f) / 100f;
         CustomersServed++;
         dailyStarTotal += payout.stars;
+        dailyRatingCount++;
         UpdateKitchenHud();
     }
 
-    public void RecordOrderServed(
+    public int RecordOrderServed(
         IReadOnlyList<MenuEntry> items,
         bool orderMatched,
         CustomerMood customerMood)
     {
         if (dayEnding)
-            return;
+            return 0;
+
+        int stars = !orderMatched ? 0 :
+            customerMood == CustomerMood.Default ? 3 :
+            customerMood == CustomerMood.Annoyed ? 2 : 1;
+        dailyStarTotal += stars;
+        dailyRatingCount++;
 
         if (orderMatched)
         {
@@ -365,6 +373,15 @@ public class GameManager : MonoBehaviour
         }
 
         UpdateKitchenHud();
+        return stars;
+    }
+
+    public void RecordUnservedOrderRating()
+    {
+        if (dayEnding)
+            return;
+
+        dailyRatingCount++;
     }
 
     void UpdateKitchenHud()
@@ -417,6 +434,7 @@ public class GameManager : MonoBehaviour
         DailyTips = 0f;
         CustomersServed = 0;
         dailyStarTotal = 0;
+        dailyRatingCount = 0;
         dayTimerStarted = false;
         dayDurationSeconds = 0f;
         dayEnding = false;
