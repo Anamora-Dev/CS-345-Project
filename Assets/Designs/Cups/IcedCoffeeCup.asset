@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e051acba198369479555ef65b7a1d9a, type: 3}
   m_Name: IcedCoffeeCup
   m_EditorClassIdentifier: Assembly-CSharp::CupDesign
-  sprite: {fileID: 0}
+  sprite: {fileID: -5429487564843794648, guid: f5d8de6b1a2010d4d979beca1384ebd5, type: 3}
