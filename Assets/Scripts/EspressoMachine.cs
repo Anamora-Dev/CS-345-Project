@@ -21,6 +21,9 @@ public class EspressoMachine : MonoBehaviour
     [SerializeField] string brewState = "Brew";
     [SerializeField] string idleState = "Idle";
     [SerializeField] float brewTimeWithoutAnimator = 2f;
+    [SerializeField] GameObject progressBar;
+    [SerializeField] UnityEngine.UI.Image timerFillImage;
+    [SerializeField] AudioSource brewSound;
 
     bool busy;
     Cup cupInSpot;
@@ -37,6 +40,19 @@ public class EspressoMachine : MonoBehaviour
         // (Make Idle the default/orange state in the Animator window.)
         if (animator)
             animator.Play(idleState, 0, 0f);
+
+        progressBar?.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (busy && animator)
+        {
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            if (state.IsName(brewState))
+                SetProgress(state.normalizedTime);
+        }
+        
     }
 
     void OnEnable()  => Draggable.AnyDropped += OnAnyDropped;
@@ -114,6 +130,11 @@ public class EspressoMachine : MonoBehaviour
         position.z = cup.transform.position.z;
         cup.transform.position = position;
 
+        // Show progress bar
+        SetProgress(0f);
+        progressBar?.SetActive(true);
+        brewSound?.Play();
+
         // Same animation no matter which cup
         if (animator)
         {
@@ -124,6 +145,11 @@ public class EspressoMachine : MonoBehaviour
         {
             yield return new WaitForSeconds(brewTimeWithoutAnimator);
         }
+
+        brewSound?.Stop();
+        SetProgress(1f);
+        yield return new WaitForSeconds(0.2f);
+        progressBar?.SetActive(false);
 
         if (cup != null && !cup.TryAdd(drink))
         {
@@ -144,5 +170,11 @@ public class EspressoMachine : MonoBehaviour
 
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(cupSpot.position, snapDistance);
+    }
+
+    void SetProgress(float p)
+    {
+        if (timerFillImage != null)
+            timerFillImage.fillAmount = Mathf.Clamp01(p);
     }
 }

@@ -10,9 +10,12 @@ using UnityEngine.UI;
 public class VanServiceController : MonoBehaviour
 {
     [Header("Van scene (the window is part of the background image)")]
-    [SerializeField] Image windowImage;      // drag the Background object here
-    [SerializeField] Sprite windowClosed;    // van_scene_closed
-    [SerializeField] Sprite windowOpen;      // van_scene_open
+    [SerializeField] Image BackgroundImg;      // drag the Background object here
+    [SerializeField] Sprite stadiumBackground, beachBackground, cityBackground;
+    [SerializeField] Image TruckImg;           // drag the Truck object here
+    [SerializeField] Sprite closedTruck, OpenTruck;
+    //[SerializeField] Sprite windowClosed;    // van_scene_closed
+    //[SerializeField] Sprite windowOpen;      // van_scene_open
     [SerializeField] Image signImage;
     [SerializeField] Sprite signClosed;
     [SerializeField] Sprite signOpen;
@@ -93,7 +96,7 @@ public class VanServiceController : MonoBehaviour
     {
         yield return new WaitForSeconds(0.5f);
 
-        windowImage.sprite = windowOpen;            // 1. shutter opens
+        TruckImg.sprite = OpenTruck;            // 1. shutter opens
         yield return new WaitForSeconds(0.5f);
 
         signImage.sprite = signOpen;                // 2. OPEN sign
@@ -164,7 +167,7 @@ public class VanServiceController : MonoBehaviour
 
     void SetShopOpen(bool open)
     {
-        windowImage.sprite = open ? windowOpen : windowClosed;
+        TruckImg.sprite = open ? OpenTruck : closedTruck;
         signImage.sprite = open ? signOpen : signClosed;
     }
 
@@ -224,5 +227,27 @@ public class VanServiceController : MonoBehaviour
     {
         if (totalCoinsText != null)
             totalCoinsText.text = GameManager.Instance.Coins.ToString();
+    }
+
+    public void changeBackgroundImage(string location)
+    {
+        if (BackgroundImg != null)
+        {
+            switch (location)
+            {
+                case "stadium":
+                    BackgroundImg.sprite = stadiumBackground;
+                    break;
+                case "beach":
+                    BackgroundImg.sprite = beachBackground;
+                    break;
+                case "city":
+                    BackgroundImg.sprite = cityBackground;
+                    break;
+                default:
+                    Debug.LogWarning("Unknown location: " + location);
+                    break;
+            }
+        }
     }
 }

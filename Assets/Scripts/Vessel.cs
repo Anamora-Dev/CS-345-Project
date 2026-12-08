@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 /// Pot, pan, toaster, blender, soup pot... anything that cooks. Ingredients are added in recipe order.
 /// Each step's Visual Action decides how it looks: Add Layer draws on top of the vessel, Replace Whole Plate
@@ -32,6 +33,7 @@ public class Vessel : MonoBehaviour, IDropTarget
     [Header("Cooking feedback (optional)")]
     [SerializeField] GameObject progressBar;
     [SerializeField] Transform fillPivot;
+    [SerializeField] AudioSource cookingSound;
     [SerializeField] GameObject steamEffect;
 
     RecipeTracker tracker;
@@ -128,6 +130,7 @@ public class Vessel : MonoBehaviour, IDropTarget
         cooking = true;
         if (steamEffect) steamEffect.SetActive(true);
         if (progressBar) progressBar.SetActive(true);
+        if (cookingSound) cookingSound.Play();
 
         float t = 0f;
         while (t < recipe.cookTime)
@@ -141,7 +144,7 @@ public class Vessel : MonoBehaviour, IDropTarget
 
         if (progressBar) progressBar.SetActive(false);
         if (steamEffect) steamEffect.SetActive(false);
-
+        if (cookingSound) cookingSound.Stop();
         if (recipe.outputMode == Recipe.OutputMode.BecomeSpawner)
         {
             BeginServing(recipe);
@@ -242,12 +245,27 @@ public class Vessel : MonoBehaviour, IDropTarget
 
     void SetProgress(float p)
     {
-        if (!fillPivot) return;
+        /*if (!fillPivot) return;
         p = Mathf.Clamp01(p);
         float width = fillWidth * p;
         fillPivot.localScale = new Vector3(width, fillScale.y, fillScale.z);
         fillPivot.localPosition = new Vector3(-(fillWidth - width) / 2f,
-            fillPivot.localPosition.y, fillPivot.localPosition.z);
+            fillPivot.localPosition.y, fillPivot.localPosition.z);*/
+        
+        if (!fillPivot) return;
+        p = Mathf.Clamp01(p);
+
+        Image fillImage = fillPivot.GetComponent<Image>();
+        if (fillImage != null)
+        {
+            fillImage.fillAmount = p;
+            return;
+        }
+
+        float width = fillWidth * p;
+        //fillPivot.localScale = new Vector3(width, fillScale.y, fillScale.z);
+        //fillPivot.localPosition = new Vector3(-(fillWidth - width) / 2f,
+         //   fillPivot.localPosition.y, fillPivot.localPosition.z);
     }
 
     void Log(string msg)
