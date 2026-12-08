@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e70803a5890c84e49852897b6457983a
+guid: 34915594016a17a409122ba4a6b4bdfe
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 654719194234039316
-    second: pixel-art-illustration-whole-romaine-lettuce-head-pure-white-background-vibrant-green-showing-its-crisp-layered-419284603-removebg-preview-1.png (2)_0
+      213: 2937974946304116695
+    second: fresh-green-lettuce-close-up-water-droplets-detailed-pixel-art-healthy-food-pixel-art-illustration-vibrant-green-lettuce-419177811-1.png (1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pixel-art-illustration-whole-romaine-lettuce-head-pure-white-background-vibrant-green-showing-its-crisp-layered-419284603-removebg-preview-1.png (2)_0
+      name: fresh-green-lettuce-close-up-water-droplets-detailed-pixel-art-healthy-food-pixel-art-illustration-vibrant-green-lettuce-419177811-1.png (1)_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 5
-        width: 80
-        height: 89
+        x: 2
+        y: 0
+        width: 190
+        height: 189
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 41c23f763a7061900800000000000000
-      internalID: 654719194234039316
+      spriteID: 7d74479c5a8c5c820800000000000000
+      internalID: 2937974946304116695
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pixel-art-illustration-whole-romaine-lettuce-head-pure-white-background-vibrant-green-showing-its-crisp-layered-419284603-removebg-preview-1.png (2)_0: 654719194234039316
+      fresh-green-lettuce-close-up-water-droplets-detailed-pixel-art-healthy-food-pixel-art-illustration-vibrant-green-lettuce-419177811-1.png (1)_0: 2937974946304116695
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -28,13 +28,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6623602802353874730}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.5735764, w: 0.8191521}
+  m_LocalRotation: {x: 0, y: 0, z: -0.21643952, w: 0.97629607}
   m_LocalPosition: {x: 1.9600358, y: 2.2416573, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.85, z: 1}
+  m_LocalScale: {x: 0.55, y: 0.64, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 70}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -25}
 --- !u!212 &3122310499372561004
 SpriteRenderer:
   serializedVersion: 3
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 15
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 654719194234039316, guid: e70803a5890c84e49852897b6457983a, type: 3}
+  m_Sprite: {fileID: -2928773047365896826, guid: 71079311b3708cf49b9e9273a368fea7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -133,7 +133,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.8, y: 0.89}
+    oldSize: {x: 1.22, y: 0.74}
     newSize: {x: 0.8, y: 0.89}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -170,5 +170,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient
   data: {fileID: 11400000, guid: 83b5f3b551ed1c14f8c5586369764759, type: 2}
   debugLogs: 0
-  cookedSprite: {fileID: 0}
   discardIfRejected: 0
