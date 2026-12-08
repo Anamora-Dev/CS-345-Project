@@ -205,8 +205,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -1778389643
-  m_SortingLayer: 7
+  m_SortingLayerID: -81679761
+  m_SortingLayer: 12
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5349404225209211934, guid: 378f84b11e870ae4da35e5c2685cfeb1, type: 3}
@@ -235,9 +235,11 @@ MonoBehaviour:
   baseRenderer: {fileID: 6539188630450731784}
   foodRenderer: {fileID: 4373650766551216900}
   foodAnchor: {fileID: 4117286517258770653}
-  knownRecipes: []
+  knownRecipes:
+  - {fileID: 11400000, guid: 8abe1e1c5a440734dbd013d95e0c0244, type: 2}
   customSnapPoints: []
   orderPerStep: 10
+  design: {fileID: 11400000, guid: 3f1f85133ec012e40bfca903a327122b, type: 2}
 --- !u!61 &7169901272488565871
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -276,7 +278,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.51, y: 1.79}
+    oldSize: {x: 2.61, y: 1.86}
     newSize: {x: 2.51, y: 1.79}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

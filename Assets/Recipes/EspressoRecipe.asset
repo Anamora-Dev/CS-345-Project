@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: EspressoRecipe
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
   steps:
-  - ingredient: {fileID: 11400000, guid: 4e6c0d499db8cc341870a3aa4585ce29, type: 2}
+  - ingredient: {fileID: 11400000, guid: 590fe855bd10d7742852c079fe3d3f11, type: 2}
     visualAction: 1
     placementType: 0
     snapPointIndex: 0
     targetStepIndex: 0
     plateSprite: {fileID: 873888915478305239, guid: 378f84b11e870ae4da35e5c2685cfeb1, type: 3}
-    plateVisual: {fileID: 0}
+    plateVisual: {fileID: 2168473939402664478, guid: dfc0361873aa6c944a5c12b539b51ea0, type: 3}
     overrideSortingLayer: 0
     sortingLayerName: 
   cookTime: 3

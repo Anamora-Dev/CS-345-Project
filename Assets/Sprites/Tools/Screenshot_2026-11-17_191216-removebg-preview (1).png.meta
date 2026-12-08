@@ -121,12 +121,12 @@ TextureImporter:
       name: Screenshot_2026-11-17_191216-removebg-preview (1)_0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 194
-        width: 251
-        height: 178
+        x: 0
+        y: 188
+        width: 260
+        height: 184
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -143,12 +143,12 @@ TextureImporter:
       name: Screenshot_2026-11-17_191216-removebg-preview (1)_1
       rect:
         serializedVersion: 2
-        x: 8
-        y: 8
-        width: 251
-        height: 179
+        x: 0
+        y: 1
+        width: 261
+        height: 186
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -165,7 +165,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a0263b419e7bb7c468fca98e27a7e33d
     internalID: 0
     vertices: []
     indices: 

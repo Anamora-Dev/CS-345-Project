@@ -8,9 +8,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9096625807487787904, guid: 17a6468e656d60142a7558ad3269c92f, type: 3}
+      propertyPath: knownRecipes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -9096625807487787904, guid: 17a6468e656d60142a7558ad3269c92f, type: 3}
+      propertyPath: 'knownRecipes.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d27811b37920db542a4bcd783c746721, type: 2}
+    - target: {fileID: -9096625807487787904, guid: 17a6468e656d60142a7558ad3269c92f, type: 3}
+      propertyPath: 'knownRecipes.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 2d5eaf1bb79cc364b9e2ee6c20ddbe87, type: 2}
     - target: {fileID: 2858080765491713600, guid: 17a6468e656d60142a7558ad3269c92f, type: 3}
       propertyPath: m_Name
-      value: PlatePrefab Variant
+      value: SmallPlate
       objectReference: {fileID: 0}
     - target: {fileID: 5578639985801333451, guid: 17a6468e656d60142a7558ad3269c92f, type: 3}
       propertyPath: m_LocalScale.x
