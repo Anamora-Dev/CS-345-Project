@@ -451,7 +451,7 @@ public class Customers : MonoBehaviour
         if (GameManager.Instance == null)
             Debug.LogError("Cannot record the served order because GameManager is unavailable.", this);
         else
-            GameManager.Instance.RecordOrderServed(behavior.orderEntries, matched);
+            GameManager.Instance.RecordOrderServed(behavior.orderEntries, matched, behavior.mood);
         OrderServed?.Invoke(customerId, matched);
         return true;
     }

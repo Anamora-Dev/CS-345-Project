@@ -55,6 +55,7 @@ public class GameManager : MonoBehaviour
     private TMP_Text dayTimerText;
     private TMP_Text customersServedText;
     private TMP_Text dailyEarningsText;
+    private TMP_Text dailyTipsText;
     private float dayTimeRemaining;
     private float dayDurationSeconds;
     private bool dayTimerStarted;
@@ -128,7 +129,7 @@ public class GameManager : MonoBehaviour
 
             customersServedText = FindKitchenHudText("CustomersServedText");
             dailyEarningsText = FindKitchenHudText("MoneyEarnedText");
-            FindKitchenHudText("TipsText");
+            dailyTipsText = FindKitchenHudText("TipsText");
 
             if (!dayTimerStarted)
                 StartDayTimer();
@@ -322,7 +323,10 @@ public class GameManager : MonoBehaviour
         UpdateKitchenHud();
     }
 
-    public void RecordOrderServed(IReadOnlyList<MenuEntry> items, bool orderMatched)
+    public void RecordOrderServed(
+        IReadOnlyList<MenuEntry> items,
+        bool orderMatched,
+        CustomerMood customerMood)
     {
         if (dayEnding)
             return;
@@ -351,6 +355,12 @@ public class GameManager : MonoBehaviour
                 }
 
                 DailyEarnings = Mathf.Round((DailyEarnings + orderEarnings) * 100f) / 100f;
+
+                int tipPercent = customerMood == CustomerMood.Default ? 25 :
+                    customerMood == CustomerMood.Annoyed ? 10 : 0;
+                int tip = Mathf.RoundToInt(orderEarnings * tipPercent / 100f);
+                DailyTips = Mathf.Round((DailyTips + tip) * 100f) / 100f;
+                Coins += tip;
             }
         }
 
@@ -364,6 +374,9 @@ public class GameManager : MonoBehaviour
         if (dailyEarningsText != null)
             dailyEarningsText.text = "Earnings: $" +
                                      DailyEarnings.ToString("0.00", CultureInfo.InvariantCulture);
+        if (dailyTipsText != null)
+            dailyTipsText.text = "Tips: $" +
+                                 DailyTips.ToString("0.00", CultureInfo.InvariantCulture);
     }
 
     void StartDayTimer()
@@ -401,6 +414,7 @@ public class GameManager : MonoBehaviour
 
         CurrentDay++;
         DailyEarnings = 0f;
+        DailyTips = 0f;
         CustomersServed = 0;
         dailyStarTotal = 0;
         dayTimerStarted = false;
