@@ -177,8 +177,8 @@ public class TicketRail : MonoBehaviour
         if (TryGetCounterTrayAtScreenPosition(draggable.LastDropScreenPosition,
                 out Collider2D dropZone, out Vector2 worldPoint))
         {
-            List<Dish> dishes = FindCompletedDishes(dropZone, worldPoint, out bool droppedOnFood);
-            if (droppedOnFood)
+            List<Dish> dishes = FindDishes(dropZone, worldPoint, out bool droppedOnDish);
+            if (droppedOnDish)
             {
                 bool orderMatched = OrdersMatch(ticket.OrderedItems, dishes);
                 if (customers != null && customers.TryServeOrder(customerId, orderMatched))
@@ -222,7 +222,7 @@ public class TicketRail : MonoBehaviour
         foreach (Collider2D foodCollider in Physics2D.OverlapPointAll(worldPoint))
         {
             Dish dish = foodCollider.GetComponentInParent<Dish>();
-            if (dish == null || dish.CompletedRecipe == null)
+            if (dish == null)
                 continue;
 
             foreach (Collider2D candidate in counterTrayDropZones)
@@ -238,25 +238,24 @@ public class TicketRail : MonoBehaviour
         return false;
     }
 
-    private static List<Dish> FindCompletedDishes(
+    private static List<Dish> FindDishes(
         Collider2D dropZone,
         Vector2 dropPoint,
-        out bool droppedOnFood)
+        out bool droppedOnDish)
     {
         List<Dish> dishes = new List<Dish>();
         HashSet<Dish> foundDishes = new HashSet<Dish>();
-        droppedOnFood = false;
+        droppedOnDish = false;
 
         Collider2D[] overlaps = Physics2D.OverlapAreaAll(dropZone.bounds.min, dropZone.bounds.max);
         foreach (Collider2D overlap in overlaps)
         {
             Dish dish = overlap != null ? overlap.GetComponentInParent<Dish>() : null;
-            if (dish == null || dish.CompletedRecipe == null ||
-                !dropZone.Distance(overlap).isOverlapped)
+            if (dish == null || !dropZone.Distance(overlap).isOverlapped)
                 continue;
 
             if (overlap.OverlapPoint(dropPoint))
-                droppedOnFood = true;
+                droppedOnDish = true;
             if (foundDishes.Add(dish))
                 dishes.Add(dish);
         }
