@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,6 +27,10 @@ public class CustomerBehavior : MonoBehaviour
     public bool? ServedOrderMatched { get; private set; }
     public int orderNumber;
     public MenuEntry[] orderEntries;
+    private RectTransform ratingStarsRow;
+
+    private static Sprite cachedRatingStarSprite;
+    private static bool attemptedToLoadRatingStarSprite;
 
     public void Initialize(CustomerAppearance customerAppearance)
     {
@@ -73,7 +78,133 @@ public class CustomerBehavior : MonoBehaviour
 
     public void StartLeaving()
     {
+        if (state == CustomerState.Leaving)
+            return;
+
+        if (OrderAccepted && !ServedOrderMatched.HasValue)
+        {
+            if (GameManager.Instance == null)
+                Debug.LogError("Cannot record an unserved order rating because GameManager is unavailable.", this);
+            else
+                GameManager.Instance.RecordUnservedOrderRating();
+        }
+
         state = CustomerState.Leaving;
+    }
+
+    public void ShowRatingStars(int stars)
+    {
+        if (stars <= 0)
+            return;
+
+        if (stars > 3)
+        {
+            Debug.LogError("Customer rating must be between zero and three stars.", this);
+            return;
+        }
+
+        if (bodyImage == null)
+        {
+            Debug.LogError("Cannot show customer rating stars because the Body Image is missing.", this);
+            return;
+        }
+
+        Sprite starSprite = GetRatingStarSprite();
+        if (starSprite == null)
+            return;
+
+        if (ratingStarsRow != null)
+            Destroy(ratingStarsRow.gameObject);
+
+        const float starSize = 24f;
+        const float starSpacing = 3f;
+        float rowWidth = stars * starSize + (stars - 1) * starSpacing;
+        GameObject rowObject = new GameObject("RatingStars", typeof(RectTransform));
+        ratingStarsRow = rowObject.GetComponent<RectTransform>();
+        ratingStarsRow.SetParent(bodyImage.rectTransform, false);
+        ratingStarsRow.anchorMin = new Vector2(0.5f, 1f);
+        ratingStarsRow.anchorMax = new Vector2(0.5f, 1f);
+        ratingStarsRow.pivot = new Vector2(0.5f, 0f);
+        ratingStarsRow.anchoredPosition = new Vector2(0f, -4f);
+        ratingStarsRow.sizeDelta = new Vector2(rowWidth, starSize);
+
+        for (int i = 0; i < stars; i++)
+        {
+            GameObject starObject = new GameObject(
+                "RatingStar" + (i + 1),
+                typeof(RectTransform),
+                typeof(CanvasRenderer),
+                typeof(Image));
+            RectTransform starRect = starObject.GetComponent<RectTransform>();
+            starRect.SetParent(ratingStarsRow, false);
+            starRect.anchorMin = new Vector2(0.5f, 0.5f);
+            starRect.anchorMax = new Vector2(0.5f, 0.5f);
+            starRect.pivot = new Vector2(0.5f, 0.5f);
+            starRect.sizeDelta = new Vector2(starSize, starSize);
+            starRect.anchoredPosition = new Vector2(
+                -rowWidth * 0.5f + starSize * 0.5f + i * (starSize + starSpacing),
+                0f);
+
+            Image starImage = starObject.GetComponent<Image>();
+            starImage.sprite = starSprite;
+            starImage.preserveAspect = true;
+            starImage.raycastTarget = false;
+        }
+
+        ratingStarsRow.SetAsLastSibling();
+        ratingStarsRow.localScale = Vector3.zero;
+        StartCoroutine(PopRatingStars(ratingStarsRow));
+    }
+
+    private static Sprite GetRatingStarSprite()
+    {
+        if (cachedRatingStarSprite != null)
+            return cachedRatingStarSprite;
+        if (attemptedToLoadRatingStarSprite)
+            return null;
+
+        attemptedToLoadRatingStarSprite = true;
+        Texture2D texture = Resources.Load<Texture2D>("star_pixel_transparent");
+        if (texture == null)
+        {
+            Debug.LogError("Could not load Assets/Resources/star_pixel_transparent.png for customer ratings.");
+            return null;
+        }
+
+        texture.filterMode = FilterMode.Point;
+        texture.wrapMode = TextureWrapMode.Clamp;
+        cachedRatingStarSprite = Sprite.Create(
+            texture,
+            new Rect(0f, 0f, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f),
+            100f);
+        return cachedRatingStarSprite;
+    }
+
+    private IEnumerator PopRatingStars(RectTransform row)
+    {
+        const float popDuration = 0.12f;
+        const float settleDuration = 0.08f;
+        const float overshoot = 1.15f;
+        float elapsed = 0f;
+
+        while (row != null && elapsed < popDuration)
+        {
+            row.localScale = Vector3.one * Mathf.Lerp(0f, overshoot, elapsed / popDuration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        elapsed = 0f;
+        while (row != null && elapsed < settleDuration)
+        {
+            row.localScale = Vector3.one * Mathf.Lerp(overshoot, 1f, elapsed / settleDuration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        if (row != null)
+            row.localScale = Vector3.one;
     }
 
     public void RecordServedOrder(bool matched)
@@ -99,6 +230,13 @@ public class CustomerBehavior : MonoBehaviour
         }
     }
 
+    public void BecomeAngry()
+    {
+        mood = CustomerMood.Angry;
+        if (bodyImage != null && appearance != null)
+            bodyImage.sprite = appearance.angrySprite;
+    }
+
     public void SetMenuOrder(int number, MenuEntry[] entries)
     {
         orderNumber = number;
@@ -112,11 +250,16 @@ public class CustomerBehavior : MonoBehaviour
 
         moodChangeTimer += Time.deltaTime;
 
-        if (moodChangeTimer >= 30f && mood == CustomerMood.Default)
+        int day = Mathf.Clamp(GameManager.Instance.CurrentDay, 1, 60);
+        float annoyedAfter = day <= 20 ? 60f : day <= 40 ? 45f : 30f;
+        float angryAfter = day <= 20 ? 120f : day <= 40 ? 90f : 60f;
+        float leaveAfter = day <= 20 ? 180f : day <= 40 ? 120f : 90f;
+
+        if (moodChangeTimer >= annoyedAfter && mood == CustomerMood.Default)
             ChangeMood();
-        else if (moodChangeTimer >= 60f && mood == CustomerMood.Annoyed)
+        else if (moodChangeTimer >= angryAfter && mood == CustomerMood.Annoyed)
             ChangeMood();
-        else if (moodChangeTimer >= 90f && mood == CustomerMood.Angry)
+        else if (moodChangeTimer >= leaveAfter && mood == CustomerMood.Angry)
             StartLeaving();
     }
 }

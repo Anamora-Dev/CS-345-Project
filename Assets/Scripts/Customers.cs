@@ -27,11 +27,6 @@ public class Customers : MonoBehaviour
     [SerializeField] private float minSpawnInterval = 20f;
     [SerializeField] private float maxSpawnInterval = 30f;
 
-    [Header("Daily customer progression")]
-    [SerializeField] private int startingCustomersPerDay = 3;
-    [SerializeField] private int customerIncreaseEveryDays = 2;
-    [SerializeField] private int maxCustomersPerDay = 12;
-
     public GameObject customer;
     public CustomerAppearance[] customerAppearances;
     public Sprite[] foodSprites;
@@ -49,8 +44,6 @@ public class Customers : MonoBehaviour
 
     private int nextCustomerId = 1;
     private int nextOrderNumber = 1;
-    private int customersSpawnedToday;
-    private int dailyCustomerLimit;
     private Vector2 orderFrontPosition;
     private Vector2 orderSpacing;
     private Vector2 pickupFrontPosition;
@@ -68,22 +61,12 @@ public class Customers : MonoBehaviour
 
         if (GameManager.Instance == null)
         {
-            Debug.LogError("Customers needs an active GameManager to determine the daily customer limit.", this);
+            Debug.LogError("Customers needs an active GameManager to determine when the day ends.", this);
             enabled = false;
             return;
         }
 
-        dailyCustomerLimit = GetDailyCustomerLimit(GameManager.Instance.CurrentDay);
         StartCoroutine(SpawnCustomerCoroutine());
-    }
-
-    private int GetDailyCustomerLimit(int day)
-    {
-        int startingCount = Mathf.Max(1, startingCustomersPerDay);
-        int increaseEveryDays = Mathf.Max(1, customerIncreaseEveryDays);
-        int maximumCount = Mathf.Max(startingCount, maxCustomersPerDay);
-        int increases = Mathf.Max(0, day - 1) / increaseEveryDays;
-        return Mathf.Min(maximumCount, startingCount + increases);
     }
 
     private bool ValidateSetup()
@@ -182,16 +165,12 @@ public class Customers : MonoBehaviour
     {
         yield return new WaitForSeconds(Mathf.Max(0f, firstCustomerDelay));
 
-        while (customersSpawnedToday < dailyCustomerLimit)
+        while (true)
         {
             if (GameManager.Instance == null || GameManager.Instance.IsDayEnding)
                 yield break;
 
-            if (SpawnCustomer())
-                customersSpawnedToday++;
-
-            if (customersSpawnedToday >= dailyCustomerLimit)
-                yield break;
+            SpawnCustomer();
 
             float minimum = Mathf.Max(0.1f, minSpawnInterval);
             float maximum = Mathf.Max(minimum, maxSpawnInterval);
@@ -466,11 +445,17 @@ public class Customers : MonoBehaviour
             return false;
 
         behavior.RecordServedOrder(matched);
-        behavior.StartLeaving();
+        if (!matched)
+            behavior.BecomeAngry();
+
+        int stars = 0;
         if (GameManager.Instance == null)
             Debug.LogError("Cannot record the served order because GameManager is unavailable.", this);
         else
-            GameManager.Instance.RecordOrderServed(behavior.orderEntries, matched);
+            stars = GameManager.Instance.RecordOrderServed(behavior.orderEntries, matched, behavior.mood);
+
+        behavior.ShowRatingStars(stars);
+        behavior.StartLeaving();
         OrderServed?.Invoke(customerId, matched);
         return true;
     }

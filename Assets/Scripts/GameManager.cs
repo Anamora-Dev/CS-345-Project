@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
     public float DailyTips { get; private set; }
     public float DailyEarnings { get; private set; }
     public int CustomersServed { get; private set; }
-    public float DailyRating => CustomersServed == 0 ? 0f : dailyStarTotal / (float)CustomersServed;
+    public float DailyRating => dailyRatingCount == 0 ? 0f : dailyStarTotal / (float)dailyRatingCount;
     public bool IsDayEnding => dayEnding;
 
     [Header("Current order (read by the kitchen scene)")]
@@ -55,10 +55,13 @@ public class GameManager : MonoBehaviour
     private TMP_Text dayTimerText;
     private TMP_Text customersServedText;
     private TMP_Text dailyEarningsText;
+    private TMP_Text dailyTipsText;
     private float dayTimeRemaining;
+    private float dayDurationSeconds;
     private bool dayTimerStarted;
     private bool dayEnding;
     private int dailyStarTotal;
+    private int dailyRatingCount;
     private int lastDisplayedSecond = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -127,7 +130,7 @@ public class GameManager : MonoBehaviour
 
             customersServedText = FindKitchenHudText("CustomersServedText");
             dailyEarningsText = FindKitchenHudText("MoneyEarnedText");
-            FindKitchenHudText("TipsText");
+            dailyTipsText = FindKitchenHudText("TipsText");
 
             if (!dayTimerStarted)
                 StartDayTimer();
@@ -148,7 +151,7 @@ public class GameManager : MonoBehaviour
         EODTablet report = FindAnyObjectByType<EODTablet>();
         if (report != null)
         {
-            report.updateReport(timeTook, CustomersServed, dailyStarTotal, DailyTips, DailyEarnings, CurrentDay);
+            report.updateReport(timeTook, CustomersServed, DailyRating, DailyTips, DailyEarnings, CurrentDay);
         } else
         {
             Debug.Log("Umm report is null?");
@@ -283,13 +286,21 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void StartOrder(Order order)
+    public void StartDay()
     {
         if (dayEnding)
             return;
 
         if (!dayTimerStarted)
             StartDayTimer();
+    }
+
+    public void StartOrder(Order order)
+    {
+        if (dayEnding)
+            return;
+
+        StartDay();
 
         CurrentOrder = order;
         OrderStartTime = Time.time;
@@ -310,18 +321,28 @@ public class GameManager : MonoBehaviour
         DailyEarnings = Mathf.Round((DailyEarnings + payout.total) * 100f) / 100f;
         CustomersServed++;
         dailyStarTotal += payout.stars;
+        dailyRatingCount++;
         UpdateKitchenHud();
     }
 
-    public void RecordOrderServed(IReadOnlyList<MenuEntry> items, bool orderMatched)
+    public int RecordOrderServed(
+        IReadOnlyList<MenuEntry> items,
+        bool orderMatched,
+        CustomerMood customerMood)
     {
         if (dayEnding)
-            return;
+            return 0;
 
-        CustomersServed++;
+        int stars = !orderMatched ? 0 :
+            customerMood == CustomerMood.Default ? 3 :
+            customerMood == CustomerMood.Annoyed ? 2 : 1;
+        dailyStarTotal += stars;
+        dailyRatingCount++;
 
         if (orderMatched)
         {
+            CustomersServed++;
+
             if (items == null || items.Count == 0)
             {
                 Debug.LogError("Cannot record earnings for a served order without items.", this);
@@ -342,10 +363,25 @@ public class GameManager : MonoBehaviour
                 }
 
                 DailyEarnings = Mathf.Round((DailyEarnings + orderEarnings) * 100f) / 100f;
+
+                int tipPercent = customerMood == CustomerMood.Default ? 25 :
+                    customerMood == CustomerMood.Annoyed ? 10 : 0;
+                int tip = Mathf.RoundToInt(orderEarnings * tipPercent / 100f);
+                DailyTips = Mathf.Round((DailyTips + tip) * 100f) / 100f;
+                Coins += tip;
             }
         }
 
         UpdateKitchenHud();
+        return stars;
+    }
+
+    public void RecordUnservedOrderRating()
+    {
+        if (dayEnding)
+            return;
+
+        dailyRatingCount++;
     }
 
     void UpdateKitchenHud()
@@ -355,12 +391,16 @@ public class GameManager : MonoBehaviour
         if (dailyEarningsText != null)
             dailyEarningsText.text = "Earnings: $" +
                                      DailyEarnings.ToString("0.00", CultureInfo.InvariantCulture);
+        if (dailyTipsText != null)
+            dailyTipsText.text = "Tips: $" +
+                                 DailyTips.ToString("0.00", CultureInfo.InvariantCulture);
     }
 
     void StartDayTimer()
     {
         CurrentDay = Mathf.Clamp(CurrentDay, 1, 60);
-        dayTimeRemaining = 200f;
+        dayDurationSeconds = GetDayDurationMinutes(CurrentDay) * 60f;
+        dayTimeRemaining = dayDurationSeconds;
         dayTimerStarted = true;
         lastDisplayedSecond = -1;
         UpdateDayTimerText();
@@ -381,7 +421,7 @@ public class GameManager : MonoBehaviour
 
     void timeCompleted()
     {
-        timeTook = Mathf.Round((200f - dayTimeRemaining) * 100f) / 100f;
+        timeTook = Mathf.Round((dayDurationSeconds - dayTimeRemaining) * 100f) / 100f;
     }
 
     public void ContinueToNextDay()
@@ -391,9 +431,12 @@ public class GameManager : MonoBehaviour
 
         CurrentDay++;
         DailyEarnings = 0f;
+        DailyTips = 0f;
         CustomersServed = 0;
         dailyStarTotal = 0;
+        dailyRatingCount = 0;
         dayTimerStarted = false;
+        dayDurationSeconds = 0f;
         dayEnding = false;
         dayTimeRemaining = 0f;
         lastDisplayedSecond = -1;

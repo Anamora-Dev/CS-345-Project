@@ -50,11 +50,13 @@ public class TicketRail : MonoBehaviour
 
     private void OnEnable()
     {
+        Draggable.AnyDragStarted += HandleDragStarted;
         Draggable.AnyDropped += HandleDroppedObject;
     }
 
     private void OnDisable()
     {
+        Draggable.AnyDragStarted -= HandleDragStarted;
         Draggable.AnyDropped -= HandleDroppedObject;
     }
 
@@ -171,35 +173,40 @@ public class TicketRail : MonoBehaviour
             return;
         }
 
+        ticket.SetExpanded(false);
+
         if (!ticketCustomers.TryGetValue(ticket, out int customerId))
             return;
 
-        if (TryGetCounterTrayAtScreenPosition(draggable.LastDropScreenPosition,
-                out Collider2D dropZone, out Vector2 worldPoint))
+        if (TryGetCounterTrayAtScreenPosition(draggable.LastDropScreenPosition, out Collider2D dropZone))
         {
-            List<Dish> dishes = FindCompletedDishes(dropZone, worldPoint, out bool droppedOnFood);
-            if (droppedOnFood)
+            List<Dish> dishes = FindDishes(dropZone);
+            bool orderMatched = OrdersMatch(ticket.OrderedItems, dishes);
+            if (customers != null && customers.TryServeOrder(customerId, orderMatched))
             {
-                bool orderMatched = OrdersMatch(ticket.OrderedItems, dishes);
-                if (customers != null && customers.TryServeOrder(customerId, orderMatched))
-                {
-                    foreach (Dish dish in dishes)
-                        Destroy(dish.gameObject);
+                foreach (Dish servedDish in dishes)
+                    Destroy(servedDish.gameObject);
 
-                    RemoveTicket(customerId);
-                    return;
-                }
+                RemoveTicket(customerId);
+                return;
             }
         }
     }
 
+    private void HandleDragStarted(Draggable draggable)
+    {
+        if (draggable == null) return;
+
+        TicketView ticket = draggable.GetComponent<TicketView>();
+        if (ticket != null && ticket.IsExpanded && ticketPins.ContainsKey(ticket))
+            ticket.SetExpanded(false);
+    }
+
     private bool TryGetCounterTrayAtScreenPosition(
         Vector2 screenPosition,
-        out Collider2D dropZone,
-        out Vector2 worldPoint)
+        out Collider2D dropZone)
     {
         dropZone = null;
-        worldPoint = Vector2.zero;
 
         Camera camera = Camera.main;
         if (camera == null)
@@ -217,51 +224,52 @@ public class TicketRail : MonoBehaviour
             return false;
 
         Vector3 point = ray.GetPoint(distance);
-        worldPoint = new Vector2(point.x, point.y);
+        Vector2 worldPoint = new Vector2(point.x, point.y);
 
-        foreach (Collider2D foodCollider in Physics2D.OverlapPointAll(worldPoint))
+        foreach (Collider2D candidate in counterTrayDropZones)
         {
-            Dish dish = foodCollider.GetComponentInParent<Dish>();
-            if (dish == null || dish.CompletedRecipe == null)
-                continue;
-
-            foreach (Collider2D candidate in counterTrayDropZones)
+            if (candidate != null && ContainsPoint2D(GetCounterTrayBounds(candidate), worldPoint))
             {
-                if (candidate != null && candidate.Distance(foodCollider).isOverlapped)
-                {
-                    dropZone = candidate;
-                    return true;
-                }
+                dropZone = candidate;
+                return true;
             }
         }
 
         return false;
     }
 
-    private static List<Dish> FindCompletedDishes(
-        Collider2D dropZone,
-        Vector2 dropPoint,
-        out bool droppedOnFood)
+    private static List<Dish> FindDishes(Collider2D dropZone)
     {
         List<Dish> dishes = new List<Dish>();
         HashSet<Dish> foundDishes = new HashSet<Dish>();
-        droppedOnFood = false;
 
-        Collider2D[] overlaps = Physics2D.OverlapAreaAll(dropZone.bounds.min, dropZone.bounds.max);
+        Bounds trayBounds = GetCounterTrayBounds(dropZone);
+        Collider2D[] overlaps = Physics2D.OverlapAreaAll(trayBounds.min, trayBounds.max);
         foreach (Collider2D overlap in overlaps)
         {
             Dish dish = overlap != null ? overlap.GetComponentInParent<Dish>() : null;
-            if (dish == null || dish.CompletedRecipe == null ||
-                !dropZone.Distance(overlap).isOverlapped)
+            Collider2D dishCollider = dish != null ? dish.GetComponent<Collider2D>() : null;
+            if (dish == null || dishCollider == null ||
+                !ContainsPoint2D(trayBounds, dishCollider.bounds.center))
                 continue;
 
-            if (overlap.OverlapPoint(dropPoint))
-                droppedOnFood = true;
             if (foundDishes.Add(dish))
                 dishes.Add(dish);
         }
 
         return dishes;
+    }
+
+    private static Bounds GetCounterTrayBounds(Collider2D dropZone)
+    {
+        SpriteRenderer trayRenderer = dropZone.GetComponentInParent<SpriteRenderer>();
+        return trayRenderer != null ? trayRenderer.bounds : dropZone.bounds;
+    }
+
+    private static bool ContainsPoint2D(Bounds bounds, Vector2 point)
+    {
+        return point.x >= bounds.min.x && point.x <= bounds.max.x &&
+               point.y >= bounds.min.y && point.y <= bounds.max.y;
     }
 
     // Each served dish must match one ordered item's plate/bowl recipe, with nothing left over.
