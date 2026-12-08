@@ -164,20 +164,14 @@ public class CustomerBehavior : MonoBehaviour
             return null;
 
         attemptedToLoadRatingStarSprite = true;
-        Texture2D texture = Resources.Load<Texture2D>("star_pixel_transparent");
-        if (texture == null)
+        Sprite[] sprites = Resources.LoadAll<Sprite>("star_pixel_transparent");
+        if (sprites.Length == 0 || sprites[0] == null)
         {
             Debug.LogError("Could not load Assets/Resources/star_pixel_transparent.png for customer ratings.");
             return null;
         }
 
-        texture.filterMode = FilterMode.Point;
-        texture.wrapMode = TextureWrapMode.Clamp;
-        cachedRatingStarSprite = Sprite.Create(
-            texture,
-            new Rect(0f, 0f, texture.width, texture.height),
-            new Vector2(0.5f, 0.5f),
-            100f);
+        cachedRatingStarSprite = sprites[0];
         return cachedRatingStarSprite;
     }
 
