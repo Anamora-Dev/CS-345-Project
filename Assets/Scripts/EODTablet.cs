@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Globalization;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -130,7 +131,7 @@ public class EODTablet : MonoBehaviour
         timeTook.text = "Time Completed: " + string.Format("{0:00}:{1:00}", Mathf.FloorToInt(theTime / 60), Mathf.FloorToInt(theTime % 60));
         customersServed.text = "Customers Served: " + customers;
         dailyRating.text = "Average Rating: " + rating +" stars";
-        dailyTips.text = "Tips Received: $" + tips;
+        dailyTips.text = "Tips Received: $" + tips.ToString("0.00", CultureInfo.InvariantCulture);
         dailyEarnings.text = "Money Earned: $" + earnings;
         complete.text = "Day " + day + " Complete!";
     }

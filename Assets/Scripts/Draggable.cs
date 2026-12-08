@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     public event Action<Draggable> Dropped;
+    public static event Action<Draggable> AnyDragStarted;
     public static event Action<Draggable> AnyDropped;
 
     public bool canDrag = true;
@@ -73,6 +74,8 @@ public class Draggable : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
             if (sr != null)
                 sr.sortingOrder = baseSortingOrder + 10;
         }
+
+        AnyDragStarted?.Invoke(this);
     }
 
     private void FinishDrag()

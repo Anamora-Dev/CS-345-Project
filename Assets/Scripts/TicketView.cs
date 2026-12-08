@@ -38,6 +38,7 @@ public class TicketView : MonoBehaviour
     private bool expiredTriggered;
 
     public int TicketNumber => currentOrder != null ? currentOrder.ticketNumber : -1;
+    public bool IsExpanded => expanded;
     public bool IsExpired => currentOrder == null || currentOrder.isExpired;
     public float ElapsedSeconds => Time.time - startTime;
     public IReadOnlyList<MenuEntry> OrderedItems =>
