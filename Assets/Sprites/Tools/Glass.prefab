@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 7.343, y: 1.084, z: 0}
-  m_LocalScale: {x: 0.06, y: 0.06, z: 1}
+  m_LocalScale: {x: 0.23, y: 0.23, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8343793584602289624}
@@ -86,7 +86,7 @@ SpriteRenderer:
   m_SortingLayer: 10
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -5429487564843794648, guid: f5d8de6b1a2010d4d979beca1384ebd5, type: 3}
+  m_Sprite: {fileID: -6382192399626145576, guid: c980b02cb0d76054fa307ed1f5d27043, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -135,13 +135,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 6.63162, y: 9.07}
+    oldSize: {x: 1.92, y: 2.86}
     newSize: {x: 6.63162, y: 9.07}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 6.63162, y: 9.07}
+  m_Size: {x: 2, y: 3.2}
   m_EdgeRadius: 0
 --- !u!114 &1151210604850522422
 MonoBehaviour:
@@ -158,7 +158,8 @@ MonoBehaviour:
   baseRenderer: {fileID: 5320536905184737746}
   foodRenderer: {fileID: 3754121337708646993}
   foodAnchor: {fileID: 6132392779688699478}
-  knownRecipes: []
+  knownRecipes:
+  - {fileID: 11400000, guid: 95e2d1f9d00a719489e767779e042cd3, type: 2}
   customSnapPoints: []
   orderPerStep: 10
   design: {fileID: 11400000, guid: c8087e4a71f59af40a1dd232812ca6ac, type: 2}

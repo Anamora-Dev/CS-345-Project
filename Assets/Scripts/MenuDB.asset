@@ -27,3 +27,10 @@ MonoBehaviour:
   locations:
   - locationName: Campus
     weights: []
+  milestones:
+  - unlockDay: 10
+    location: {fileID: 11400000, guid: 162dbbf6b3cd5974896926a0f873f82b, type: 2}
+    recipes: []
+  - unlockDay: 20
+    location: {fileID: 11400000, guid: 383d713c41fca804aa6a50dc67d454fc, type: 2}
+    recipes: []

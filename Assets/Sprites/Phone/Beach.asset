@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa15dd1e21763da4a926bd5733073a29, type: 3}
   m_Name: Beach
   m_EditorClassIdentifier: Assembly-CSharp::LocationData
-  displayName: Capus
+  displayName: Campus
   backgroundPrefab: {fileID: 5727938286757067884, guid: 1efbe394ea5353843a81309c6d6f38a8, type: 3}
   mapIcon: {fileID: -4516778458549728862, guid: 099157639350dc34aa61471648c4875d, type: 3}

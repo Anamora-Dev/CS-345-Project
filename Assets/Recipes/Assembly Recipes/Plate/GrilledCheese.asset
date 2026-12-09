@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eab876b40d0d40848b2a1a78293d8960, type: 3}
+  m_Name: GrilledCheese
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  displayName: Grilled Cheese
+  listIcon: {fileID: 6670836802878233787, guid: d2204dd5463fc684bad1483ac26c71b2, type: 3}
+  guideLines:
+  - tool: pan
+    icons:
+    - {fileID: -2706398383695209022, guid: 46c98abb2dc5f4349948d543cbe9b526, type: 3}
+    - {fileID: 4969975240454921159, guid: 5d535f4865cb88744804cc1acfd9cf5e, type: 3}
+    - {fileID: -2706398383695209022, guid: 46c98abb2dc5f4349948d543cbe9b526, type: 3}
+  showAssemblyRow: 0
+  ticketIcon: {fileID: 6670836802878233787, guid: d2204dd5463fc684bad1483ac26c71b2, type: 3}
+  ticketSpecs:
+  - American
+  - Gluten Free
+  expectedCookTime: 15
+  steps:
+  - ingredient: {fileID: 11400000, guid: b8785e7fc980296458dd4809404bf438, type: 2}
+    visualAction: 0
+    placementType: 0
+    snapPointIndex: 0
+    targetStepIndex: 0
+    plateSprite: {fileID: 0}
+    plateVisual: {fileID: 8284709918316092875, guid: 82748017fd6f56c4c9f03e6ad858530f, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName: 
+  cookTime: 0
+  cookedOutput: {fileID: 0}
+  outputMode: 0
+  finishedVesselSprite: {fileID: 0}
+  servings: 0
+  menuPrice: 7.99

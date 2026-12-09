@@ -1,9 +1,9 @@
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// Design-time menu data. Nothing here changes while the game runs;
-/// what's currently unlocked lives on RecipeBook.
+/// Design-time menu data.
 [CreateAssetMenu(menuName = "Food/Menu Database")]
 public class MenuDatabase : ScriptableObject
 {
@@ -18,32 +18,44 @@ public class MenuDatabase : ScriptableObject
     public class LocationProfile
     {
         public string locationName = "Location 1";
-        [Tooltip("Items not listed here get weight 1.")]
         public List<EntryWeight> weights = new();
 
         public float GetWeight(MenuEntry entry)
         {
             if (entry == null || weights == null) return 1f;
+
             foreach (var w in weights)
                 if (w.entry == entry)
                     return Mathf.Max(0.01f, w.weight);
+
             return 1f;
         }
     }
 
-    [Header("Menu")]
-    [Tooltip("Every menu item in the game, in the order the Recipes app lists them.")]
-    public List<MenuEntry> allEntries = new();
+    [Serializable]
+    public class ProgressionMilestone
+    {
+        [Min(1)] public int unlockDay;
+        public LocationData location;
+        public List<MenuEntry> recipes = new();
+    }
 
-    [Tooltip("Items unlocked when a new game starts.")]
+    [Header("Menu")]
+    public List<MenuEntry> allEntries = new();
     public List<MenuEntry> startUnlocked = new();
 
     [Header("Locations")]
     public List<LocationProfile> locations = new();
 
+    [Header("Progression")]
+    public List<ProgressionMilestone> milestones = new();
+
     public float GetWeight(MenuEntry entry, int locationIndex)
     {
-        bool valid = locations != null && locationIndex >= 0 && locationIndex < locations.Count;
+        bool valid = locations != null &&
+                     locationIndex >= 0 &&
+                     locationIndex < locations.Count;
+
         return valid ? locations[locationIndex].GetWeight(entry) : 1f;
     }
 }

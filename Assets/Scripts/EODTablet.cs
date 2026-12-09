@@ -12,6 +12,10 @@ public class EODTablet : MonoBehaviour
     [SerializeField] GameObject TabletOn;
     [SerializeField] GameObject TabletIntro;
     [SerializeField] RectTransform Tablet;
+    [Header("Phone")]
+    [SerializeField] PhoneController phone;
+    [SerializeField] GameObject webstaurantScreen;
+    [SerializeField] float phoneOpenDelay = 3f;
     private AudioSource source;
     public AudioClip powerOn, celebrate;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -24,6 +28,41 @@ public class EODTablet : MonoBehaviour
         Tablet.anchoredPosition = new Vector2(52f, -1000f);
         StartCoroutine(StartShow());
     }
+
+
+    IEnumerator PopOpenPhone()
+    {
+        if (phone == null || webstaurantScreen == null)
+        {
+            Debug.LogError("Phone or Webstaurant Screen is not assigned.");
+            yield break;
+        }
+
+        Vector3 targetScale = phone.transform.localScale;
+
+        phone.Open();
+        phone.OpenApp(webstaurantScreen);
+
+        phone.transform.localScale = targetScale * 0.75f;
+
+        float duration = 0.3f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            float progress = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+
+            phone.transform.localScale =
+                Vector3.Lerp(targetScale * 0.75f, targetScale, progress);
+
+            yield return null;
+        }
+
+        phone.transform.localScale = targetScale;
+    }
+
 
     // Update is called once per frame
     void Update()
@@ -47,6 +86,12 @@ public class EODTablet : MonoBehaviour
         yield return new WaitForSecondsRealtime(1f);
         TabletIntro.SetActive(false);
         TabletOn.SetActive(true);
+
+        // Give the player time to see the report.
+        yield return new WaitForSecondsRealtime(phoneOpenDelay);
+
+        // Open the phone with Webstaurant.
+        StartCoroutine(PopOpenPhone());
     }
 
     private IEnumerator IntroFade()

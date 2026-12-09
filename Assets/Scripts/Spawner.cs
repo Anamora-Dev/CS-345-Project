@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 public class Spawner : MonoBehaviour
 {
     [SerializeField] Ingredient prefab;
+    [SerializeField] InventoryItem inventoryItem;
 
     [Tooltip("Optional: the door this spawner sits behind. Stops the click that opens the door from also spawning.")]
     [SerializeField] Door door;
@@ -31,8 +32,29 @@ public class Spawner : MonoBehaviour
         Vector3 w = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         w.z = prefab.transform.position.z;
         if (!HitsMe(w)) return;
+
+        // Only consume stock if this spawner has an InventoryItem assigned.
+        if (inventoryItem != null)
+        {
+            if (InventoryManager.Instance == null)
+            {
+                Debug.LogError("InventoryManager not found!", this);
+                return;
+            }
+
+            if (prefab.data != inventoryItem.ingredient)
+            {
+                Debug.LogError("Spawner ingredient doesn't match its InventoryItem!", this);
+                return;
+            }
+
+            if (!InventoryManager.Instance.TryConsume(inventoryItem))
+                return;
+        }
+
+        Ingredient item = Instantiate(prefab, w, Quaternion.identity);
     
-        Ingredient item = Instantiate(prefab, w, prefab.transform.rotation);
+        
         item.transform.localScale = prefab.transform.localScale;
         item.discardIfRejected = true;   // a dropped-in-the-void copy disappears instead of piling up
         item.GetComponent<Draggable>().BeginDrag();

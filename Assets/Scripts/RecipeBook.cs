@@ -24,6 +24,12 @@ public class RecipeBook : MonoBehaviour
 
     public int UnlockedCount => unlocked.Count;
 
+    void Start()
+    {
+        if (GameManager.Instance != null)
+            UnlockMilestonesForDay(GameManager.Instance.CurrentDay);
+    }
+    
     void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
@@ -75,4 +81,28 @@ public class RecipeBook : MonoBehaviour
         }
         return last;
     }
+
+
+    public void UnlockMilestonesForDay(int day)
+    {
+        if (database == null || database.milestones == null)
+            return;
+
+        foreach (var milestone in database.milestones)
+        {
+            if (milestone == null || milestone.unlockDay > day)
+                continue;
+            
+            if (LocationManager.Instance != null)
+                LocationManager.Instance.UnlockLocation(milestone.location);
+
+            foreach (MenuEntry entry in milestone.recipes)
+            {
+                Unlock(entry);
+            }
+
+            Debug.Log("Unlocked new recipes for Day " + day);
+        }
+    }
+
 }
