@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e051acba198369479555ef65b7a1d9a, type: 3}
   m_Name: LatteMug
   m_EditorClassIdentifier: Assembly-CSharp::CupDesign
-  sprite: {fileID: 0}
+  sprite: {fileID: 3623885824850952740, guid: 7dbc8cf400fb1244dbc266be9fe4b5da, type: 3}
