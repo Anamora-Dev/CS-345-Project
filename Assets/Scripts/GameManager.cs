@@ -52,6 +52,9 @@ public class GameManager : MonoBehaviour
     public float FinishedQuality; // 0..1
     public float FinishedTime;    // seconds
 
+    public event System.Action OnCoinsChanged;
+    public bool CanShop => SceneManager.GetActiveScene().name == EndOfDayScene;
+
     private TMP_Text dayTimerText;
     private TMP_Text customersServedText;
     private TMP_Text dailyEarningsText;
@@ -325,6 +328,16 @@ public class GameManager : MonoBehaviour
         UpdateKitchenHud();
     }
 
+    public bool TrySpendCoins(int amount)
+    {
+        if (amount < 0 || Coins < amount)
+            return false;
+
+        Coins -= amount;
+        OnCoinsChanged?.Invoke();
+        return true;
+    }
+
     public int RecordOrderServed(
         IReadOnlyList<MenuEntry> items,
         bool orderMatched,
@@ -368,7 +381,8 @@ public class GameManager : MonoBehaviour
                     customerMood == CustomerMood.Annoyed ? 10 : 0;
                 int tip = Mathf.RoundToInt(orderEarnings * tipPercent / 100f);
                 DailyTips = Mathf.Round((DailyTips + tip) * 100f) / 100f;
-                Coins += tip;
+                Coins += Mathf.RoundToInt(orderEarnings + tip);
+                OnCoinsChanged?.Invoke();
             }
         }
 
@@ -430,6 +444,8 @@ public class GameManager : MonoBehaviour
             return;
 
         CurrentDay++;
+        if (RecipeBook.Instance != null)
+            RecipeBook.Instance.UnlockMilestonesForDay(CurrentDay);
         DailyEarnings = 0f;
         DailyTips = 0f;
         CustomersServed = 0;
