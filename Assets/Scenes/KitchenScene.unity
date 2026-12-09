@@ -11211,6 +11211,42 @@ MonoBehaviour:
   - defaultSprite: {fileID: 21300000, guid: 01127d423873a754bac61e6d4b1aae03, type: 3}
     annoyedSprite: {fileID: 21300000, guid: d09a962d356b6a041b08152a040e4d7c, type: 3}
     angrySprite: {fileID: 21300000, guid: 240d229061ed3214a871c5cc5e511adb, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: 9bc241e327c399749842619390ae54b3, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: e192bf098c71a6642b989a6e518539a1, type: 3}
+    angrySprite: {fileID: 21300000, guid: 6b16206ec5e29e24ba1971840f82739e, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: d1f3813a84867e24da9dc8aa23020fcc, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: b84c64628425e224eb24783deb74a80e, type: 3}
+    angrySprite: {fileID: 21300000, guid: 160be712ab0845c4290aea6f2e534638, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: e8309010f572ffe4c8cf06ecfabf482e, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: 0bcf767f0e998ac47aac55f8891ebf62, type: 3}
+    angrySprite: {fileID: 21300000, guid: ed72e70a956fd6c41991c71ba1c085d0, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: 0be2e194abd1bb540a8135a0c89dc77f, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: 52f451d41aa4f014caa08361ec2d7d1d, type: 3}
+    angrySprite: {fileID: 21300000, guid: f01727eb155ad604eb2d28067b10ea4c, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: eeed5c1e831adfa4ba4ac76c9536a0c1, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: 775ff500949143a4bbe68754a918a8d5, type: 3}
+    angrySprite: {fileID: 21300000, guid: 775ff500949143a4bbe68754a918a8d5, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: 50b3624306b48a6469f05a95f6f92f73, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: d2597008e7d7c4b4780e0b317d0a8af2, type: 3}
+    angrySprite: {fileID: 21300000, guid: 3800c11730d7b8e40bf6f418947c3d2e, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: f61c42969624679439b1632b983f11f2, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: 969e33e86ff540f49a648a1108855109, type: 3}
+    angrySprite: {fileID: 21300000, guid: d5c679a0d26215d4c97dfc7232da8965, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: 286549e26cc2e394f9b9a05525b451a5, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: edaae4e967bd68e4abf8275ec69b01e9, type: 3}
+    angrySprite: {fileID: 21300000, guid: 6d3689dfb5368774b991ed0a9ed8d507, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: 589267f03c2929443903b32e16af6fa8, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: 1db9f3bf927e8234ca7a907249caf11b, type: 3}
+    angrySprite: {fileID: 21300000, guid: 10443a86a8619f64bb12397733471e6f, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: 9aef8ac3bb0f4ef4d8cfe8d001b6c269, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: 5087209f3be70814f8cec288be8b162e, type: 3}
+    angrySprite: {fileID: 21300000, guid: b9e42c573c19dc04aa835184af5d3987, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: d0e9e268626d8954f9e1cdb8b1096265, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: 2b6909c2d0a51ee40bb0686ecd4580e2, type: 3}
+    angrySprite: {fileID: 21300000, guid: 986ba4c29fe4a6049931cd2e299be946, type: 3}
+  - defaultSprite: {fileID: 21300000, guid: 39a0cd9ef4f059f40b335b53ab6d780e, type: 3}
+    annoyedSprite: {fileID: 21300000, guid: 972aa6dbf75bc8e4497c7bcb9ceb14cf, type: 3}
+    angrySprite: {fileID: 21300000, guid: eb85b7b1292edeb4b82c9e263cb1f3ca, type: 3}
   foodSprites:
   - {fileID: -2826739197363999186, guid: dac593d993de30b408884f124bb22b0d, type: 3}
   - {fileID: -5321011110266545111, guid: 59013adde6b79a049908be406ea2e7e5, type: 3}
@@ -21420,6 +21456,7 @@ GameObject:
   - component: {fileID: 1993754983}
   - component: {fileID: 1993754982}
   - component: {fileID: 1993754981}
+  - component: {fileID: 1993754984}
   m_Layer: 5
   m_Name: BankScreen
   m_TagString: Untagged
@@ -21457,6 +21494,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1993754984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993754979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d395a9b546994ad5a7cbb0cc8a330dd1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::BankScreenController
+  fontAsset: {fileID: 11400000, guid: 9a14a8a1184c5f14fbce3338ea4d7a35, type: 2}
 --- !u!222 &1993754982
 CanvasRenderer:
   m_ObjectHideFlags: 0

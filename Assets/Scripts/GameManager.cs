@@ -38,6 +38,9 @@ public class GameManager : MonoBehaviour
     public float timeTook { get; private set; }
     public float DailyTips { get; private set; }
     public float DailyEarnings { get; private set; }
+    public float AllTimeTips { get; private set; }
+    public float AllTimeEarnings { get; private set; }
+    public int AllTimeRatingStars { get; private set; }
     public int CustomersServed { get; private set; }
     public float DailyRating => dailyRatingCount == 0 ? 0f : dailyStarTotal / (float)dailyRatingCount;
     public bool IsDayEnding => dayEnding;
@@ -318,9 +321,14 @@ public class GameManager : MonoBehaviour
         if (dayEnding)
             return;
 
-        DailyEarnings = Mathf.Round((DailyEarnings + payout.total) * 100f) / 100f;
+        float earnings = payout.total - payout.tip;
+        DailyEarnings = Mathf.Round((DailyEarnings + earnings) * 100f) / 100f;
+        DailyTips = Mathf.Round((DailyTips + payout.tip) * 100f) / 100f;
+        AllTimeEarnings = Mathf.Round((AllTimeEarnings + earnings) * 100f) / 100f;
+        AllTimeTips = Mathf.Round((AllTimeTips + payout.tip) * 100f) / 100f;
         CustomersServed++;
         dailyStarTotal += payout.stars;
+        AllTimeRatingStars += payout.stars;
         dailyRatingCount++;
         UpdateKitchenHud();
     }
@@ -337,6 +345,7 @@ public class GameManager : MonoBehaviour
             customerMood == CustomerMood.Default ? 3 :
             customerMood == CustomerMood.Annoyed ? 2 : 1;
         dailyStarTotal += stars;
+        AllTimeRatingStars += stars;
         dailyRatingCount++;
 
         if (orderMatched)
@@ -363,11 +372,13 @@ public class GameManager : MonoBehaviour
                 }
 
                 DailyEarnings = Mathf.Round((DailyEarnings + orderEarnings) * 100f) / 100f;
+                AllTimeEarnings = Mathf.Round((AllTimeEarnings + orderEarnings) * 100f) / 100f;
 
                 int tipPercent = customerMood == CustomerMood.Default ? 25 :
                     customerMood == CustomerMood.Annoyed ? 10 : 0;
                 int tip = Mathf.RoundToInt(orderEarnings * tipPercent / 100f);
                 DailyTips = Mathf.Round((DailyTips + tip) * 100f) / 100f;
+                AllTimeTips = Mathf.Round((AllTimeTips + tip) * 100f) / 100f;
                 Coins += tip;
             }
         }
