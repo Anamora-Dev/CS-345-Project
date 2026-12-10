@@ -12526,6 +12526,8 @@ MonoBehaviour:
   - 3.99
   - 8.99
   ticketRail: {fileID: 1340740535}
+  mismatchSound: {fileID: 8300000, guid: 1593a6f8f0544df6bfa093cfb8a4ea92, type: 3}
+  paymentSound: {fileID: 8300000, guid: c5762d01217b4c8199d8388da019c073, type: 3}
 --- !u!4 &920791678
 Transform:
   m_ObjectHideFlags: 0
@@ -17770,6 +17772,7 @@ MonoBehaviour:
   - {fileID: 829747642}
   - {fileID: 1110271251}
   - {fileID: 773079093}
+  snapSound: {fileID: 8300000, guid: 66fb2f9edf0542e58ff1a9b948430ef8, type: 3}
 --- !u!4 &1341770630 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1672752789815271122, guid: fdfea804bb984bc44871669044f24ce4, type: 3}
