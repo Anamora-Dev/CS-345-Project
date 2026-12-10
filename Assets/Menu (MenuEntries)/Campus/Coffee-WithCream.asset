@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: Coffee-WithCream
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
   recipe: {fileID: 0}
-  displayName: 
+  additionalIngredients:
+  - {fileID: 11400000, guid: 6d09ad03fc02b2d44ab855a1e47b3caa, type: 2}
+  displayName: 'Cofee [+Cream]'
   listIcon: {fileID: 0}
   guideLines: []
   showAssemblyRow: 1
   ticketIcon: {fileID: 0}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 3.99

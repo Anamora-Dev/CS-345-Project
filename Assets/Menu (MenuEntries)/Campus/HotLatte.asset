@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: HotLatte
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: f5eab6b7d112ae54eb36d45fe33ab56c, type: 2}
+  additionalIngredients: []
+  displayName: 'Latte [Hot]'
+  listIcon: {fileID: -1660137505584864456, guid: 47ea872b41e7e1b41ab6e053eb785381, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  ticketIcon: {fileID: -1660137505584864456, guid: 47ea872b41e7e1b41ab6e053eb785381, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 7.99

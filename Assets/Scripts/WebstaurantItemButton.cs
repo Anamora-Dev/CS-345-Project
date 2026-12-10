@@ -38,26 +38,11 @@ public class WebstaurantItemButton : MonoBehaviour
                 ? item.ingredient.name : item.name;
 
         if (stockText != null)
-            stockText.text = "In Stock: " + stock;
+            stockText.text = "" + stock;
 
         if (priceText != null)
             priceText.text = "$" + item.price +
-                " / Pack of " + item.packageQuantity;
-
-        // Grey out items when the player has none.
-        Color itemColor = stock <= 0 ? Color.gray : Color.white;
-
-        if (icon != null)
-            icon.color = itemColor;
-
-        if (nameText != null)
-            nameText.color = itemColor;
-
-        if (stockText != null)
-            stockText.color = itemColor;
-
-        if (priceText != null)
-            priceText.color = itemColor;
+                "/" + item.packageQuantity;
 
         // Zero stock does NOT prevent purchasing a new pack.
         buyButton.interactable =

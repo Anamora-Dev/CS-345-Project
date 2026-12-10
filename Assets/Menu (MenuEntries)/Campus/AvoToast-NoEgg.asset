@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: AvoToast-NoEgg
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
+  recipe: {fileID: 11400000, guid: 0a6fa4be2fee0bd47a160c9d5d97041b, type: 2}
+  additionalIngredients: []
+  displayName: Avocado Toast
   listIcon: {fileID: 0}
   guideLines: []
   showAssemblyRow: 1
   ticketIcon: {fileID: 0}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 14.99

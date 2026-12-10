@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2f515f6607f7794ab3f477325d490b3, type: 3}
   m_Name: BlackTea
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
-  dragSprite: {fileID: 0}
+  dragSprite: {fileID: 3964111766981838244, guid: c06ab6bc154d4b040ba5cb4aec0a02d0, type: 3}
   transformations: []

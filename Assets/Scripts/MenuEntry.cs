@@ -8,6 +8,8 @@ public class MenuEntry : ScriptableObject
 {
     [Tooltip("The plate or bowl recipe that builds this item.")]
     public Recipe recipe;
+    [Header("Additional Unlocked Ingredients")]
+    public IngredientData[] additionalIngredients;
 
     [Header("Recipes App")]
     public string displayName;

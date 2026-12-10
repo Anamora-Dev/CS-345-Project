@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: ChamomilleTea
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 979598187b4ff8e4f858ade5e62887d8, type: 2}
+  displayName: Chamomille Tea
+  listIcon: {fileID: 7554890084353778398, guid: e0303a61f7e6c954fb7cdd567b19e9e0, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  ticketIcon: {fileID: 7554890084353778398, guid: e0303a61f7e6c954fb7cdd567b19e9e0, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 3.99

@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: Ramen-Chicken
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
   recipe: {fileID: 0}
-  displayName: 
+  additionalIngredients:
+  - {fileID: 11400000, guid: d37b1ae413dd7844d8a45a709813d854, type: 2}
+  - {fileID: 11400000, guid: a56c6f040aa70e14aa4bea2a870379df, type: 2}
+  displayName: 'Ramen [Chicken]'
   listIcon: {fileID: 0}
   guideLines: []
   showAssemblyRow: 1
   ticketIcon: {fileID: 0}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 12.99

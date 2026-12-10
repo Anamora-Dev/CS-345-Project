@@ -12,7 +12,6 @@ public static class AnimatorWait
 
         if (!animator.GetCurrentAnimatorStateInfo(0).IsName(state))
         {
-            Debug.LogError($"Animator '{animator.name}' has no state named '{state}' on layer 0.", animator);
             yield break;
         }
 
@@ -31,6 +30,5 @@ public static class AnimatorWait
             yield return null;
         }
 
-        Debug.LogWarning($"'{state}' never finished on '{animator.name}'. Is Loop Time on for its clip?", animator);
     }
 }

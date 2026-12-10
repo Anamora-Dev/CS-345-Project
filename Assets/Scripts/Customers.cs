@@ -93,6 +93,9 @@ public class Customers : MonoBehaviour
         bool validMenu = true;
         foreach (MenuEntry entry in book.All)
         {
+            if (!book.IsUnlocked(entry))
+                continue;
+                
             if (entry == null)
             {
                 Debug.LogError("MenuDatabase contains an empty menu entry.", book.Database);

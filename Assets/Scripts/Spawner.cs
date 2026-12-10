@@ -1,39 +1,82 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// One spawner for everything (fridge shelf, cabinet, basil plant, plate stack...).
-/// Click it and a new item appears already attached to the cursor.
+/// One spawner for everything (fridge shelf, cabinet, basil plant, etc.).
 [RequireComponent(typeof(Collider2D))]
 public class Spawner : MonoBehaviour
 {
     [SerializeField] Ingredient prefab;
     [SerializeField] InventoryItem inventoryItem;
 
-    [Tooltip("Optional: the door this spawner sits behind. Stops the click that opens the door from also spawning.")]
+    [Tooltip("Optional: the door this spawner sits behind.")]
     [SerializeField] Door door;
 
-    /// Can also be switched off from code.
     public bool interactable = true;
 
     Camera cam;
     Collider2D col;
+    SpriteRenderer spriteRenderer;
 
     void Awake()
     {
         cam = Camera.main;
         col = GetComponent<Collider2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    void OnEnable()
+    {
+        if (InventoryManager.Instance != null)
+            InventoryManager.Instance.OnStockChanged += HandleStockChanged;
+
+        if (RecipeBook.Instance != null)
+            RecipeBook.Instance.OnChanged += UpdateAppearance;
+    }
+
+    void OnDisable()
+    {
+        if (InventoryManager.Instance != null)
+            InventoryManager.Instance.OnStockChanged -= HandleStockChanged;
+
+        if (RecipeBook.Instance != null)
+            RecipeBook.Instance.OnChanged -= UpdateAppearance;
+    }
+
+    void Start()
+    {
+        UpdateAppearance();
+    }
+
+    void HandleStockChanged(InventoryItem item, int amount)
+    {
+        if (item == inventoryItem)
+            UpdateAppearance();
     }
 
     void Update()
     {
-        if (!interactable || Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) return;
-        if (door != null && (!door.IsOpen || door.JustOpened)) return;
+        if (!interactable || Mouse.current == null ||
+            !Mouse.current.leftButton.wasPressedThisFrame)
+            return;
+
+        if (door != null && (!door.IsOpen || door.JustOpened))
+            return;
 
         Vector3 w = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         w.z = prefab.transform.position.z;
-        if (!HitsMe(w)) return;
 
-        // Only consume stock if this spawner has an InventoryItem assigned.
+        if (!HitsMe(w))
+            return;
+
+        // Check progression unlock.
+        if (RecipeBook.Instance == null ||
+            !RecipeBook.Instance.IsIngredientUnlocked(prefab.data))
+        {
+            return;
+        }
+
+        // Consume inventory if assigned.
         if (inventoryItem != null)
         {
             if (InventoryManager.Instance == null)
@@ -53,17 +96,49 @@ public class Spawner : MonoBehaviour
         }
 
         Ingredient item = Instantiate(prefab, w, Quaternion.identity);
-    
-        
+
         item.transform.localScale = prefab.transform.localScale;
-        item.discardIfRejected = true;   // a dropped-in-the-void copy disappears instead of piling up
+        item.discardIfRejected = true;
         item.GetComponent<Draggable>().BeginDrag();
+
+        UpdateAppearance();
+    }
+
+    void UpdateAppearance()
+    {
+        if (spriteRenderer == null || prefab == null)
+            return;
+
+        bool unlocked = RecipeBook.Instance != null &&
+                        RecipeBook.Instance.IsIngredientUnlocked(prefab.data);
+
+        if (!unlocked)
+        {
+            spriteRenderer.color = Color.black;
+            return;
+        }
+
+        if (inventoryItem == null || InventoryManager.Instance == null)
+        {
+            spriteRenderer.color = Color.white;
+            return;
+        }
+
+        bool hasStock = InventoryManager.Instance.GetStock(inventoryItem) > 0;
+
+        spriteRenderer.color = hasStock
+            ? Color.white
+            : new Color(0.5f, 0.5f, 0.5f, 0.5f);
     }
 
     bool HitsMe(Vector3 p)
     {
         foreach (Collider2D c in Physics2D.OverlapPointAll(p))
-            if (c == col) return true;
+        {
+            if (c == col)
+                return true;
+        }
+
         return false;
     }
 }

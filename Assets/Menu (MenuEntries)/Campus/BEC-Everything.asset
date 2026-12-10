@@ -12,12 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: BEC-Everything
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
+  recipe: {fileID: 11400000, guid: 821e20f0d28b1f64fad74c795c58d535, type: 2}
+  additionalIngredients:
+  - {fileID: 11400000, guid: f9cee870a9491df46a77c4af50ffd879, type: 2}
+  - {fileID: 11400000, guid: 938ecfdc56e527e438881cf1b0b68cef, type: 2}
+  - {fileID: 11400000, guid: 9cb6b4278e4e92d41829e13bf379a183, type: 2}
+  - {fileID: 11400000, guid: a6717a1516ac48446a99bf88680b2383, type: 2}
+  - {fileID: 11400000, guid: b45e5be834e07e446a03dd8f776036b2, type: 2}
+  displayName: 'BEC [Everything]'
   listIcon: {fileID: 0}
   guideLines: []
   showAssemblyRow: 1
   ticketIcon: {fileID: 0}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 11.99

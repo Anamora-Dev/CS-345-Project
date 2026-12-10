@@ -121,6 +121,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41907942207690f44a5f83355fab4110, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient
-  data: {fileID: 11400000, guid: 4a64198146304754ab5bbe991f72f6da, type: 2}
+  data: {fileID: 11400000, guid: 9d352d08201f4704f8d049e69990e24a, type: 2}
   debugLogs: 0
   discardIfRejected: 0

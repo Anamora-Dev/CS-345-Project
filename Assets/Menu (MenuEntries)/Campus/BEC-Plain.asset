@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: BEC-Plain
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
   recipe: {fileID: 0}
-  displayName: 
+  additionalIngredients: []
+  displayName: 'BEC [Plain]'
   listIcon: {fileID: 0}
   guideLines: []
   showAssemblyRow: 1
   ticketIcon: {fileID: 0}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 11.99

@@ -33,7 +33,10 @@ public class LocationManager : MonoBehaviour
             UnlockLocation(locations[0]);
 
             if (Current == null)
-                SetLocation(locations[0]);
+            {
+                Current = locations[0];
+                OnLocationChanged?.Invoke(Current);
+            }
         }
     }
 
@@ -53,6 +56,12 @@ public class LocationManager : MonoBehaviour
 
     public bool SetLocation(LocationData location)
     {
+        if (GameManager.Instance == null || !GameManager.Instance.CanShop)
+        {
+            Debug.Log("You can only change locations between days!");
+            return false;
+        }
+
         if (location == null || !IsUnlocked(location))
             return false;
 
