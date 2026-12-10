@@ -78,8 +78,17 @@ public class TrashCan : MonoBehaviour
         if (trashCount >= itemsForFull)
             return;
 
-        // Check if item was dropped inside trash can
-        if (!trashCollider.OverlapPoint(item.Col.bounds.center))
+        Collider2D itemCollider = item.Col;
+        if (itemCollider == null)
+        {
+            Debug.LogWarning(
+                $"TrashCan cannot trash '{item.name}' because it has no Collider2D.",
+                item);
+            return;
+        }
+
+        // Check if item was dropped inside trash can.
+        if (!trashCollider.OverlapPoint(itemCollider.bounds.center))
             return;
 
         trashCount++;

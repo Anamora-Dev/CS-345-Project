@@ -1,10 +1,14 @@
 using System.Globalization;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BankScreenController : MonoBehaviour
 {
     [SerializeField] private TMP_FontAsset fontAsset;
+    [SerializeField] private RectTransform screenArea;   // drag the phone's screen rect here (optional)
+    [SerializeField] private Color backgroundColor = Color.white;
+    [SerializeField] private float padding = 8f;
 
     private TextMeshProUGUI summaryText;
     private int displayedDay = -1;
@@ -42,32 +46,77 @@ public class BankScreenController : MonoBehaviour
         if (summaryText != null)
             return;
 
+        RectTransform parent = screenArea != null ? screenArea : (RectTransform)transform;
+
+        // White background that stretches to fill the phone screen
+        GameObject bgObject = new GameObject("BankSummaryBackground", typeof(RectTransform), typeof(Image));
+        bgObject.layer = gameObject.layer;
+        bgObject.transform.SetParent(parent, false);
+        // bgObject.transform.SetSiblingIndex(0); // uncomment to send the panel behind its siblings
+
+        RectTransform bgRect = bgObject.GetComponent<RectTransform>();
+        bgRect.anchorMin = Vector2.zero;
+        bgRect.anchorMax = Vector2.one;
+        bgRect.offsetMin = Vector2.zero;
+        bgRect.offsetMax = Vector2.zero;
+
+        Image bgImage = bgObject.GetComponent<Image>();
+        bgImage.color = backgroundColor;
+        bgImage.raycastTarget = false;
+
+        // Text fills the background with padding
         GameObject summaryObject = new GameObject("BankSummary", typeof(RectTransform), typeof(TextMeshProUGUI));
         summaryObject.layer = gameObject.layer;
-        summaryObject.transform.SetParent(transform, false);
+        summaryObject.transform.SetParent(bgObject.transform, false);
 
         RectTransform rectTransform = summaryObject.GetComponent<RectTransform>();
-        rectTransform.anchorMin = new Vector2(0.13f, 0.22f);
-        rectTransform.anchorMax = new Vector2(0.87f, 0.82f);
-        rectTransform.offsetMin = Vector2.zero;
-        rectTransform.offsetMax = Vector2.zero;
+        rectTransform.anchorMin = Vector2.zero;
+        rectTransform.anchorMax = Vector2.one;
+        rectTransform.offsetMin = new Vector2(padding, padding);
+        rectTransform.offsetMax = new Vector2(-padding, -padding);
 
         summaryText = summaryObject.GetComponent<TextMeshProUGUI>();
         summaryText.font = fontAsset;
-        summaryText.fontSize = 8f;
-        summaryText.color = new Color32(70, 49, 39, 255);
+
+        // Tighter spacing
+        summaryText.lineSpacing = -20f;
+        summaryText.paragraphSpacing = 0f;
+        summaryText.characterSpacing = -2f;
+        summaryText.wordSpacing = -5f;
+
+        // Thicker letters
+        summaryText.fontStyle = FontStyles.Bold;
+        summaryText.fontMaterial.SetFloat(ShaderUtilities.ID_FaceDilate, 0.2f);
+
+        summaryText.enableVertexGradient = false;
+        summaryText.color = new Color32(11, 61, 31, 255);   // dark green, hardcoded
+        summaryText.fontMaterial.SetColor(ShaderUtilities.ID_FaceColor, Color.white);   // stops the font material from tinting it
         summaryText.alignment = TextAlignmentOptions.Left;
         summaryText.verticalAlignment = VerticalAlignmentOptions.Middle;
         summaryText.raycastTarget = false;
+
+        // Shrink text to fit instead of overflowing
+        summaryText.enableAutoSizing = true;
+        summaryText.fontSizeMin = 5f;
+        summaryText.fontSizeMax = 10f;
+        summaryText.overflowMode = TextOverflowModes.Truncate;
     }
 
     void RefreshSummary(GameManager gameManager)
     {
         CreateSummaryText();
         float totalMoney = gameManager.AllTimeEarnings + gameManager.AllTimeTips;
+
+        // Small spacer between sections
+        const string gap = "<size=40%>\n</size>";
+
         summaryText.text = string.Format(
             CultureInfo.InvariantCulture,
-            "<b>DAY {0}</b>\n\nEARNINGS: ${1:0.00}\nTIPS: ${2:0.00}\nTOTAL MONEY: ${3:0.00}\n\nTOTAL STARS: {4}",
+            "<b>DAY {0}/60</b>\n" + gap +
+            "TOTAL EARNINGS: ${1:0.00}\n" + gap +
+            "TOTAL TIPS: ${2:0.00}\n" + gap +
+            "TOTAL MONEY: ${3:0.00}\n" + gap +
+            "STARS: {4}",
             gameManager.CurrentDay,
             gameManager.AllTimeEarnings,
             gameManager.AllTimeTips,

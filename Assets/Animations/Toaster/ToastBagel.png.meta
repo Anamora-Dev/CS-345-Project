@@ -1,0 +1,1640 @@
+fileFormatVersion: 2
+guid: b3058c3be634b0f4483226f9417f04e8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2848958364951981543
+    second: toaster-animation-asset-object-working_0
+  - first:
+      213: -7064221362247317938
+    second: toaster-animation-asset-object-working_1
+  - first:
+      213: 5300674774364884026
+    second: toaster-animation-asset-object-working_2
+  - first:
+      213: -4570701579567931062
+    second: toaster-animation-asset-object-working_3
+  - first:
+      213: -3195380303985612244
+    second: toaster-animation-asset-object-working_4
+  - first:
+      213: 7992903893437981890
+    second: toaster-animation-asset-object-working_5
+  - first:
+      213: 4851438951617950889
+    second: toaster-animation-asset-object-working_6
+  - first:
+      213: 3949674635514501235
+    second: toaster-animation-asset-object-working_7
+  - first:
+      213: 9173349883149811110
+    second: toaster-animation-asset-object-working_8
+  - first:
+      213: 2254610230134385015
+    second: toaster-animation-asset-object-working_9
+  - first:
+      213: -9116622752671652120
+    second: toaster-animation-asset-object-working_10
+  - first:
+      213: 1558354863079546780
+    second: toaster-animation-asset-object-working_11
+  - first:
+      213: -647252740492774478
+    second: toaster-animation-asset-object-working_12
+  - first:
+      213: 8071997218482273183
+    second: toaster-animation-asset-object-working_13
+  - first:
+      213: 3228559667337772462
+    second: toaster-animation-asset-object-working_14
+  - first:
+      213: 9049193959618199572
+    second: toaster-animation-asset-object-working_15
+  - first:
+      213: -924952141108976120
+    second: toaster-animation-asset-object-working_16
+  - first:
+      213: 1270100199214634060
+    second: toaster-animation-asset-object-working_17
+  - first:
+      213: -5917148680891017948
+    second: toaster-animation-asset-object-working_18
+  - first:
+      213: -3742078489740177462
+    second: toaster-animation-asset-object-working_19
+  - first:
+      213: -2295809619088231962
+    second: toaster-animation-asset-object-working_20
+  - first:
+      213: 5626017405863027949
+    second: toaster-animation-asset-object-working_21
+  - first:
+      213: 6277034050265349127
+    second: toaster-animation-asset-object-working_22
+  - first:
+      213: -2032940711041960200
+    second: toaster-animation-asset-object-working_23
+  - first:
+      213: -1830511126174802329
+    second: toaster-animation-asset-object-working_24
+  - first:
+      213: 7055353045713832401
+    second: toaster-animation-asset-object-working_25
+  - first:
+      213: 8615222571850860968
+    second: toaster-animation-asset-object-working_26
+  - first:
+      213: 7521337193794711266
+    second: toaster-animation-asset-object-working_27
+  - first:
+      213: 5238517981022130741
+    second: toaster-animation-asset-object-working_28
+  - first:
+      213: 2188719185744932247
+    second: toaster-animation-asset-object-working_29
+  - first:
+      213: 4365368789298126946
+    second: toaster-animation-asset-object-working_30
+  - first:
+      213: -2558348897860921280
+    second: toaster-animation-asset-object-working_31
+  - first:
+      213: 6563667212534183689
+    second: toaster-animation-asset-object-working_32
+  - first:
+      213: 9167235138550430603
+    second: toaster-animation-asset-object-working_33
+  - first:
+      213: 5052994424768934293
+    second: toaster-animation-asset-object-working_34
+  - first:
+      213: -3216630839524025650
+    second: toaster-animation-asset-object-working_35
+  - first:
+      213: 6361161602698110929
+    second: toaster-animation-asset-object-working_36
+  - first:
+      213: -3640447399673468251
+    second: toaster-animation-asset-object-working_37
+  - first:
+      213: -3387704133616877156
+    second: toaster-animation-asset-object-working_38
+  - first:
+      213: -8239262766782123221
+    second: toaster-animation-asset-object-working_39
+  - first:
+      213: -7119754901724639002
+    second: toaster-animation-asset-object-working_40
+  - first:
+      213: -3524891180209945769
+    second: toaster-animation-asset-object-working_41
+  - first:
+      213: 1683067699236214247
+    second: toaster-animation-asset-object-working_42
+  - first:
+      213: -4792445913220954317
+    second: toaster-animation-asset-object-working_43
+  - first:
+      213: 399160829512026116
+    second: toaster-animation-asset-object-working_44
+  - first:
+      213: -6395389738083754597
+    second: toaster-animation-asset-object-working_45
+  - first:
+      213: -7815776045492400358
+    second: toaster-animation-asset-object-working_46
+  - first:
+      213: 3758412274680898587
+    second: toaster-animation-asset-object-working_47
+  - first:
+      213: -5776824179742219349
+    second: toaster-animation-asset-object-working_48
+  - first:
+      213: -6045598497810355740
+    second: toaster-animation-asset-object-working_49
+  - first:
+      213: -204285890987639274
+    second: toaster-animation-asset-object-working_50
+  - first:
+      213: -5621260375803233970
+    second: toaster-animation-asset-object-working_51
+  - first:
+      213: 7238129089372319066
+    second: toaster-animation-asset-object-working_52
+  - first:
+      213: -4211450771928800460
+    second: toaster-animation-asset-object-working_53
+  - first:
+      213: -8764488386760616082
+    second: toaster-animation-asset-object-working_54
+  - first:
+      213: -5588752116797443000
+    second: toaster-animation-asset-object-working_55
+  - first:
+      213: 4014890760632241944
+    second: toaster-animation-asset-object-working_56
+  - first:
+      213: -7319153542610727830
+    second: toaster-animation-asset-object-working_57
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 60
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 2558
+        width: 360
+        height: 240
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.51438904}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 912d82526777678d0800000000000000
+      internalID: -2848958364951981543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_1
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 2558
+        width: 361
+        height: 240
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46c5805918d6fd90800000000000000
+      internalID: -7064221362247317938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_2
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 2558
+        width: 361
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c84e38f97cf8940800000000000000
+      internalID: 5300674774364884026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_3
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 2558
+        width: 361
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a416987412b9190c0800000000000000
+      internalID: -4570701579567931062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_4
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2558
+        width: 361
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a68aa1b8ab7a3d0800000000000000
+      internalID: -3195380303985612244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_5
+      rect:
+        serializedVersion: 2
+        x: 2154
+        y: 2558
+        width: 361
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4253c2ebf7cee60800000000000000
+      internalID: 7992903893437981890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_6
+      rect:
+        serializedVersion: 2
+        x: 2580
+        y: 2559
+        width: 361
+        height: 343
+      alignment: 9
+      pivot: {x: 0.6616867, y: 0.38351503}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a47ea0c506c35340800000000000000
+      internalID: 4851438951617950889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_7
+      rect:
+        serializedVersion: 2
+        x: 3006
+        y: 2559
+        width: 361
+        height: 343
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.383515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 378563c972010d630800000000000000
+      internalID: 3949674635514501235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_8
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 2195
+        width: 361
+        height: 343
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.383515}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6adf381cd194e4f70800000000000000
+      internalID: 9173349883149811110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_9
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 2194
+        width: 361
+        height: 318
+      alignment: 9
+      pivot: {x: 0.6903815, y: 0.44590828}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7792f121f0cf94f10800000000000000
+      internalID: 2254610230134385015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_10
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 2195
+        width: 362
+        height: 294
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.4784844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e623cb88ef3b7180800000000000000
+      internalID: -9116622752671652120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_11
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 2194
+        width: 362
+        height: 280
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.4784844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fdbdfcd7360a510800000000000000
+      internalID: 1558354863079546780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_12
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 2194
+        width: 361
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.4784844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b3b703df0f7407f0800000000000000
+      internalID: -647252740492774478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_13
+      rect:
+        serializedVersion: 2
+        x: 2154
+        y: 2194
+        width: 361
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.4784844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9bb393f3be750070800000000000000
+      internalID: 8071997218482273183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_14
+      rect:
+        serializedVersion: 2
+        x: 2580
+        y: 2194
+        width: 361
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.4784844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead32db69e52ecc20800000000000000
+      internalID: 3228559667337772462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_15
+      rect:
+        serializedVersion: 2
+        x: 3006
+        y: 2194
+        width: 361
+        height: 276
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.4784844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41047aa26f1359d70800000000000000
+      internalID: 9049193959618199572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_16
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1831
+        width: 362
+        height: 270
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.4784844}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80666f2ade8e923f0800000000000000
+      internalID: -924952141108976120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_17
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 1830
+        width: 378
+        height: 245
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c445753e66d40a110800000000000000
+      internalID: 1270100199214634060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_18
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 1830
+        width: 381
+        height: 239
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425d15800a012eda0800000000000000
+      internalID: -5917148680891017948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_19
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 1831
+        width: 371
+        height: 237
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf0861a077711cc0800000000000000
+      internalID: -3742078489740177462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_20
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 1831
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e1325ea055a320e0800000000000000
+      internalID: -2295809619088231962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_21
+      rect:
+        serializedVersion: 2
+        x: 2149
+        y: 1831
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de461a0d501a31e40800000000000000
+      internalID: 5626017405863027949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_22
+      rect:
+        serializedVersion: 2
+        x: 2575
+        y: 1831
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70cf81926318c1750800000000000000
+      internalID: 6277034050265349127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_23
+      rect:
+        serializedVersion: 2
+        x: 3001
+        y: 1831
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6f9ecb13b89c3e0800000000000000
+      internalID: -2032940711041960200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_24
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 1467
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e53f644d7b896e0800000000000000
+      internalID: -1830511126174802329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_25
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 1467
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d94eb6d636a9e160800000000000000
+      internalID: 7055353045713832401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_26
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 1467
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a90910a84b6f8770800000000000000
+      internalID: 8615222571850860968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_27
+      rect:
+        serializedVersion: 2
+        x: 1297
+        y: 1467
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee2118f358216860800000000000000
+      internalID: 7521337193794711266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_28
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 1467
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53212505954f2b840800000000000000
+      internalID: 5238517981022130741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_29
+      rect:
+        serializedVersion: 2
+        x: 2149
+        y: 1467
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79da86bc084ef5e10800000000000000
+      internalID: 2188719185744932247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_30
+      rect:
+        serializedVersion: 2
+        x: 2575
+        y: 1467
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26021bff8c7e49c30800000000000000
+      internalID: 4365368789298126946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_31
+      rect:
+        serializedVersion: 2
+        x: 3001
+        y: 1467
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048dc7b6b3bee7cd0800000000000000
+      internalID: -2558348897860921280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_32
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 1103
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9077af2dd84d61b50800000000000000
+      internalID: 6563667212534183689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_33
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 1103
+        width: 370
+        height: 238
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8bf6c5d9cf883f70800000000000000
+      internalID: 9167235138550430603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_34
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 1102
+        width: 369
+        height: 239
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591b16c48a7df1640800000000000000
+      internalID: 5052994424768934293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_35
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 1102
+        width: 363
+        height: 242
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca9a9c3b4b3c53d0800000000000000
+      internalID: -3216630839524025650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_36
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 1102
+        width: 360
+        height: 244
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7eca756c2674850800000000000000
+      internalID: 6361161602698110929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_37
+      rect:
+        serializedVersion: 2
+        x: 2154
+        y: 1102
+        width: 361
+        height: 246
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aae7feb0688a7dc0800000000000000
+      internalID: -3640447399673468251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_38
+      rect:
+        serializedVersion: 2
+        x: 2580
+        y: 1102
+        width: 361
+        height: 245
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91c4af0a057cf0d0800000000000000
+      internalID: -3387704133616877156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_39
+      rect:
+        serializedVersion: 2
+        x: 3006
+        y: 1102
+        width: 361
+        height: 245
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2379d6ca2248ad80800000000000000
+      internalID: -8239262766782123221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_40
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 738
+        width: 361
+        height: 245
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e05bd293ac813d90800000000000000
+      internalID: -7119754901724639002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_41
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 738
+        width: 361
+        height: 245
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753cda3b522151fc0800000000000000
+      internalID: -3524891180209945769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_42
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 738
+        width: 361
+        height: 245
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e598e9b7257b5710800000000000000
+      internalID: 1683067699236214247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_43
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 738
+        width: 361
+        height: 245
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337413955dfcd7db0800000000000000
+      internalID: -4792445913220954317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_44
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 739
+        width: 370
+        height: 270
+      alignment: 9
+      pivot: {x: 0.6808165, y: 0.47848442}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 408805bd8aa1a8500800000000000000
+      internalID: 399160829512026116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_45
+      rect:
+        serializedVersion: 2
+        x: 2155
+        y: 739
+        width: 359
+        height: 343
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.3633797}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9dd65ddae20f37a0800000000000000
+      internalID: -6395389738083754597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_46
+      rect:
+        serializedVersion: 2
+        x: 2581
+        y: 739
+        width: 359
+        height: 343
+      alignment: 9
+      pivot: {x: 0.6808164, y: 0.36337966}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1f0b6ca819c88390800000000000000
+      internalID: -7815776045492400358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_47
+      rect:
+        serializedVersion: 2
+        x: 3006
+        y: 738
+        width: 361
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b14a2d70d00982430800000000000000
+      internalID: 3758412274680898587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_48
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 374
+        width: 361
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3e394f30994dfa0800000000000000
+      internalID: -5776824179742219349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_49
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 374
+        width: 361
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e9e06b7238b91ca0800000000000000
+      internalID: -6045598497810355740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_50
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 374
+        width: 361
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61ebe03801b3a2df0800000000000000
+      internalID: -204285890987639274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_51
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 374
+        width: 362
+        height: 240
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e49f44e88754df1b0800000000000000
+      internalID: -5621260375803233970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_52
+      rect:
+        serializedVersion: 2
+        x: 1718
+        y: 375
+        width: 379
+        height: 235
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d657abe00037460800000000000000
+      internalID: 7238129089372319066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_53
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 375
+        width: 382
+        height: 234
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 433a32e06dbed85c0800000000000000
+      internalID: -4211450771928800460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_54
+      rect:
+        serializedVersion: 2
+        x: 2575
+        y: 374
+        width: 369
+        height: 239
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67d81d9f384e5680800000000000000
+      internalID: -8764488386760616082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_55
+      rect:
+        serializedVersion: 2
+        x: 3005
+        y: 374
+        width: 362
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 844739c6f83c072b0800000000000000
+      internalID: -5588752116797443000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_56
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 10
+        width: 362
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f8b7fffd1c7b730800000000000000
+      internalID: 4014890760632241944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toaster-animation-asset-object-working_57
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 10
+        width: 362
+        height: 241
+      alignment: 9
+      pivot: {x: 0.6808161, y: 0.514389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c452ca1a42d6a90800000000000000
+      internalID: -7319153542610727830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bc66e33e6a4bfee4d8fc0cec50135e1f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      toaster-animation-asset-object-working_0: -2848958364951981543
+      toaster-animation-asset-object-working_1: -7064221362247317938
+      toaster-animation-asset-object-working_10: -9116622752671652120
+      toaster-animation-asset-object-working_11: 1558354863079546780
+      toaster-animation-asset-object-working_12: -647252740492774478
+      toaster-animation-asset-object-working_13: 8071997218482273183
+      toaster-animation-asset-object-working_14: 3228559667337772462
+      toaster-animation-asset-object-working_15: 9049193959618199572
+      toaster-animation-asset-object-working_16: -924952141108976120
+      toaster-animation-asset-object-working_17: 1270100199214634060
+      toaster-animation-asset-object-working_18: -5917148680891017948
+      toaster-animation-asset-object-working_19: -3742078489740177462
+      toaster-animation-asset-object-working_2: 5300674774364884026
+      toaster-animation-asset-object-working_20: -2295809619088231962
+      toaster-animation-asset-object-working_21: 5626017405863027949
+      toaster-animation-asset-object-working_22: 6277034050265349127
+      toaster-animation-asset-object-working_23: -2032940711041960200
+      toaster-animation-asset-object-working_24: -1830511126174802329
+      toaster-animation-asset-object-working_25: 7055353045713832401
+      toaster-animation-asset-object-working_26: 8615222571850860968
+      toaster-animation-asset-object-working_27: 7521337193794711266
+      toaster-animation-asset-object-working_28: 5238517981022130741
+      toaster-animation-asset-object-working_29: 2188719185744932247
+      toaster-animation-asset-object-working_3: -4570701579567931062
+      toaster-animation-asset-object-working_30: 4365368789298126946
+      toaster-animation-asset-object-working_31: -2558348897860921280
+      toaster-animation-asset-object-working_32: 6563667212534183689
+      toaster-animation-asset-object-working_33: 9167235138550430603
+      toaster-animation-asset-object-working_34: 5052994424768934293
+      toaster-animation-asset-object-working_35: -3216630839524025650
+      toaster-animation-asset-object-working_36: 6361161602698110929
+      toaster-animation-asset-object-working_37: -3640447399673468251
+      toaster-animation-asset-object-working_38: -3387704133616877156
+      toaster-animation-asset-object-working_39: -8239262766782123221
+      toaster-animation-asset-object-working_4: -3195380303985612244
+      toaster-animation-asset-object-working_40: -7119754901724639002
+      toaster-animation-asset-object-working_41: -3524891180209945769
+      toaster-animation-asset-object-working_42: 1683067699236214247
+      toaster-animation-asset-object-working_43: -4792445913220954317
+      toaster-animation-asset-object-working_44: 399160829512026116
+      toaster-animation-asset-object-working_45: -6395389738083754597
+      toaster-animation-asset-object-working_46: -7815776045492400358
+      toaster-animation-asset-object-working_47: 3758412274680898587
+      toaster-animation-asset-object-working_48: -5776824179742219349
+      toaster-animation-asset-object-working_49: -6045598497810355740
+      toaster-animation-asset-object-working_5: 7992903893437981890
+      toaster-animation-asset-object-working_50: -204285890987639274
+      toaster-animation-asset-object-working_51: -5621260375803233970
+      toaster-animation-asset-object-working_52: 7238129089372319066
+      toaster-animation-asset-object-working_53: -4211450771928800460
+      toaster-animation-asset-object-working_54: -8764488386760616082
+      toaster-animation-asset-object-working_55: -5588752116797443000
+      toaster-animation-asset-object-working_56: 4014890760632241944
+      toaster-animation-asset-object-working_57: -7319153542610727830
+      toaster-animation-asset-object-working_6: 4851438951617950889
+      toaster-animation-asset-object-working_7: 3949674635514501235
+      toaster-animation-asset-object-working_8: 9173349883149811110
+      toaster-animation-asset-object-working_9: 2254610230134385015
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

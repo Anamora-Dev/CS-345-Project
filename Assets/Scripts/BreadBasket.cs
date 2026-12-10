@@ -1,13 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class BreadBasket : MonoBehaviour
+public class BreadBasket : MonoBehaviour, ICursorHoverTarget
 {
     public GameObject breadPrefab;
     public CabinetDoor cabinetDoor;
     public Vector3 spawnOffset = Vector3.zero;
 
     Collider2D col;
+
+    public bool IsCursorInteractable =>
+        col != null && col.enabled && breadPrefab != null &&
+        cabinetDoor != null && cabinetDoor.IsOpen && !cabinetDoor.JustOpened;
 
     void Awake()
     {

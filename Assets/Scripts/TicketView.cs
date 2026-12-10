@@ -28,6 +28,7 @@ public class TicketView : MonoBehaviour
     [SerializeField] private RectTransform body;
     [SerializeField] private TicketLineView linePrefab;
     [SerializeField] private GameObject endCapPrefab;
+    [SerializeField] private AudioClip paperSound;
 
     private readonly List<TicketLineView> spawnedLines = new();
     private CustomerOrder currentOrder;
@@ -36,6 +37,7 @@ public class TicketView : MonoBehaviour
     private int lastShownSeconds = -1;
     private bool expanded;
     private bool expiredTriggered;
+    private AudioSource paperAudioSource;
 
     public int TicketNumber => currentOrder != null ? currentOrder.ticketNumber : -1;
     public bool IsExpanded => expanded;
@@ -46,6 +48,14 @@ public class TicketView : MonoBehaviour
 
     private void Awake()
     {
+        paperAudioSource = GetComponent<AudioSource>();
+        if (paperAudioSource == null)
+            paperAudioSource = gameObject.AddComponent<AudioSource>();
+
+        paperAudioSource.playOnAwake = false;
+        paperAudioSource.loop = false;
+        paperAudioSource.spatialBlend = 0f;
+
         if (toggleButton != null)
             toggleButton.onClick.AddListener(Toggle);
         SetExpanded(false);
@@ -318,7 +328,13 @@ public class TicketView : MonoBehaviour
             Destroy(body.GetChild(i).gameObject);
     }
 
-    public void Toggle() => SetExpanded(!expanded);
+    public void Toggle()
+    {
+        if (paperSound != null && paperAudioSource != null)
+            paperAudioSource.PlayOneShot(paperSound);
+
+        SetExpanded(!expanded);
+    }
 
     public void SetExpanded(bool value)
     {

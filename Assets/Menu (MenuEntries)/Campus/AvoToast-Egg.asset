@@ -19,8 +19,22 @@ MonoBehaviour:
   - {fileID: 11400000, guid: de88422a6fd36994d9574036c34a3e4f, type: 2}
   displayName: 'Avocado Toast [+Egg]'
   listIcon: {fileID: -5005974244806611192, guid: dbbc9cf9e63ad6a4d9aae43df48b0e12, type: 3}
-  guideLines: []
-  showAssemblyRow: 1
+  guideLines:
+  - tool: Toaster
+    icons:
+    - {fileID: -6034732276408302939, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+  - tool: Cutting Board
+    icons:
+    - {fileID: 6468377095134902092, guid: a67c06e99ad76614280bcc9df2a02309, type: 3}
+  - tool: Pan
+    icons:
+    - {fileID: 2496665120342024263, guid: 7a77ec967389a0244a54e9e7328b4baf, type: 3}
+  - tool: Assembly
+    icons:
+    - {fileID: -1908788284259789754, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+    - {fileID: -2496040466669729985, guid: 9f084ea6887e70a4da1f3d0289be2fce, type: 3}
+    - {fileID: 1864662434203819334, guid: 0b2eb276a83203246a739eaf8983a7ca, type: 3}
+  showAssemblyRow: 0
   ticketIcon: {fileID: -5005974244806611192, guid: dbbc9cf9e63ad6a4d9aae43df48b0e12, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2b62e44a3c3fed4da93302fa2dec8c8, type: 3}
   m_Name: HotdogBun
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItem
-  ingredient: {fileID: 11400000, guid: d6f14201557641748aba359ac0b98ecc, type: 2}
+  ingredient: {fileID: 0}
   price: 2
   packageQuantity: 1
   startingStock: 5

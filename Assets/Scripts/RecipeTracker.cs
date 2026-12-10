@@ -73,7 +73,6 @@ public class RecipeTracker
 
         if (matching.Count == 0)
         {
-            Debug.Log($"[RecipeTracker] Rejected ingredient: {next.name}");
             return false;
         }
 
@@ -104,6 +103,21 @@ public class RecipeTracker
         }
 
         return complete && !longerPossible;
+    }
+
+    public bool TryGetCompletedRecipe(out Recipe recipe)
+    {
+        foreach (Candidate candidate in candidates)
+        {
+            if (candidate.progress == candidate.recipe.steps.Length)
+            {
+                recipe = candidate.recipe;
+                return true;
+            }
+        }
+
+        recipe = null;
+        return false;
     }
 
     public void Clear()

@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour
     public const string VanScene = "VanServiceScene";
     public const string KitchenScene = "KitchenScene";
     public const string EndOfDayScene = "EndOfDayScene";
+    private const float SalesTaxRate = 0.05f;
 
     public static GameManager Instance { get; private set; }
 
@@ -44,6 +45,9 @@ public class GameManager : MonoBehaviour
     public int CustomersServed { get; private set; }
     public float DailyRating => dailyRatingCount == 0 ? 0f : dailyStarTotal / (float)dailyRatingCount;
     public bool IsDayEnding => dayEnding;
+    public bool CanSkipDayTimer =>
+        dayTimerStarted && !dayEnding &&
+        SceneManager.GetActiveScene().name == KitchenScene;
 
     [Header("Current order (read by the kitchen scene)")]
     public Order CurrentOrder;
@@ -69,6 +73,7 @@ public class GameManager : MonoBehaviour
     private int dailyStarTotal;
     private int dailyRatingCount;
     private int lastDisplayedSecond = -1;
+    private int lastSyncedDay = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Bootstrap()
@@ -101,6 +106,14 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        // Detect changes to CurrentDay, including Inspector slider changes.
+        if (RecipeBook.Instance != null && lastSyncedDay != CurrentDay)
+        {
+            lastSyncedDay = CurrentDay;
+            RecipeBook.Instance.SyncProgression();
+        }
+
+        // Existing timer logic.
         if (!dayTimerStarted || dayEnding)
             return;
 
@@ -108,15 +121,14 @@ public class GameManager : MonoBehaviour
         UpdateDayTimerText();
 
         if (dayTimeRemaining <= 0f)
-        {
-            dayEnding = true;
-            timeCompleted();
-            StartCoroutine(EndDayTransition());
-        }
+            EndDay();
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        // Keep recipe and location unlocks synchronized with the current day.
+        if (RecipeBook.Instance != null)
+            RecipeBook.Instance.SyncProgression();
         dayTimerText = null;
         customersServedText = null;
         dailyEarningsText = null;
@@ -371,28 +383,30 @@ public class GameManager : MonoBehaviour
             }
             else
             {
-                float orderEarnings = 0f;
+                float orderSubtotal = 0f;
                 foreach (MenuEntry entry in items)
                 {
                     if (entry == null || entry.menuPrice < 0f)
                     {
                         Debug.LogError("Cannot record earnings for an order with an invalid menu price.", this);
-                        orderEarnings = 0f;
+                        orderSubtotal = 0f;
                         break;
                     }
 
-                    orderEarnings += entry.menuPrice;
+                    orderSubtotal += entry.menuPrice;
                 }
 
-                DailyEarnings = Mathf.Round((DailyEarnings + orderEarnings) * 100f) / 100f;
-                AllTimeEarnings = Mathf.Round((AllTimeEarnings + orderEarnings) * 100f) / 100f;
+                float tax = Mathf.Round(orderSubtotal * SalesTaxRate * 100f) / 100f;
+                float orderTotal = orderSubtotal + tax;
+                DailyEarnings = Mathf.Round((DailyEarnings + orderTotal) * 100f) / 100f;
+                AllTimeEarnings = Mathf.Round((AllTimeEarnings + orderTotal) * 100f) / 100f;
 
                 int tipPercent = customerMood == CustomerMood.Default ? 25 :
                     customerMood == CustomerMood.Annoyed ? 10 : 0;
-                int tip = Mathf.RoundToInt(orderEarnings * tipPercent / 100f);
+                int tip = Mathf.RoundToInt(orderSubtotal * tipPercent / 100f);
                 DailyTips = Mathf.Round((DailyTips + tip) * 100f) / 100f;
                 AllTimeTips = Mathf.Round((AllTimeTips + tip) * 100f) / 100f;
-                Coins += Mathf.RoundToInt(orderEarnings + tip);
+                Coins += Mathf.RoundToInt(orderTotal + tip);
                 OnCoinsChanged?.Invoke();
             }
         }
@@ -431,6 +445,76 @@ public class GameManager : MonoBehaviour
         UpdateDayTimerText();
     }
 
+    public void SkipDayTimerMinute()
+    {
+        if (!CanSkipDayTimer)
+            return;
+
+        dayTimeRemaining = Mathf.Max(0f, dayTimeRemaining - 60f);
+        UpdateDayTimerText();
+
+        if (dayTimeRemaining <= 0f)
+            EndDay();
+    }
+
+    void EndDay()
+    {
+        if (dayEnding)
+            return;
+
+        dayEnding = true;
+        timeCompleted();
+        StartCoroutine(EndDayTransition());
+    }
+
+    public void PrepareDeveloperDay(int day, float? totalEarnings)
+    {
+        if (day < 1 || day > 60 ||
+            (totalEarnings.HasValue &&
+             (totalEarnings.Value < 0f ||
+              float.IsNaN(totalEarnings.Value) ||
+              float.IsInfinity(totalEarnings.Value))))
+        {
+            Debug.LogError("Developer shortcut received invalid day or earnings.", this);
+            return;
+        }
+
+        CurrentDay = day;
+        if (totalEarnings.HasValue)
+        {
+            AllTimeEarnings = totalEarnings.Value;
+            AllTimeTips = 0f;
+            AllTimeRatingStars = 0;
+        }
+        bool coinsChanged = Coins != 0;
+        Coins = 0;
+        DailyEarnings = 0f;
+        DailyTips = 0f;
+        CustomersServed = 0;
+        dailyStarTotal = 0;
+        dailyRatingCount = 0;
+        timeTook = 0f;
+        dayTimerStarted = false;
+        dayDurationSeconds = 0f;
+        dayTimeRemaining = 0f;
+        dayEnding = false;
+        lastDisplayedSecond = -1;
+        CurrentOrder = null;
+        State = ServiceState.NewCustomer;
+        FinishedCorrectDish = false;
+        FinishedQuality = 0f;
+        FinishedTime = 0f;
+
+        if (RecipeBook.Instance == null)
+            Debug.LogError("Developer shortcuts need an active RecipeBook.", this);
+        else
+            RecipeBook.Instance.UnlockMilestonesForDay(CurrentDay);
+
+        UpdateKitchenHud();
+        if (coinsChanged)
+            OnCoinsChanged?.Invoke();
+    }
+
     void UpdateDayTimerText()
     {
         if (dayTimerText == null)
@@ -451,6 +535,7 @@ public class GameManager : MonoBehaviour
 
     public void ContinueToNextDay()
     {
+        
         if (CurrentDay >= 60)
             return;
 

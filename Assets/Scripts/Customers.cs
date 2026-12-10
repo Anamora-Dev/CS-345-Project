@@ -37,10 +37,15 @@ public class Customers : MonoBehaviour
     public float[] foodPrices;
     public TicketRail ticketRail;
 
+    [Header("Order audio")]
+    [SerializeField] private AudioClip mismatchSound;
+    [SerializeField] private AudioClip paymentSound;
+
     private readonly Dictionary<int, GameObject> spawnedCustomers = new Dictionary<int, GameObject>();
     private readonly List<int> orderQueue = new List<int>();
     private readonly List<int> pickupQueue = new List<int>();
     private readonly HashSet<int> leavingCustomers = new HashSet<int>();
+    private AudioSource orderAudioSource;
 
     private int nextCustomerId = 1;
     private int nextOrderNumber = 1;
@@ -50,6 +55,17 @@ public class Customers : MonoBehaviour
     private Vector2 pickupSpacing;
     private Vector2 entrancePosition;
     private Vector2 exitPosition;
+
+    private void Awake()
+    {
+        orderAudioSource = GetComponent<AudioSource>();
+        if (orderAudioSource == null)
+            orderAudioSource = gameObject.AddComponent<AudioSource>();
+
+        orderAudioSource.playOnAwake = false;
+        orderAudioSource.loop = false;
+        orderAudioSource.spatialBlend = 0f;
+    }
 
     private void Start()
     {
@@ -93,15 +109,15 @@ public class Customers : MonoBehaviour
         bool validMenu = true;
         foreach (MenuEntry entry in book.All)
         {
-            if (!book.IsUnlocked(entry))
-                continue;
-                
             if (entry == null)
             {
                 Debug.LogError("MenuDatabase contains an empty menu entry.", book.Database);
                 validMenu = false;
                 continue;
             }
+
+            if (!book.IsUnlocked(entry))
+                continue;
 
             if (entry.recipe == null)
             {
@@ -175,8 +191,24 @@ public class Customers : MonoBehaviour
 
             SpawnCustomer();
 
-            float minimum = Mathf.Max(0.1f, minSpawnInterval);
-            float maximum = Mathf.Max(minimum, maxSpawnInterval);
+            int currentDay = Mathf.Clamp(GameManager.Instance.CurrentDay, 1, 60);
+            float baseMinimum = Mathf.Max(0.1f, minSpawnInterval);
+            float baseMaximum = Mathf.Max(baseMinimum, maxSpawnInterval);
+            float minimum = baseMinimum;
+            float maximum = baseMaximum;
+
+            if (currentDay > 20 && currentDay <= 40)
+            {
+                minimum = baseMinimum * 0.5f;
+                maximum = baseMaximum * 0.5f;
+            }
+            else if (currentDay > 40)
+            {
+                float progress = Mathf.InverseLerp(40f, 60f, currentDay);
+                minimum = Mathf.Lerp(baseMinimum * 0.5f, 4.5f, progress);
+                maximum = Mathf.Lerp(baseMaximum * 0.5f, 5.5f, progress);
+            }
+
             yield return new WaitForSeconds(Random.Range(minimum, maximum));
         }
     }
@@ -449,18 +481,31 @@ public class Customers : MonoBehaviour
 
         behavior.RecordServedOrder(matched);
         if (!matched)
+        {
             behavior.BecomeAngry();
+            PlayOrderSound(mismatchSound);
+        }
 
         int stars = 0;
         if (GameManager.Instance == null)
             Debug.LogError("Cannot record the served order because GameManager is unavailable.", this);
         else
+        {
             stars = GameManager.Instance.RecordOrderServed(behavior.orderEntries, matched, behavior.mood);
+            if (matched && !GameManager.Instance.IsDayEnding)
+                PlayOrderSound(paymentSound);
+        }
 
         behavior.ShowRatingStars(stars);
         behavior.StartLeaving();
         OrderServed?.Invoke(customerId, matched);
         return true;
+    }
+
+    private void PlayOrderSound(AudioClip clip)
+    {
+        if (clip != null && orderAudioSource != null)
+            orderAudioSource.PlayOneShot(clip);
     }
 
     public string GetFoodName(int i)

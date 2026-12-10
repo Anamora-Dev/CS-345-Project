@@ -16,8 +16,11 @@ MonoBehaviour:
   additionalIngredients: []
   displayName: Coffee
   listIcon: {fileID: 5653751913914414430, guid: ba21cd1d8e12f1846a1e817c210f9816, type: 3}
-  guideLines: []
-  showAssemblyRow: 1
+  guideLines:
+  - tool: Espresso Machine
+    icons:
+    - {fileID: 9017829608886272316, guid: d601743822435d14ebb9a9159d8aadc1, type: 3}
+  showAssemblyRow: 0
   ticketIcon: {fileID: 5653751913914414430, guid: ba21cd1d8e12f1846a1e817c210f9816, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15

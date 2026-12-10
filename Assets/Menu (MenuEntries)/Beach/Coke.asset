@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: Coke
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 331ed7cd11e36ad4793c2f4cc3a2644b, type: 2}
+  additionalIngredients: []
+  displayName: Coke
+  listIcon: {fileID: -271935920859440304, guid: f5d8de6b1a2010d4d979beca1384ebd5, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  ticketIcon: {fileID: -271935920859440304, guid: f5d8de6b1a2010d4d979beca1384ebd5, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 4.99

@@ -1,10 +1,9 @@
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// Runtime menu state: which items are unlocked this playthrough, and picking
-/// what a customer orders. Reads its data from a MenuDatabase asset and never
-/// writes back to it, so unlocking in Play mode doesn't change the asset.
+/// Runtime menu state: which items are unlocked this playthrough.
 public class RecipeBook : MonoBehaviour
 {
     public static RecipeBook Instance { get; private set; }
@@ -13,34 +12,31 @@ public class RecipeBook : MonoBehaviour
 
     readonly HashSet<MenuEntry> unlocked = new();
 
-    /// Fired when something gets unlocked (Recipes app listens to refresh greyed-out items).
     public event Action OnChanged;
 
     public MenuDatabase Database => database;
 
-    /// Every menu item, in display order (locked ones included).
     public IReadOnlyList<MenuEntry> All =>
-        database != null ? database.allEntries : (IReadOnlyList<MenuEntry>)Array.Empty<MenuEntry>();
+        database != null
+            ? database.allEntries
+            : (IReadOnlyList<MenuEntry>)Array.Empty<MenuEntry>();
 
     public int UnlockedCount => unlocked.Count;
 
-    void Start()
-    {
-        if (GameManager.Instance != null)
-            UnlockMilestonesForDay(GameManager.Instance.CurrentDay);
-    }
-    
     void Awake()
     {
-        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
 
-        // Keep unlocks when switching between the van, kitchen and end-of-day scenes.
-        // (RecipeBook must be on a root object, not a child, for this to work.)
         if (transform.parent == null)
             DontDestroyOnLoad(gameObject);
         else
-            Debug.LogWarning("RecipeBook should be on a root GameObject so it survives scene changes.", this);
+            Debug.LogWarning("RecipeBook should be on a root GameObject.", this);
 
         if (database == null)
         {
@@ -48,61 +44,119 @@ public class RecipeBook : MonoBehaviour
             return;
         }
 
-        foreach (var e in database.startUnlocked)
-            if (e != null) unlocked.Add(e);
+        foreach (var entry in database.startUnlocked)
+        {
+            if (entry != null)
+                unlocked.Add(entry);
+        }
     }
 
-    public bool IsUnlocked(MenuEntry entry) => entry != null && unlocked.Contains(entry);
+    void Start()
+    {
+        SyncProgression();
+    }
+
+    public void SyncProgression()
+    {
+        int day = GameManager.Instance != null
+            ? GameManager.Instance.CurrentDay
+            : 1;
+
+        UnlockMilestonesForDay(day);
+    }
+
+    public bool IsUnlocked(MenuEntry entry)
+    {
+        return entry != null && unlocked.Contains(entry);
+    }
 
     public void Unlock(MenuEntry entry)
     {
-        if (entry != null && unlocked.Add(entry)) OnChanged?.Invoke();
+        if (entry != null && unlocked.Add(entry))
+            OnChanged?.Invoke();
     }
-
-    /// Picks a random unlocked item, weighted by the location's profile.
-    public MenuEntry PickWeighted(int locationIndex)
-    {
-        if (database == null) return null;
-
-        float total = 0f;
-        foreach (var e in database.allEntries)
-            if (IsUnlocked(e)) total += database.GetWeight(e, locationIndex);
-
-        if (total <= 0f) return null;
-
-        float roll = UnityEngine.Random.Range(0f, total);
-        MenuEntry last = null;
-        foreach (var e in database.allEntries)
-        {
-            if (!IsUnlocked(e)) continue;
-            last = e;
-            roll -= database.GetWeight(e, locationIndex);
-            if (roll <= 0f) return e;
-        }
-        return last;
-    }
-
 
     public void UnlockMilestonesForDay(int day)
     {
+        Debug.Log("Checking milestones for Day " + day);
         if (database == null || database.milestones == null)
             return;
+        
 
         foreach (var milestone in database.milestones)
         {
             if (milestone == null || milestone.unlockDay > day)
                 continue;
-            
-            if (LocationManager.Instance != null)
-                LocationManager.Instance.UnlockLocation(milestone.location);
 
-            foreach (MenuEntry entry in milestone.recipes)
+            bool unlockedSomething = false;
+
+            // Unlock the location associated with this milestone.
+            if (milestone.location != null)
             {
-                Unlock(entry);
+                if (LocationManager.Instance != null)
+                {
+                    LocationManager.Instance.UnlockLocation(milestone.location);
+                }
+                else
+                {
+                    Debug.LogWarning(
+                        "LocationManager is missing. Location will be unlocked when it initializes.",
+                        this
+                    );
+                }
             }
 
-            Debug.Log("Unlocked new recipes for Day " + day);
+            // Unlock all recipes associated with this milestone.
+            if (milestone.recipes != null)
+            {
+                foreach (MenuEntry entry in milestone.recipes)
+                {
+                    if (entry != null && unlocked.Add(entry))
+                        unlockedSomething = true;
+                }
+            }
+
+            if (unlockedSomething)
+            {
+                Debug.Log("New recipes unlocked for Day " + day);
+                OnChanged?.Invoke();
+            }
         }
+    }
+
+    /// Picks a random unlocked item, weighted by location.
+    public MenuEntry PickWeighted(int locationIndex)
+    {
+        if (database == null)
+            return null;
+
+        float total = 0f;
+
+        foreach (var entry in database.allEntries)
+        {
+            if (IsUnlocked(entry))
+                total += database.GetWeight(entry, locationIndex);
+        }
+
+        if (total <= 0f)
+            return null;
+
+        float roll = UnityEngine.Random.Range(0f, total);
+        MenuEntry last = null;
+
+        foreach (var entry in database.allEntries)
+        {
+            if (!IsUnlocked(entry))
+                continue;
+
+            last = entry;
+            roll -= database.GetWeight(entry, locationIndex);
+
+            if (roll <= 0f)
+                return entry;
+        }
+
+        return last;
     }
 
     public bool IsIngredientUnlocked(IngredientData ingredient)
@@ -115,7 +169,6 @@ public class RecipeBook : MonoBehaviour
             if (entry == null)
                 continue;
 
-            // Check ingredients explicitly added to the menu entry.
             if (entry.additionalIngredients != null)
             {
                 foreach (IngredientData extra in entry.additionalIngredients)
@@ -125,7 +178,6 @@ public class RecipeBook : MonoBehaviour
                 }
             }
 
-            // Check ingredients used directly in the recipe.
             if (entry.recipe == null || entry.recipe.steps == null)
                 continue;
 
@@ -138,5 +190,4 @@ public class RecipeBook : MonoBehaviour
 
         return false;
     }
-
 }

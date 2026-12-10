@@ -222,13 +222,61 @@ public class Oven : MonoBehaviour
         if (cookTime < 0f)
         {
             Debug.LogWarning(
-                "[Oven] No matching ingredient recipes found on tray."
+                "[Oven] No matching ingredient recipes found on tray. " +
+                "Tray items: " + DescribeTrayItems(tray) + ". " +
+                "Oven recipes: " + DescribeRecipes() + "."
             );
 
             return;
         }
 
         cookRoutine = StartCoroutine(Cook(cookTime));
+    }
+
+    static string DescribeTrayItems(Tray currentTray)
+    {
+        if (currentTray == null || currentTray.Items == null || currentTray.Items.Length == 0)
+            return "none";
+
+        string description = "";
+        foreach (Ingredient item in currentTray.Items)
+        {
+            if (description.Length > 0)
+                description += ", ";
+
+            description += item == null
+                ? "empty slot"
+                : item.name + " (" + (item.data != null ? item.data.name : "no ingredient data") + ")";
+        }
+
+        return description;
+    }
+
+    string DescribeRecipes()
+    {
+        if (recipes == null || recipes.Length == 0)
+            return "none assigned";
+
+        string description = "";
+        foreach (Recipe recipe in recipes)
+        {
+            if (description.Length > 0)
+                description += ", ";
+
+            if (recipe == null)
+            {
+                description += "missing recipe";
+                continue;
+            }
+
+            string input = recipe.steps != null && recipe.steps.Length > 0 &&
+                           recipe.steps[0].ingredient != null
+                ? recipe.steps[0].ingredient.name
+                : "no input";
+            description += recipe.name + " (" + input + ")";
+        }
+
+        return description;
     }
 
     // Returns the matching one-step recipe for an ingredient.
@@ -347,6 +395,9 @@ public class Oven : MonoBehaviour
             ovenRenderer.sprite = idleClosedSprite;
 
         Debug.Log("[Oven] Baking finished successfully!");
+
+        if (door != null)
+            door.Open();
     }
 
     void CancelCook()

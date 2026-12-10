@@ -97,7 +97,6 @@ public class EspressoMachine : MonoBehaviour
 
         if (cupInSpot != null)
         {
-            Debug.Log("ESPRESSO: Spot already occupied.");
             return;
         }
 
@@ -157,14 +156,6 @@ public class EspressoMachine : MonoBehaviour
                 $"ESPRESSO: {cup.name} has no recipe that starts with {drink.name}. " +
                 "Add one to the cup's Known Recipes.", cup);
         }
-        if (cup != null)
-        {
-            foreach (SpriteRenderer sr in cup.GetComponentsInChildren<SpriteRenderer>(true))
-                Debug.Log($"[Cup scale] {sr.name} sprite={(sr.sprite ? sr.sprite.name : "null")} " +
-                        $"local={sr.transform.localScale} world={sr.transform.lossyScale} " +
-                        $"bounds={sr.bounds.size}", sr);
-        }
-
         if (drag != null)
             drag.canDrag = true;
 

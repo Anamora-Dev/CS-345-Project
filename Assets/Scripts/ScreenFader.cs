@@ -6,11 +6,16 @@ using UnityEngine;
 public class ScreenFader : MonoBehaviour
 {
     [SerializeField] float duration = 0.6f;
+    [SerializeField] AudioClip transitionSound;
+
+    static AudioSource transitionAudioSource;
     CanvasGroup group;
 
     void Awake()
     {
         group = GetComponent<CanvasGroup>();
+        if (transitionSound == null)
+            Debug.LogError("ScreenFader needs a transition sound.", this);
     }
 
     public IEnumerator FadeIn()  { return Fade(1f, 0f); }
@@ -19,6 +24,7 @@ public class ScreenFader : MonoBehaviour
     IEnumerator Fade(float from, float to)
     {
         group.blocksRaycasts = true; // block clicks while fading
+        PlayTransitionSound();
         float t = 0f;
         while (t < duration)
         {
@@ -28,5 +34,24 @@ public class ScreenFader : MonoBehaviour
         }
         group.alpha = to;
         group.blocksRaycasts = to > 0.5f;
+    }
+
+    void PlayTransitionSound()
+    {
+        if (transitionSound == null)
+            return;
+
+        if (transitionAudioSource == null)
+        {
+            GameObject audioObject = new GameObject("Screen Transition Audio");
+            DontDestroyOnLoad(audioObject);
+            transitionAudioSource = audioObject.AddComponent<AudioSource>();
+            transitionAudioSource.playOnAwake = false;
+            transitionAudioSource.loop = false;
+            transitionAudioSource.spatialBlend = 0f;
+        }
+
+        if (!transitionAudioSource.isPlaying)
+            transitionAudioSource.PlayOneShot(transitionSound);
     }
 }

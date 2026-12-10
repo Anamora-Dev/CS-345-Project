@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 585805709500303181}
   - component: {fileID: 267844061275664085}
   - component: {fileID: 1660419636188683320}
-  - component: {fileID: 235817073415848255}
   m_Layer: 0
   m_Name: Pan
   m_TagString: Untagged
@@ -163,38 +162,13 @@ MonoBehaviour:
   orderPerStep: 10
   outputSpot: {fileID: 2007312156630948973}
   preserveVisualWorldScale: 1
-  debugLogs: 1
+  debugLogs: 0
   recipes:
   - {fileID: 11400000, guid: d89494bc96bc3284780822014aa2a822, type: 2}
   - {fileID: 11400000, guid: 7c2100c7a14c9b547a7bff6460c2dc30, type: 2}
-  lid: {fileID: 0}
-  lidSnapPoint: {fileID: 0}
-  snapDistance: 1
-  progressBar: {fileID: 0}
-  fillPivot: {fileID: 0}
-  steamEffect: {fileID: 0}
---- !u!114 &235817073415848255
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5041205711145354090}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67e0fd910ecdf3b44b7fb5703a7f57d3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Vessel
-  vesselRenderer: {fileID: 585805709500303181}
-  emptySprite: {fileID: 4128729122234458234, guid: 2cad712d6d3cd1144b47fa78eeb9ce7f, type: 3}
-  visualAnchor: {fileID: 2007312156630948973}
-  customSnapPoints: []
-  orderPerStep: 10
-  outputSpot: {fileID: 2007312156630948973}
-  preserveVisualWorldScale: 1
-  debugLogs: 1
-  recipes:
-  - {fileID: 11400000, guid: d89494bc96bc3284780822014aa2a822, type: 2}
+  - {fileID: 11400000, guid: 69c1e97057da4ed8a8de81c09cd92e99, type: 2}
+  - {fileID: 11400000, guid: d5ac8dc2691144469c267b24fd39d7f3, type: 2}
+  - {fileID: 11400000, guid: bc5d1fc4d81b4838a6b1dcb18c428fb6, type: 2}
   lid: {fileID: 0}
   lidSnapPoint: {fileID: 0}
   snapDistance: 1

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Door : MonoBehaviour
+public class Door : MonoBehaviour, ICursorHoverTarget
 {
     [SerializeField] private GameObject closedVisual;
     [SerializeField] private GameObject openVisual;
@@ -19,10 +19,28 @@ public class Door : MonoBehaviour
 
     public bool IsOpen => isOpen;
     public event System.Action<bool> OpenChanged;
+    public bool IsCursorInteractable
+    {
+        get
+        {
+            Collider2D activeCollider = isOpen ? openCollider : closedCollider;
+            return activeCollider != null && activeCollider.enabled;
+        }
+    }
 
     /// True for the whole frame in which the door was opened, regardless of script execution order.
     /// Spawners use it so the click that opens the door doesn't also grab an item.
     public bool JustOpened => openedFrame == Time.frameCount;
+
+    public void Open()
+    {
+        if (isOpen)
+            return;
+
+        SetOpen(true);
+        openedFrame = Time.frameCount;
+        PlayDoorSound();
+    }
 
     void Awake()
     {
@@ -45,14 +63,20 @@ public class Door : MonoBehaviour
         {
             bool opening = !isOpen;
             SetOpen(opening);
-            if (doorSound != null ) {
-                doorSound.time = 0.3f;
-                doorSound?.Play();
-            }
+            PlayDoorSound();
 
             if (opening)
                 openedFrame = Time.frameCount;
         }
+    }
+
+    void PlayDoorSound()
+    {
+        if (doorSound == null)
+            return;
+
+        doorSound.time = 0.3f;
+        doorSound.Play();
     }
 
     void SetOpen(bool open)

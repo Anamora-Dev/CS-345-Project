@@ -15,4 +15,4 @@ MonoBehaviour:
   ingredient: {fileID: 11400000, guid: d6f14201557641748aba359ac0b98ecc, type: 2}
   price: 2
   packageQuantity: 1
-  startingStock: 0
+  startingStock: 10

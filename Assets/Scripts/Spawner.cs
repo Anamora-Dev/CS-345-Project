@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 /// One spawner for everything (fridge shelf, cabinet, basil plant, etc.).
 [RequireComponent(typeof(Collider2D))]
-public class Spawner : MonoBehaviour
+public class Spawner : MonoBehaviour, ICursorHoverTarget
 {
     [SerializeField] Ingredient prefab;
     [SerializeField] InventoryItem inventoryItem;
@@ -18,6 +18,15 @@ public class Spawner : MonoBehaviour
     Collider2D col;
     SpriteRenderer spriteRenderer;
 
+    public bool IsCursorInteractable =>
+        interactable && col != null && col.enabled && prefab != null &&
+        (door == null || (door.IsOpen && !door.JustOpened)) &&
+        RecipeBook.Instance != null && prefab.data != null &&
+        RecipeBook.Instance.IsIngredientUnlocked(prefab.data) &&
+        (inventoryItem == null ||
+         (InventoryManager.Instance != null &&
+          InventoryManager.Instance.GetStock(inventoryItem) > 0));
+
     void Awake()
     {
         cam = Camera.main;
@@ -30,8 +39,14 @@ public class Spawner : MonoBehaviour
         if (InventoryManager.Instance != null)
             InventoryManager.Instance.OnStockChanged += HandleStockChanged;
 
-        if (RecipeBook.Instance != null)
-            RecipeBook.Instance.OnChanged += UpdateAppearance;
+        SubscribeToRecipeBook();
+    }
+
+    void Start()
+    {
+        // Retry subscription after all scene objects have initialized.
+        SubscribeToRecipeBook();
+        UpdateAppearance();
     }
 
     void OnDisable()
@@ -41,11 +56,6 @@ public class Spawner : MonoBehaviour
 
         if (RecipeBook.Instance != null)
             RecipeBook.Instance.OnChanged -= UpdateAppearance;
-    }
-
-    void Start()
-    {
-        UpdateAppearance();
     }
 
     void HandleStockChanged(InventoryItem item, int amount)
@@ -102,6 +112,15 @@ public class Spawner : MonoBehaviour
         item.GetComponent<Draggable>().BeginDrag();
 
         UpdateAppearance();
+    }
+
+    void SubscribeToRecipeBook()
+    {
+        if (RecipeBook.Instance != null)
+        {
+            RecipeBook.Instance.OnChanged -= UpdateAppearance;
+            RecipeBook.Instance.OnChanged += UpdateAppearance;
+        }
     }
 
     void UpdateAppearance()

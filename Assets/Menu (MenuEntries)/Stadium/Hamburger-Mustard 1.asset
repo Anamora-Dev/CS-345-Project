@@ -12,12 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: Hamburger-Mustard 1
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: be4eb873aab644df9255a513f0c37ed2, type: 2}
+  additionalIngredients:
+  - {fileID: 11400000, guid: 72705e490a174fae9408ef28117041f4, type: 2}
+  - {fileID: 11400000, guid: 6d2093f6575b97444a2ccef233b44520, type: 2}
+  displayName: Burger w/ Mus.
+  listIcon: {fileID: 4200436614533427651, guid: db78d84a23a64c3583dfe2d01963647a, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
-  ticketSpecs: []
-  expectedPrepTime: 15
-  menuPrice: 0
+  ticketIcon: {fileID: 4200436614533427651, guid: db78d84a23a64c3583dfe2d01963647a, type: 3}
+  ticketSpecs:
+  - Mustard
+  expectedPrepTime: 5
+  menuPrice: 15.99

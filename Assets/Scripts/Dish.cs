@@ -33,6 +33,8 @@ public abstract class Dish : MonoBehaviour, IDropTarget
     /// (e.g. empty mug -> full mug) instead of drawing a second image on top.
     protected virtual bool SwapsBaseSpriteOnReplace => false;
 
+    protected virtual bool CanServeCompletedPrefix => false;
+
     void Awake()
     {
         tracker = new RecipeTracker(knownRecipes);
@@ -65,12 +67,18 @@ public abstract class Dish : MonoBehaviour, IDropTarget
             return false;
 
         visuals.Apply(recipe.steps[stepIndex], stepIndex);
+        CompletedRecipe = null;
 
         if (tracker.IsComplete(recipe))
         {
             completed = true;
             CompletedRecipe = recipe;
             OnRecipeComplete(recipe);
+        }
+        else if (CanServeCompletedPrefix &&
+                 tracker.TryGetCompletedRecipe(out Recipe completedPrefix))
+        {
+            CompletedRecipe = completedPrefix;
         }
 
         return true;

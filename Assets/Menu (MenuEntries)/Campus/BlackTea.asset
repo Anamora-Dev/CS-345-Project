@@ -13,11 +13,17 @@ MonoBehaviour:
   m_Name: BlackTea
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
   recipe: {fileID: 11400000, guid: deb916d45fb5c284d8744260f55f7298, type: 2}
+  additionalIngredients: []
   displayName: Black Tea
-  listIcon: {fileID: -7485194151308351335, guid: 9d5450d000dbb5847a46beaa7d348319, type: 3}
-  guideLines: []
-  showAssemblyRow: 1
-  ticketIcon: {fileID: -7485194151308351335, guid: 9d5450d000dbb5847a46beaa7d348319, type: 3}
+  listIcon: {fileID: 6666875012819194, guid: f298b7bc5446afc468473273052e7957, type: 3}
+  guideLines:
+  - tool: Assembly
+    icons:
+    - {fileID: 9017829608886272316, guid: d601743822435d14ebb9a9159d8aadc1, type: 3}
+    - {fileID: 1208040086343421634, guid: da2cae73bb4105448a16d7bc5740639b, type: 3}
+    - {fileID: 3964111766981838244, guid: c06ab6bc154d4b040ba5cb4aec0a02d0, type: 3}
+  showAssemblyRow: 0
+  ticketIcon: {fileID: 6666875012819194, guid: f298b7bc5446afc468473273052e7957, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
   menuPrice: 3.99

@@ -12,14 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: Butter-Plain
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 1beed49325d983641a7b6befc770737b, type: 2}
   additionalIngredients:
   - {fileID: 11400000, guid: ade87aded3a47cf408a5b43edcd47ae6, type: 2}
+  - {fileID: 11400000, guid: 6fc1a856cdf64f84890ae2a8a6de6297, type: 2}
   displayName: 'Plain Bagel [+Butter]'
-  listIcon: {fileID: 0}
-  guideLines: []
-  showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  listIcon: {fileID: -4302536035766180650, guid: d2df39a284491d7448fb44137d9c0a5d, type: 3}
+  guideLines:
+  - tool: Toaster
+    icons:
+    - {fileID: 568983264532168876, guid: d524386df35200e4c93f89d4220f431c, type: 3}
+  - tool: Assembly
+    icons:
+    - {fileID: 3827012608706735807, guid: 7f8632f5a231e6b49a7b3f3480f3e7aa, type: 3}
+    - {fileID: 5486777056742171717, guid: 414b878be05e612439158d474be24309, type: 3}
+  showAssemblyRow: 0
+  ticketIcon: {fileID: -4302536035766180650, guid: d2df39a284491d7448fb44137d9c0a5d, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
   menuPrice: 4.99

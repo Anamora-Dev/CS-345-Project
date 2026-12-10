@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +12,7 @@ public class RecipesApp : MonoBehaviour
 
     [Header("List")]
     public Transform listContent;
+    public ScrollRect listScroll;
     public RecipeRow rowPrefab;
 
     [Header("Detail")]
@@ -47,12 +49,19 @@ public class RecipesApp : MonoBehaviour
     void BuildList()
     {
         Clear(listContent);
+
         foreach (var entry in RecipeBook.Instance.All)
         {
             if (entry == null) continue;
+
             var row = Instantiate(rowPrefab, listContent);
             row.Init(entry, RecipeBook.Instance.IsUnlocked(entry), ShowDetail);
         }
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)listContent);
+
+        if (listScroll != null)
+            listScroll.verticalNormalizedPosition = 1f;
     }
 
     void ShowDetail(MenuEntry entry)
@@ -72,7 +81,9 @@ public class RecipesApp : MonoBehaviour
             AddRow(stepNum++, "Assemble", GetAssemblyStack(entry.recipe).ToArray());
 
         LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)detailContent);
-        if (detailScroll != null) detailScroll.verticalNormalizedPosition = 1f; // scroll to top
+
+        if (detailScroll != null)
+            detailScroll.verticalNormalizedPosition = 1f;
     }
 
     void AddRow(int stepNumber, string tool, Sprite[] sprites)
@@ -82,11 +93,11 @@ public class RecipesApp : MonoBehaviour
             Debug.LogError($"{name}: guideRowPrefab is not assigned on RecipesApp", this);
             return;
         }
+
         var row = Instantiate(guideRowPrefab, detailContent);
         row.Setup(stepNumber, tool, sprites);
     }
 
-    // Replays the plate/bowl recipe's visual steps to get the final layers, bottom to top.
     List<Sprite> GetAssemblyStack(Recipe recipe)
     {
         var stack = new List<(int step, Sprite sprite)>();
@@ -96,26 +107,31 @@ public class RecipesApp : MonoBehaviour
         {
             var step = recipe.steps[i];
             Sprite s = step.plateSprite;
+
             if (s == null && step.plateVisual != null)
             {
                 var sr = step.plateVisual.GetComponentInChildren<SpriteRenderer>();
                 if (sr != null) s = sr.sprite;
             }
+
             if (s == null) continue;
 
             var action = step.visualAction;
+
             if (step.placementType == Recipe.StepPlacementType.ReplaceWholeSprite)
-                action = Recipe.VisualAction.ReplaceWholePlate;   // same legacy rule as StepVisualizer
+                action = Recipe.VisualAction.ReplaceWholePlate;
 
             switch (action)
             {
                 case Recipe.VisualAction.AddLayer:
                     stack.Add((i, s));
                     break;
+
                 case Recipe.VisualAction.ReplaceWholePlate:
                     stack.Clear();
                     stack.Add((i, s));
                     break;
+
                 case Recipe.VisualAction.ReplacePreviousLayer:
                     int idx = stack.FindIndex(e => e.step == step.targetStepIndex);
                     if (idx >= 0) stack[idx] = (i, s);
@@ -134,7 +150,7 @@ public class RecipesApp : MonoBehaviour
         for (int i = parent.childCount - 1; i >= 0; i--)
         {
             var child = parent.GetChild(i).gameObject;
-            child.SetActive(false);   // layout ignores it immediately
+            child.SetActive(false);
             Destroy(child);
         }
     }

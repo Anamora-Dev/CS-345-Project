@@ -16,8 +16,18 @@ MonoBehaviour:
   additionalIngredients: []
   displayName: Avocado Toast
   listIcon: {fileID: 6468521879068027096, guid: 4506f477c3d48a24394e01c02b186abf, type: 3}
-  guideLines: []
-  showAssemblyRow: 1
+  guideLines:
+  - tool: Toaster
+    icons:
+    - {fileID: -6034732276408302939, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+  - tool: Cutting Board
+    icons:
+    - {fileID: 6468377095134902092, guid: a67c06e99ad76614280bcc9df2a02309, type: 3}
+  - tool: Assembly
+    icons:
+    - {fileID: -1908788284259789754, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+    - {fileID: -2496040466669729985, guid: 9f084ea6887e70a4da1f3d0289be2fce, type: 3}
+  showAssemblyRow: 0
   ticketIcon: {fileID: 6468521879068027096, guid: 4506f477c3d48a24394e01c02b186abf, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15

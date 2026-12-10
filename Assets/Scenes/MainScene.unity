@@ -1262,6 +1262,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScreenFader
   duration: 0.6
+  transitionSound: {fileID: 8300000, guid: 73d8bb8905734a5fa50d1d852431d5d8, type: 3}
 --- !u!225 &481991934
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -2356,6 +2357,7 @@ GameObject:
   - component: {fileID: 1332722766}
   - component: {fileID: 1332722768}
   - component: {fileID: 1332722767}
+  - component: {fileID: 1674971072}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -2482,6 +2484,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1332722765}
   m_CullTransparentMesh: 1
+--- !u!114 &1674971072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332722765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f231560666244c33b1b170c95caf8afb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::UIBobbing
+  amplitude: 8
+  cyclesPerSecond: 0.2
 --- !u!1 &1630365707
 GameObject:
   m_ObjectHideFlags: 0

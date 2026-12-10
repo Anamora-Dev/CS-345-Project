@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: HotDog-Ketchup
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 34140fd75844485e82179a55f00cb1b0, type: 2}
+  additionalIngredients:
+  - {fileID: 11400000, guid: fd1d8144fbcd308429da4204db7cee71, type: 2}
+  displayName: HotDog w/ Ketch.
+  listIcon: {fileID: 4200436614533427651, guid: 2dd8b02ef932481592a4e11bf061ec1d, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
-  ticketSpecs: []
-  expectedPrepTime: 15
-  menuPrice: 0
+  ticketIcon: {fileID: 4200436614533427651, guid: 2dd8b02ef932481592a4e11bf061ec1d, type: 3}
+  ticketSpecs:
+  - Ketchup
+  expectedPrepTime: 8
+  menuPrice: 11.99
