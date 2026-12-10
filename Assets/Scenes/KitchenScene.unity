@@ -2850,6 +2850,12 @@ MonoBehaviour:
   - rawBread: {fileID: 11400000, guid: de88422a6fd36994d9574036c34a3e4f, type: 2}
     toastedPrefab: {fileID: 8907845309483224810, guid: 036c7f443d8fa874c95bae2cb0f48942, type: 3}
     toastState: ToastWhite
+  - rawBread: {fileID: 11400000, guid: f9cee870a9491df46a77c4af50ffd879, type: 2}
+    toastedPrefab: {fileID: 2855650712990114714, guid: f2b3a8fa86ab71748981afd77bdf4744, type: 3}
+    toastState: ToastBagel
+  - rawBread: {fileID: 11400000, guid: ade87aded3a47cf408a5b43edcd47ae6, type: 2}
+    toastedPrefab: {fileID: 2855650712990114714, guid: 244da8917545e5545ba8b60331630612, type: 3}
+    toastState: ToastBagel
   breadSpot: {fileID: 726520218}
   animator: {fileID: 271385076}
   idleState: Idle
@@ -8040,10 +8046,6 @@ GameObject:
   m_Component:
   - component: {fileID: 659379640}
   - component: {fileID: 659379639}
-  - component: {fileID: 659379642}
-  - component: {fileID: 659379641}
-  - component: {fileID: 659379644}
-  - component: {fileID: 659379643}
   m_Layer: 0
   m_Name: Bagels
   m_TagString: Untagged
@@ -8128,130 +8130,6 @@ Transform:
   - {fileID: 458786023}
   m_Father: {fileID: 449780076}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &659379641
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 659379638}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: -0.95, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.84, y: 2.58}
-    newSize: {x: 1.92, y: 1.86}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.92, y: 2.58}
-  m_EdgeRadius: 0
---- !u!61 &659379642
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 659379638}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0.95, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.84, y: 2.58}
-    newSize: {x: 1.92, y: 1.86}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.92, y: 2.58}
-  m_EdgeRadius: 0
---- !u!114 &659379643
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 659379638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7fa16e8c64d0d6045965ef9821782cca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spawner
-  prefab: {fileID: 3236025606267294181, guid: e4837e64ebc731d4ea299e33dd290b01, type: 3}
-  inventoryItem: {fileID: 0}
-  door: {fileID: 2133422730}
-  interactable: 1
---- !u!114 &659379644
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 659379638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7fa16e8c64d0d6045965ef9821782cca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Spawner
-  prefab: {fileID: 1894178788821398106, guid: 06de53b783938fa4b812931a60f60a0d, type: 3}
-  inventoryItem: {fileID: 0}
-  door: {fileID: 2133422730}
-  interactable: 1
 --- !u!1 &672651554
 GameObject:
   m_ObjectHideFlags: 0
@@ -18600,7 +18478,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spawner
   prefab: {fileID: 2897162137096352589, guid: bbc64a1bb5f44b94689e20edbf2afce5, type: 3}
-  inventoryItem: {fileID: 0}
+  inventoryItem: {fileID: 11400000, guid: 25018b78fc9b5e547a3d4dfc92e79333, type: 2}
   door: {fileID: 1736555690}
   interactable: 1
 --- !u!61 &1428889470

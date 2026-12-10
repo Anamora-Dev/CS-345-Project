@@ -20,10 +20,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a6717a1516ac48446a99bf88680b2383, type: 2}
   - {fileID: 11400000, guid: b45e5be834e07e446a03dd8f776036b2, type: 2}
   displayName: 'BEC [Everything]'
-  listIcon: {fileID: 0}
+  listIcon: {fileID: 3561477561318012623, guid: ae2c29c1bef16574db5d2bdb33cfc85f, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
-  ticketSpecs: []
+  ticketIcon: {fileID: 3561477561318012623, guid: ae2c29c1bef16574db5d2bdb33cfc85f, type: 3}
+  ticketSpecs:
+  - Everything
   expectedPrepTime: 15
   menuPrice: 11.99

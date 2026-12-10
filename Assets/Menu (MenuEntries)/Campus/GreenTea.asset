@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: GreenTea
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
   recipe: {fileID: 11400000, guid: a7a649eb253f65b45a8f7612898e3bd6, type: 2}
+  additionalIngredients: []
   displayName: Green Tea
-  listIcon: {fileID: -5924850990264845574, guid: 692d1f7137d76e04a91ea2c1df737379, type: 3}
+  listIcon: {fileID: 7414927525390016988, guid: f298b7bc5446afc468473273052e7957, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: -5924850990264845574, guid: 692d1f7137d76e04a91ea2c1df737379, type: 3}
+  ticketIcon: {fileID: 7414927525390016988, guid: f298b7bc5446afc468473273052e7957, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
   menuPrice: 3.99

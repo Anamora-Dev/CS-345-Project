@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: CreamCheeseBagel-Everything
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
+  recipe: {fileID: 11400000, guid: d370b613a3e94dd49906ff6f1fe1bcda, type: 2}
   additionalIngredients: []
   displayName: 'Everything Bagel [+Cream Cheese]'
-  listIcon: {fileID: 0}
+  listIcon: {fileID: 5456198278842587708, guid: fba442324433fcb4f8b029f87766be0c, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  ticketIcon: {fileID: 5456198278842587708, guid: fba442324433fcb4f8b029f87766be0c, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
   menuPrice: 4.99

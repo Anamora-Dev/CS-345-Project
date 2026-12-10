@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eab876b40d0d40848b2a1a78293d8960, type: 3}
+  m_Name: CCEverythingBagel
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  steps:
+  - ingredient: {fileID: 11400000, guid: 5168effdf29f2d54684583e0b23576d5, type: 2}
+    visualAction: 0
+    placementType: 0
+    snapPointIndex: 0
+    targetStepIndex: 0
+    plateSprite: {fileID: 0}
+    plateVisual: {fileID: 3966685811377839774, guid: 244da8917545e5545ba8b60331630612, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName: 
+  - ingredient: {fileID: 11400000, guid: 9cb6b4278e4e92d41829e13bf379a183, type: 2}
+    visualAction: 1
+    placementType: 1
+    snapPointIndex: 0
+    targetStepIndex: 0
+    plateSprite: {fileID: 0}
+    plateVisual: {fileID: 5495091378644306936, guid: 6616815a285a7844db6ac7abb78df34a, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName: 
+  cookTime: 3
+  cookedOutput: {fileID: 0}
+  outputMode: 0
+  finishedVesselSprite: {fileID: 0}
+  servings: 4

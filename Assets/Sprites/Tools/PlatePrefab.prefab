@@ -149,7 +149,13 @@ MonoBehaviour:
   foodAnchor: {fileID: 3826256642569416597}
   knownRecipes:
   - {fileID: 11400000, guid: 0a6fa4be2fee0bd47a160c9d5d97041b, type: 2}
-  - {fileID: 11400000, guid: 3178e40b35bfb6c42b3b93f78fd17489, type: 2}
+  - {fileID: 11400000, guid: 530681e193ca9d440900e148fb74367d, type: 2}
+  - {fileID: 11400000, guid: 821e20f0d28b1f64fad74c795c58d535, type: 2}
+  - {fileID: 11400000, guid: 7505abe8e4cc80144ac5d8e4bd820505, type: 2}
+  - {fileID: 11400000, guid: aabeea037647dcd468f0352c6680de8d, type: 2}
+  - {fileID: 11400000, guid: 1beed49325d983641a7b6befc770737b, type: 2}
+  - {fileID: 11400000, guid: d370b613a3e94dd49906ff6f1fe1bcda, type: 2}
+  - {fileID: 11400000, guid: 96cb1d866e9191b4897079cfd33f3963, type: 2}
   - {fileID: 11400000, guid: 2d5eaf1bb79cc364b9e2ee6c20ddbe87, type: 2}
   customSnapPoints:
   - {fileID: 4260742365494052089}

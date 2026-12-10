@@ -12,7 +12,61 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eab876b40d0d40848b2a1a78293d8960, type: 3}
   m_Name: BEC-Plain
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
-  steps: []
+  steps:
+  - ingredient: {fileID: 11400000, guid: 9ee042d1952238844baf2d270b6b293b, type: 2}
+    visualAction: 0
+    placementType: 0
+    snapPointIndex: 0
+    targetStepIndex: 0
+    plateSprite: {fileID: 0}
+    plateVisual: {fileID: 3966685811377839774, guid: 244da8917545e5545ba8b60331630612, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName: 
+  - ingredient: {fileID: 11400000, guid: bd164b59dac0cfe4dbce2e7a0657186b, type: 2}
+    visualAction: 0
+    placementType: 1
+    snapPointIndex: 0
+    targetStepIndex: 0
+    plateSprite: {fileID: 0}
+    plateVisual: {fileID: 3098915499985562435, guid: c4e548b65a39d8347a84bc35732e02be, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName: 
+  - ingredient: {fileID: 11400000, guid: bd164b59dac0cfe4dbce2e7a0657186b, type: 2}
+    visualAction: 0
+    placementType: 1
+    snapPointIndex: 1
+    targetStepIndex: 0
+    plateSprite: {fileID: 0}
+    plateVisual: {fileID: 3098915499985562435, guid: c4e548b65a39d8347a84bc35732e02be, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName: 
+  - ingredient: {fileID: 11400000, guid: bd164b59dac0cfe4dbce2e7a0657186b, type: 2}
+    visualAction: 0
+    placementType: 1
+    snapPointIndex: 2
+    targetStepIndex: 0
+    plateSprite: {fileID: 0}
+    plateVisual: {fileID: 3098915499985562435, guid: c4e548b65a39d8347a84bc35732e02be, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName: 
+  - ingredient: {fileID: 11400000, guid: 8fea97c679de7e343b03b15cf755c128, type: 2}
+    visualAction: 0
+    placementType: 1
+    snapPointIndex: 2
+    targetStepIndex: 0
+    plateSprite: {fileID: 0}
+    plateVisual: {fileID: 7422018968423914142, guid: 2f39fbe4a88aef043993ec2ceb651202, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName: 
+  - ingredient: {fileID: 11400000, guid: a6717a1516ac48446a99bf88680b2383, type: 2}
+    visualAction: 1
+    placementType: 1
+    snapPointIndex: 2
+    targetStepIndex: 0
+    plateSprite: {fileID: 0}
+    plateVisual: {fileID: 247011061259377327, guid: da9e61952ae6c5045bb98f9fdd70b257, type: 3}
+    overrideSortingLayer: 0
+    sortingLayerName: 
   cookTime: 3
   cookedOutput: {fileID: 0}
   outputMode: 0
