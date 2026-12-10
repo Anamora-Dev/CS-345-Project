@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: IcedLatte
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 95e2d1f9d00a719489e767779e042cd3, type: 2}
+  additionalIngredients: []
+  displayName: 'Latte [Iced]'
+  listIcon: {fileID: 1669792767482771530, guid: 7ef7e5c5bf607c342b33bf060bbac916, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  ticketIcon: {fileID: 1669792767482771530, guid: 7ef7e5c5bf607c342b33bf060bbac916, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 7.99

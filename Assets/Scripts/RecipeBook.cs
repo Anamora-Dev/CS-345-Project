@@ -105,4 +105,38 @@ public class RecipeBook : MonoBehaviour
         }
     }
 
+    public bool IsIngredientUnlocked(IngredientData ingredient)
+    {
+        if (ingredient == null)
+            return false;
+
+        foreach (MenuEntry entry in unlocked)
+        {
+            if (entry == null)
+                continue;
+
+            // Check ingredients explicitly added to the menu entry.
+            if (entry.additionalIngredients != null)
+            {
+                foreach (IngredientData extra in entry.additionalIngredients)
+                {
+                    if (extra == ingredient)
+                        return true;
+                }
+            }
+
+            // Check ingredients used directly in the recipe.
+            if (entry.recipe == null || entry.recipe.steps == null)
+                continue;
+
+            foreach (Recipe.Step step in entry.recipe.steps)
+            {
+                if (step.ingredient == ingredient)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
 }

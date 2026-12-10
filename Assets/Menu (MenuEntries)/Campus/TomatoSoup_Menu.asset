@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: TomatoSoup_Menu
   m_EditorClassIdentifier: Assembly-CSharp::MenuItem
   recipe: {fileID: 11400000, guid: 9617683ef981b3843a48ebf59d71574a, type: 2}
+  additionalIngredients:
+  - {fileID: 11400000, guid: 1b799b62df899f9439182a42aba72b40, type: 2}
+  - {fileID: 11400000, guid: 63672336244629744b9754905ad8b161, type: 2}
   displayName: Tomato Soup
   listIcon: {fileID: -3542334507267592036, guid: 2e3959fd9330e1442b867b6906d9de7e, type: 3}
   guideLines: []

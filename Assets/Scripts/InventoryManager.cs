@@ -73,13 +73,18 @@ public class InventoryManager : MonoBehaviour
             return false;
 
         if (!GameManager.Instance.CanShop)
+        {
+            Debug.Log("You can only shop between days!");
+            return false;
+        }
+
+        if (item.packageQuantity <= 0 || item.price < 0)
             return false;
 
         if (!GameManager.Instance.TrySpendCoins(item.price))
             return false;
 
         AddStock(item, item.packageQuantity);
-
         return true;
     }
 }

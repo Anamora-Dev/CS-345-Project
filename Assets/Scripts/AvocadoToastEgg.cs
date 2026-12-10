@@ -11,12 +11,6 @@ public class AvocadoToastEgg : MonoBehaviour
     void Awake()
     {
         col = GetComponent<Collider2D>();
-
-        if (col == null)
-            Debug.LogError("Avocado toast needs a Collider2D!", this);
-
-        if (avocadoToastEggPrefab == null)
-            Debug.LogError("Avocado toast with egg prefab is missing!", this);
     }
 
     void OnEnable()

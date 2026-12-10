@@ -12,12 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: AvoToast-Egg
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 530681e193ca9d440900e148fb74367d, type: 2}
+  additionalIngredients:
+  - {fileID: 11400000, guid: ad3c50ec2889a4f4a8e20a856b9c2417, type: 2}
+  - {fileID: 11400000, guid: 4e6ea3ad18c9703438871037a3b387d6, type: 2}
+  - {fileID: 11400000, guid: de88422a6fd36994d9574036c34a3e4f, type: 2}
+  displayName: 'Avocado Toast [+Egg]'
+  listIcon: {fileID: -5005974244806611192, guid: dbbc9cf9e63ad6a4d9aae43df48b0e12, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  ticketIcon: {fileID: -5005974244806611192, guid: dbbc9cf9e63ad6a4d9aae43df48b0e12, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 16.99

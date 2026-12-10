@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2f515f6607f7794ab3f477325d490b3, type: 3}
   m_Name: Pineapple
   m_EditorClassIdentifier: Assembly-CSharp::IngredientData
+  dragSprite: {fileID: 3298934343511179549, guid: 2e0f5474187139b469aa3f12d6dbf98c, type: 3}
   transformations: []

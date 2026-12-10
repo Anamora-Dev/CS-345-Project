@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eab876b40d0d40848b2a1a78293d8960, type: 3}
+  m_Name: GreenTea
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  steps:
+  - ingredient: {fileID: 11400000, guid: daf64ed5181d61649974dc1c836cc6d7, type: 2}
+    visualAction: 1
+    placementType: 0
+    snapPointIndex: 0
+    targetStepIndex: 0
+    plateSprite: {fileID: 3617657475049966087, guid: 5865040a9edbae94b99cccb2f2c1988f, type: 3}
+    plateVisual: {fileID: 0}
+    overrideSortingLayer: 0
+    sortingLayerName: 
+  - ingredient: {fileID: 11400000, guid: 58dd96236e0d6e14cbe82f45c6ac642c, type: 2}
+    visualAction: 1
+    placementType: 0
+    snapPointIndex: 0
+    targetStepIndex: 0
+    plateSprite: {fileID: 7414927525390016988, guid: f298b7bc5446afc468473273052e7957, type: 3}
+    plateVisual: {fileID: 0}
+    overrideSortingLayer: 0
+    sortingLayerName: 
+  cookTime: 0
+  cookedOutput: {fileID: 0}
+  outputMode: 0
+  finishedVesselSprite: {fileID: 0}
+  servings: 0

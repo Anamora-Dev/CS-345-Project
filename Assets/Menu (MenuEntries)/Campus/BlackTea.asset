@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: BlackTea
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: deb916d45fb5c284d8744260f55f7298, type: 2}
+  displayName: Black Tea
+  listIcon: {fileID: -7485194151308351335, guid: 9d5450d000dbb5847a46beaa7d348319, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  ticketIcon: {fileID: -7485194151308351335, guid: 9d5450d000dbb5847a46beaa7d348319, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 3.99

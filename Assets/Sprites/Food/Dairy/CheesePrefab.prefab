@@ -170,5 +170,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient
   data: {fileID: 11400000, guid: a6717a1516ac48446a99bf88680b2383, type: 2}
   debugLogs: 0
-  cookedSprite: {fileID: 0}
   discardIfRejected: 0

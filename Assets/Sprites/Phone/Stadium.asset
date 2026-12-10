@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa15dd1e21763da4a926bd5733073a29, type: 3}
   m_Name: Stadium
   m_EditorClassIdentifier: Assembly-CSharp::LocationData
-  displayName: Capus
+  displayName: Stadium
   backgroundPrefab: {fileID: 5727938286757067884, guid: b46a96bf1131ce146ac1efedd19c86c1, type: 3}
   mapIcon: {fileID: -4516778458549728862, guid: 099157639350dc34aa61471648c4875d, type: 3}

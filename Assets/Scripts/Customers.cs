@@ -100,6 +100,9 @@ public class Customers : MonoBehaviour
                 continue;
             }
 
+            if (!book.IsUnlocked(entry))
+                continue;
+
             if (entry.recipe == null)
             {
                 Debug.LogError("Menu entry '" + entry.name + "' needs its plate/bowl Recipe assigned.", entry);

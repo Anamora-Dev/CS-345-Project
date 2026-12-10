@@ -237,6 +237,8 @@ MonoBehaviour:
   foodAnchor: {fileID: 3306169510442079169}
   knownRecipes:
   - {fileID: 11400000, guid: 8002f902a2b37dc47a97b9fe170cbad8, type: 2}
+  - {fileID: 11400000, guid: a7a649eb253f65b45a8f7612898e3bd6, type: 2}
+  - {fileID: 11400000, guid: deb916d45fb5c284d8744260f55f7298, type: 2}
   customSnapPoints: []
   orderPerStep: 10
   design: {fileID: 11400000, guid: 5613e8c9ada17cf4aa2890ddbcb384ef, type: 2}
