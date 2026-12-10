@@ -2,13 +2,16 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Collider2D))]
-public class BasilPlant : MonoBehaviour
+public class BasilPlant : MonoBehaviour, ICursorHoverTarget
 {
     [SerializeField] private Draggable basilPrefab;   // prefab with Draggable + PotItem (type = Basil)
     [SerializeField] private PotController pot;       // scene object, handed to each spawned basil
 
     Camera cam;
     Collider2D col;
+
+    public bool IsCursorInteractable =>
+        col != null && col.enabled && basilPrefab != null;
 
     void Awake()
     {

@@ -10,7 +10,7 @@ using UnityEngine.UI;
 ///  - SpawnOnce: the cooked item appears and the vessel resets.
 ///  - BecomeSpawner: the vessel becomes a spawner of the cooked item (scoop soup out, bring it to a bowl)
 ///    until its servings run out.
-public class Vessel : MonoBehaviour, IDropTarget
+public class Vessel : MonoBehaviour, IDropTarget, ICursorHoverTarget
 {
     [Header("Visuals")]
     [SerializeField] SpriteRenderer vesselRenderer;
@@ -47,6 +47,7 @@ public class Vessel : MonoBehaviour, IDropTarget
     Vector3 fillScale;
     float fillWidth;
     Draggable ownDrag;    // set if the pot itself can be moved around
+    public bool IsCursorInteractable => serving && (!HasLid || !IsLidOn);
 
     bool HasLid => lid != null && lidSnapPoint != null;
     bool IsLidOn => HasLid && Vector2.Distance(lidSnapPoint.position, transform.position) <= snapDistance;

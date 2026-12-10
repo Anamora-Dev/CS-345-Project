@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Collider2D))]
-public class TomatoVine: MonoBehaviour
+public class TomatoVine: MonoBehaviour, ICursorHoverTarget
 {
     public Draggable tomatoPrefab;
     public CuttingBoard cuttingBoard;
@@ -10,6 +10,10 @@ public class TomatoVine: MonoBehaviour
 
     Camera cam;
     Collider2D col;
+
+    public bool IsCursorInteractable =>
+        col != null && col.enabled && tomatoPrefab != null && cuttingBoard != null &&
+        fridgeDoor != null && fridgeDoor.IsOpen && !fridgeDoor.JustOpened;
 
     void Awake()
     {

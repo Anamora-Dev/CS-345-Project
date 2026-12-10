@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class CabinetDoor : MonoBehaviour
+public class CabinetDoor : MonoBehaviour, ICursorHoverTarget
 {
     [SerializeField] private GameObject closedVisual;
     [SerializeField] private GameObject openVisual;
@@ -15,6 +15,14 @@ public class CabinetDoor : MonoBehaviour
 
     public bool IsOpen => isOpen;
     public bool JustOpened { get; private set; }
+    public bool IsCursorInteractable
+    {
+        get
+        {
+            Collider2D activeCollider = isOpen ? openCollider : closedCollider;
+            return activeCollider != null && activeCollider.enabled;
+        }
+    }
 
     void Awake()
     {

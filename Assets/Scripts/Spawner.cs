@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 /// One spawner for everything (fridge shelf, cabinet, basil plant, etc.).
 [RequireComponent(typeof(Collider2D))]
-public class Spawner : MonoBehaviour
+public class Spawner : MonoBehaviour, ICursorHoverTarget
 {
     [SerializeField] Ingredient prefab;
     [SerializeField] InventoryItem inventoryItem;
@@ -17,6 +17,15 @@ public class Spawner : MonoBehaviour
     Camera cam;
     Collider2D col;
     SpriteRenderer spriteRenderer;
+
+    public bool IsCursorInteractable =>
+        interactable && col != null && col.enabled && prefab != null &&
+        (door == null || (door.IsOpen && !door.JustOpened)) &&
+        RecipeBook.Instance != null && prefab.data != null &&
+        RecipeBook.Instance.IsIngredientUnlocked(prefab.data) &&
+        (inventoryItem == null ||
+         (InventoryManager.Instance != null &&
+          InventoryManager.Instance.GetStock(inventoryItem) > 0));
 
     void Awake()
     {
