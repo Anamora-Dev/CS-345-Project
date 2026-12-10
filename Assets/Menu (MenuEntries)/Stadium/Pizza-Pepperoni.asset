@@ -13,11 +13,13 @@ MonoBehaviour:
   m_Name: Pizza-Pepperoni
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
   recipe: {fileID: 11400000, guid: 1d5eed7d857b469d9f7ba57000526f3b, type: 2}
+  additionalIngredients: []
   displayName: Pepperoni Pizza
   listIcon: {fileID: 21300000, guid: 2a8b1a5a18f64185926dd32e2eeabf4a, type: 3}
   guideLines: []
   showAssemblyRow: 1
   ticketIcon: {fileID: 21300000, guid: 2a8b1a5a18f64185926dd32e2eeabf4a, type: 3}
-  ticketSpecs: []
+  ticketSpecs:
+  - 
   expectedPrepTime: 15
   menuPrice: 15.99

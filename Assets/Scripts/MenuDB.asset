@@ -1,4 +1,4 @@
-﻿%YAML 1.1
+%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
@@ -28,7 +28,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 59ba0342b456afd43a9967497ef873f9, type: 2}
   - {fileID: 11400000, guid: fa1e2876909fe954db1e2c0a36e37ac4, type: 2}
   - {fileID: 11400000, guid: a84a5466bb435f84898081f1358f7fed, type: 2}
-  - {fileID: 11400000, guid: 8b7407a75dd8f5d4b943b0a4d91d86bd, type: 2}
   - {fileID: 11400000, guid: 709861813fc426745ba918149932f585, type: 2}
   - {fileID: 11400000, guid: e7f7f9dd237e4754bbc8f5bcf7d91ee3, type: 2}
   - {fileID: 11400000, guid: d89a63f42782cc34c92f87cb21ff28fb, type: 2}
