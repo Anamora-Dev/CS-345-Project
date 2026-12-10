@@ -23431,7 +23431,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a140efbd497cdf1468e209d437cbc17a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RecipeBook
-  database: {fileID: 11400000, guid: acc1516327c31a64381f1ef1594dfc28, type: 2}
+  database: {fileID: 11400000, guid: b832a883cdc20c54a96c27db968b171b, type: 2}
 --- !u!4 &1978677481
 Transform:
   m_ObjectHideFlags: 0
