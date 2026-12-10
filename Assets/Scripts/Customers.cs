@@ -191,8 +191,24 @@ public class Customers : MonoBehaviour
 
             SpawnCustomer();
 
-            float minimum = Mathf.Max(0.1f, minSpawnInterval);
-            float maximum = Mathf.Max(minimum, maxSpawnInterval);
+            int currentDay = Mathf.Clamp(GameManager.Instance.CurrentDay, 1, 60);
+            float baseMinimum = Mathf.Max(0.1f, minSpawnInterval);
+            float baseMaximum = Mathf.Max(baseMinimum, maxSpawnInterval);
+            float minimum = baseMinimum;
+            float maximum = baseMaximum;
+
+            if (currentDay > 20 && currentDay <= 40)
+            {
+                minimum = baseMinimum * 0.5f;
+                maximum = baseMaximum * 0.5f;
+            }
+            else if (currentDay > 40)
+            {
+                float progress = Mathf.InverseLerp(40f, 60f, currentDay);
+                minimum = Mathf.Lerp(baseMinimum * 0.5f, 4.5f, progress);
+                maximum = Mathf.Lerp(baseMaximum * 0.5f, 5.5f, progress);
+            }
+
             yield return new WaitForSeconds(Random.Range(minimum, maximum));
         }
     }

@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VanServiceController
   BackgroundImg: {fileID: 774459576}
   stadiumBackground: {fileID: -9036635669361629595, guid: 1e53f3e13e5b7b742a0469505faecf54, type: 3}
-  beachBackground: {fileID: -8100545178549073361, guid: 3a549d884a0785c4199c021d2e411600, type: 3}
+  beachBackground: {fileID: 21300000, guid: f5a3d7999fc342ae9d60ecdeee2038e5, type: 3}
   cityBackground: {fileID: 4107857626664962347, guid: 5c56635c920b6464fb870c48989f42e7, type: 3}
   TruckImg: {fileID: 747928288}
   closedTruck: {fileID: -1425069115265703388, guid: 72cf76656f9c3bd4a9ff3248278f01cc, type: 3}
@@ -167,6 +167,7 @@ MonoBehaviour:
   bubble: {fileID: 1997737183}
   bubbleText: {fileID: 183005295}
   typeDelay: 0.03
+  typingSound: {fileID: 8300000, guid: 4169f07e65f541e8885284738d8cf350, type: 3}
   continueButton: {fileID: 1834592800}
   ratingStars:
   - {fileID: 1733291364}
