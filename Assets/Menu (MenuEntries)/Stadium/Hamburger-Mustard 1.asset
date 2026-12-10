@@ -15,6 +15,7 @@ MonoBehaviour:
   recipe: {fileID: 11400000, guid: be4eb873aab644df9255a513f0c37ed2, type: 2}
   additionalIngredients:
   - {fileID: 11400000, guid: 72705e490a174fae9408ef28117041f4, type: 2}
+  - {fileID: 11400000, guid: 6d2093f6575b97444a2ccef233b44520, type: 2}
   displayName: Burger w/ Mus.
   listIcon: {fileID: 4200436614533427651, guid: db78d84a23a64c3583dfe2d01963647a, type: 3}
   guideLines: []

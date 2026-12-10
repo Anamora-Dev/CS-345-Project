@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Hamburger-Plain
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
   recipe: {fileID: 11400000, guid: 8cf5614df32948d1a588f8be75cd4a4f, type: 2}
+  additionalIngredients:
+  - {fileID: 11400000, guid: 72705e490a174fae9408ef28117041f4, type: 2}
+  - {fileID: 11400000, guid: 4644ce132f019cd48b825f2e98c8a2cf, type: 2}
+  - {fileID: 11400000, guid: f049e497bbb9096478c767882af9f3cb, type: 2}
   displayName: Plain Burger
   listIcon: {fileID: 4200436614533427651, guid: 0948c07e08404efbb49b9a33faae40ba, type: 3}
   guideLines: []

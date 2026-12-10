@@ -1,13 +1,22 @@
+
 using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class PhoneController : MonoBehaviour
 {
     public GameObject homeScreen;
     public GameObject[] appScreens;
     [SerializeField] private Sprite shortcutsIcon;
+
+    [Header("End of Day Only Apps")]
+    [SerializeField] private Button[] endOfDayOnlyButtons;
+
+    [SerializeField] private Color disabledColor = new Color(0.55f, 0.55f, 0.55f, 1f);
+
+    private Color[] originalColors;
 
     void Awake()
     {
@@ -37,7 +46,9 @@ public class PhoneController : MonoBehaviour
             "DeveloperShortcutsScreen",
             typeof(RectTransform),
             typeof(Image));
+
         screenObject.layer = homeScreen.layer;
+
         RectTransform screenRect = screenObject.GetComponent<RectTransform>();
         screenRect.SetParent(screenParent, false);
         screenRect.anchorMin = Vector2.zero;
@@ -52,6 +63,7 @@ public class PhoneController : MonoBehaviour
         screenImage.raycastTarget = true;
 
         screenObject.SetActive(false);
+
         DeveloperShortcutsApp shortcuts = screenObject.AddComponent<DeveloperShortcutsApp>();
         shortcuts.Initialize(this, font);
 
@@ -60,10 +72,71 @@ public class PhoneController : MonoBehaviour
         int screenCount = appScreens != null ? appScreens.Length : 0;
         Array.Resize(ref appScreens, screenCount + 1);
         appScreens[screenCount] = screenObject;
+
+        // Save the original icon colors.
+        originalColors = new Color[endOfDayOnlyButtons.Length];
+
+        for (int i = 0; i < endOfDayOnlyButtons.Length; i++)
+        {
+            if (endOfDayOnlyButtons[i] != null &&
+                endOfDayOnlyButtons[i].targetGraphic != null)
+            {
+                originalColors[i] = endOfDayOnlyButtons[i].targetGraphic.color;
+            }
+        }
     }
 
-    public void Open()  { gameObject.SetActive(true); ShowHome(); }
-    public void Close() { gameObject.SetActive(false); }
+    void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        RefreshAppAvailability();
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        RefreshAppAvailability();
+    }
+
+    void RefreshAppAvailability()
+    {
+        bool canShop = GameManager.Instance != null &&
+                       GameManager.Instance.CanShop;
+
+        if (endOfDayOnlyButtons == null) return;
+
+        for (int i = 0; i < endOfDayOnlyButtons.Length; i++)
+        {
+            Button button = endOfDayOnlyButtons[i];
+
+            if (button == null) continue;
+
+            button.interactable = canShop;
+
+            if (button.targetGraphic != null)
+            {
+                button.targetGraphic.color = canShop
+                    ? originalColors[i]
+                    : disabledColor;
+            }
+        }
+    }
+
+    public void Open()
+    {
+        gameObject.SetActive(true);
+        RefreshAppAvailability();
+        ShowHome();
+    }
+
+    public void Close()
+    {
+        gameObject.SetActive(false);
+    }
 
     public void ShowHome()
     {
@@ -71,7 +144,6 @@ public class PhoneController : MonoBehaviour
         homeScreen.SetActive(true);
     }
 
-    // Wire each app icon's OnClick to this, and drag that app's screen into the slot
     public void OpenApp(GameObject screen)
     {
         homeScreen.SetActive(false);
@@ -81,7 +153,8 @@ public class PhoneController : MonoBehaviour
 
     void HideAllApps()
     {
-        foreach (var s in appScreens) s.SetActive(false);
+        foreach (var s in appScreens)
+            s.SetActive(false);
     }
 
     void CreateShortcutsIcon(GameObject screen)
@@ -91,6 +164,7 @@ public class PhoneController : MonoBehaviour
             typeof(RectTransform),
             typeof(Image),
             typeof(Button));
+
         iconObject.layer = homeScreen.layer;
 
         RectTransform iconRect = iconObject.GetComponent<RectTransform>();

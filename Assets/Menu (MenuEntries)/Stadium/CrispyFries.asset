@@ -19,6 +19,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: acb2acc18a966ba41a7e795690332efb, type: 2}
   - {fileID: 11400000, guid: ec37a91a4078e914fa16a9e481958820, type: 2}
   - {fileID: 11400000, guid: f34fd79b2c639d44e95b25b9dd6d52f1, type: 2}
+  - {fileID: 11400000, guid: 6d09ad03fc02b2d44ab855a1e47b3caa, type: 2}
   displayName: Crispy Fries
   listIcon: {fileID: 21300000, guid: f0f6f006968b42c5a612f467a23225d8, type: 3}
   guideLines: []

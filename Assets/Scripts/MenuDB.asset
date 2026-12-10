@@ -79,7 +79,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: ae905dd5d6c6479ebb2b6343e379f431, type: 2}
     - {fileID: 11400000, guid: abc99fb431504e54bada701c3184a3ac, type: 2}
     - {fileID: 11400000, guid: 59ba0342b456afd43a9967497ef873f9, type: 2}
-  - unlockDay: 20
+  - unlockDay: 40
     location: {fileID: 11400000, guid: 383d713c41fca804aa6a50dc67d454fc, type: 2}
     recipes:
     - {fileID: 11400000, guid: 0a64e3e68e7e1f2478b6e1f06f7dfc9b, type: 2}

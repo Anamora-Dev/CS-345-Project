@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: BLT
   m_EditorClassIdentifier: Assembly-CSharp::MenuItem
   recipe: {fileID: 11400000, guid: 3178e40b35bfb6c42b3b93f78fd17489, type: 2}
-  additionalIngredients: []
+  additionalIngredients:
+  - {fileID: 11400000, guid: 03a1f487a61348646aab204f17153371, type: 2}
+  - {fileID: 11400000, guid: 4e03c19de57f80a4a892c3eb94a77bf0, type: 2}
   displayName: BLT
   listIcon: {fileID: -2762030322189978350, guid: 02715ff9c7c492545973f3a293a7ab90, type: 3}
   guideLines:

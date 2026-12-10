@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: WaterIce-Raspberry
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 247b7ccd19114514eb1fb712d516b4c1, type: 2}
   additionalIngredients: []
   displayName: Raspberry Water Ice
   listIcon: {fileID: -2446692984773737182, guid: 75d6950bd306fae4ab05467cc256b8fb, type: 3}

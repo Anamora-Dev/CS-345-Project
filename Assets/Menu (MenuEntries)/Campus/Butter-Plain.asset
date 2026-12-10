@@ -15,6 +15,7 @@ MonoBehaviour:
   recipe: {fileID: 11400000, guid: 1beed49325d983641a7b6befc770737b, type: 2}
   additionalIngredients:
   - {fileID: 11400000, guid: ade87aded3a47cf408a5b43edcd47ae6, type: 2}
+  - {fileID: 11400000, guid: 6fc1a856cdf64f84890ae2a8a6de6297, type: 2}
   displayName: 'Plain Bagel [+Butter]'
   listIcon: {fileID: -4302536035766180650, guid: d2df39a284491d7448fb44137d9c0a5d, type: 3}
   guideLines:
