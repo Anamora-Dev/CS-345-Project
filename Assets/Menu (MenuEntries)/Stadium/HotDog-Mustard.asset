@@ -20,5 +20,5 @@ MonoBehaviour:
   ticketIcon: {fileID: 4200436614533427651, guid: a9b0f5600a454ea1b6a3fe4d096b83f3, type: 3}
   ticketSpecs:
   - Mustard
-  expectedPrepTime: 15
+  expectedPrepTime: 8
   menuPrice: 11.99

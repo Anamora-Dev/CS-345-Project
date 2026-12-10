@@ -20,5 +20,5 @@ MonoBehaviour:
   ticketIcon: {fileID: 4200436614533427651, guid: 2dd8b02ef932481592a4e11bf061ec1d, type: 3}
   ticketSpecs:
   - Ketchup
-  expectedPrepTime: 15
+  expectedPrepTime: 8
   menuPrice: 11.99

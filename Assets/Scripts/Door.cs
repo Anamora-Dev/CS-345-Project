@@ -24,6 +24,16 @@ public class Door : MonoBehaviour
     /// Spawners use it so the click that opens the door doesn't also grab an item.
     public bool JustOpened => openedFrame == Time.frameCount;
 
+    public void Open()
+    {
+        if (isOpen)
+            return;
+
+        SetOpen(true);
+        openedFrame = Time.frameCount;
+        PlayDoorSound();
+    }
+
     void Awake()
     {
         cam = Camera.main;
@@ -45,14 +55,20 @@ public class Door : MonoBehaviour
         {
             bool opening = !isOpen;
             SetOpen(opening);
-            if (doorSound != null ) {
-                doorSound.time = 0.3f;
-                doorSound?.Play();
-            }
+            PlayDoorSound();
 
             if (opening)
                 openedFrame = Time.frameCount;
         }
+    }
+
+    void PlayDoorSound()
+    {
+        if (doorSound == null)
+            return;
+
+        doorSound.time = 0.3f;
+        doorSound.Play();
     }
 
     void SetOpen(bool open)

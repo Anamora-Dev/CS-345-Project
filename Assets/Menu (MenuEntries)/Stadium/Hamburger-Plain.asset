@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Hamburger-Plain
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
   recipe: {fileID: 11400000, guid: 8cf5614df32948d1a588f8be75cd4a4f, type: 2}
-  displayName: Hamburger
+  displayName: Plain Burger
   listIcon: {fileID: 4200436614533427651, guid: 0948c07e08404efbb49b9a33faae40ba, type: 3}
   guideLines: []
   showAssemblyRow: 1
   ticketIcon: {fileID: 4200436614533427651, guid: 0948c07e08404efbb49b9a33faae40ba, type: 3}
   ticketSpecs: []
-  expectedPrepTime: 15
-  menuPrice: 11.99
+  expectedPrepTime: 5
+  menuPrice: 15.99

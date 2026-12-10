@@ -168,6 +168,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7c2100c7a14c9b547a7bff6460c2dc30, type: 2}
   - {fileID: 11400000, guid: 69c1e97057da4ed8a8de81c09cd92e99, type: 2}
   - {fileID: 11400000, guid: d5ac8dc2691144469c267b24fd39d7f3, type: 2}
+  - {fileID: 11400000, guid: bc5d1fc4d81b4838a6b1dcb18c428fb6, type: 2}
   lid: {fileID: 0}
   lidSnapPoint: {fileID: 0}
   snapDistance: 1

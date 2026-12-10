@@ -23,12 +23,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5ce0574603334b778124ce2ef1773b38, type: 2}
   - {fileID: 11400000, guid: 395426a8861f2624183fe7a857fa18a0, type: 2}
   - {fileID: 11400000, guid: 6c6403e42e52b5a439ba5480cf0b5b88, type: 2}
+  - {fileID: 11400000, guid: ae905dd5d6c6479ebb2b6343e379f431, type: 2}
+  - {fileID: 11400000, guid: abc99fb431504e54bada701c3184a3ac, type: 2}
+  - {fileID: 11400000, guid: 59ba0342b456afd43a9967497ef873f9, type: 2}
   startUnlocked:
   - {fileID: 11400000, guid: 9486e6d8961423a40b8b1b38477fa015, type: 2}
   - {fileID: 11400000, guid: 0a64e3e68e7e1f2478b6e1f06f7dfc9b, type: 2}
   - {fileID: 11400000, guid: 111e515868775474ca1ec77a209ffb2f, type: 2}
   - {fileID: 11400000, guid: 5f1ac6f8704abd7469a4893c8b0d2070, type: 2}
   - {fileID: 11400000, guid: fb0c4855ea04fb142b40ee4aa4840a98, type: 2}
+  - {fileID: 11400000, guid: 59ba0342b456afd43a9967497ef873f9, type: 2}
   locations:
   - locationName: Campus
     weights: []
@@ -41,6 +45,8 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 5ce0574603334b778124ce2ef1773b38, type: 2}
     - {fileID: 11400000, guid: 395426a8861f2624183fe7a857fa18a0, type: 2}
     - {fileID: 11400000, guid: 6c6403e42e52b5a439ba5480cf0b5b88, type: 2}
+    - {fileID: 11400000, guid: ae905dd5d6c6479ebb2b6343e379f431, type: 2}
+    - {fileID: 11400000, guid: abc99fb431504e54bada701c3184a3ac, type: 2}
   - unlockDay: 20
     location: {fileID: 11400000, guid: 383d713c41fca804aa6a50dc67d454fc, type: 2}
     recipes: []
