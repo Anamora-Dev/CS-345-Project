@@ -12,10 +12,19 @@ public class EODTablet : MonoBehaviour
     [SerializeField] GameObject TabletOn;
     [SerializeField] GameObject TabletIntro;
     [SerializeField] RectTransform Tablet;
-    [Header("Phone")]
-    [SerializeField] PhoneController phone;
-    [SerializeField] GameObject webstaurantScreen;
-    [SerializeField] float phoneOpenDelay = 3f;
+
+    [Header("Home Screen")]
+    [SerializeField] GameObject homeScreen;
+    [SerializeField] GameObject mapScreen;
+    [SerializeField] GameObject restockScreen;
+    [SerializeField] GameObject upgradeScreen;
+    [SerializeField] GameObject restockOptions;
+    [SerializeField] TMP_Dropdown dropdown;
+
+    //[Header("Phone")]
+    //[SerializeField] PhoneController phone;
+    //[SerializeField] GameObject webstaurantScreen;
+    //[SerializeField] float phoneOpenDelay = 3f;
     private AudioSource source;
     public AudioClip powerOn, celebrate;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -30,7 +39,7 @@ public class EODTablet : MonoBehaviour
     }
 
 
-    IEnumerator PopOpenPhone()
+    /*IEnumerator PopOpenPhone()
     {
         if (phone == null || webstaurantScreen == null)
         {
@@ -61,7 +70,7 @@ public class EODTablet : MonoBehaviour
         }
 
         phone.transform.localScale = targetScale;
-    }
+    }*/
 
 
     // Update is called once per frame
@@ -88,10 +97,10 @@ public class EODTablet : MonoBehaviour
         TabletOn.SetActive(true);
 
         // Give the player time to see the report.
-        yield return new WaitForSecondsRealtime(phoneOpenDelay);
+        //yield return new WaitForSecondsRealtime(phoneOpenDelay);
 
         // Open the phone with Webstaurant.
-        StartCoroutine(PopOpenPhone());
+        //StartCoroutine(PopOpenPhone());
     }
 
     private IEnumerator IntroFade()
@@ -154,6 +163,40 @@ public class EODTablet : MonoBehaviour
         }
     }
 
+    public void openMapScreen()
+    {
+        homeScreen.SetActive(false);
+        mapScreen.SetActive(true);
+    }
+
+    public void openRestockScreen()
+    {
+        homeScreen.SetActive(false);
+        restockScreen.SetActive(true);
+    }
+
+    public void openUpgradeScreen()
+    {
+        homeScreen.SetActive(false);
+        upgradeScreen.SetActive(true);
+    }
+
+    public void returnToHomeScreen()
+    {
+        homeScreen.SetActive(true);
+        mapScreen.SetActive(false);
+        restockScreen.SetActive(false);
+        upgradeScreen.SetActive(false);
+    }
+
+    public void goBackToRestockScreen()
+    {
+        homeScreen.SetActive(false);
+        mapScreen.SetActive(false);
+        restockScreen.SetActive(true);
+        upgradeScreen.SetActive(false);
+    }
+
     public void nextDayButton()
     {
         StartCoroutine(nextDay());
@@ -162,6 +205,42 @@ public class EODTablet : MonoBehaviour
         Debug.Log("Testing report update");
         updateReport(120f, 50, 2.4f, 25.5f, 100.75f, 5);
         Debug.Log("Report updated");
+    }
+
+    public void changeRestockOptions(int value)
+    {
+        string food = dropdown.options[value].text;
+        switch (food)
+        {
+            case "Fruit":
+                deactivateRestockOptions();
+                restockOptions.transform.Find("Fruit").gameObject.SetActive(true);
+                break;
+            case "Veggies":
+                deactivateRestockOptions();
+                restockOptions.transform.Find("Veggies").gameObject.SetActive(true);
+                break;
+            case "Protein":
+                deactivateRestockOptions();
+                restockOptions.transform.Find("Protein").gameObject.SetActive(true);
+                break;
+            case "Dairy":
+                deactivateRestockOptions();
+                restockOptions.transform.Find("Dairy").gameObject.SetActive(true);
+                break;
+            case "Bread":
+                deactivateRestockOptions();
+                restockOptions.transform.Find("Bread").gameObject.SetActive(true);
+                break;
+        }
+    }
+
+    private void deactivateRestockOptions()
+    {
+        foreach (Transform child in restockOptions.transform)
+        {
+            child.gameObject.SetActive(false);
+        }
     }
 
     public void updateReport(float theTime, int customers, float rating, float tips, float earnings, int day)
