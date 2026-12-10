@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 public class EODTablet : MonoBehaviour
 {
+    public ScrollRect restockScroll;
     [SerializeField] Image TabletOff;
     [SerializeField] GameObject TabletOn;
     [SerializeField] GameObject TabletIntro;
@@ -20,6 +21,7 @@ public class EODTablet : MonoBehaviour
     [SerializeField] GameObject upgradeScreen;
     [SerializeField] GameObject restockOptions;
     [SerializeField] TMP_Dropdown dropdown;
+    [SerializeField] Button backButton;
 
     //[Header("Phone")]
     //[SerializeField] PhoneController phone;
@@ -167,18 +169,21 @@ public class EODTablet : MonoBehaviour
     {
         homeScreen.SetActive(false);
         mapScreen.SetActive(true);
+        backButton.gameObject.SetActive(true);
     }
 
     public void openRestockScreen()
     {
         homeScreen.SetActive(false);
         restockScreen.SetActive(true);
+        backButton.gameObject.SetActive(true);
     }
 
     public void openUpgradeScreen()
     {
         homeScreen.SetActive(false);
         upgradeScreen.SetActive(true);
+        backButton.gameObject.SetActive(true);
     }
 
     public void returnToHomeScreen()
@@ -187,6 +192,8 @@ public class EODTablet : MonoBehaviour
         mapScreen.SetActive(false);
         restockScreen.SetActive(false);
         upgradeScreen.SetActive(false);
+        TabletOn.SetActive(false);
+        backButton.gameObject.SetActive(false);
     }
 
     public void goBackToRestockScreen()
@@ -195,6 +202,7 @@ public class EODTablet : MonoBehaviour
         mapScreen.SetActive(false);
         restockScreen.SetActive(true);
         upgradeScreen.SetActive(false);
+        backButton.gameObject.SetActive(true);
     }
 
     public void nextDayButton()
@@ -210,37 +218,24 @@ public class EODTablet : MonoBehaviour
     public void changeRestockOptions(int value)
     {
         string food = dropdown.options[value].text;
-        switch (food)
-        {
-            case "Fruit":
-                deactivateRestockOptions();
-                restockOptions.transform.Find("Fruit").gameObject.SetActive(true);
-                break;
-            case "Veggies":
-                deactivateRestockOptions();
-                restockOptions.transform.Find("Veggies").gameObject.SetActive(true);
-                break;
-            case "Protein":
-                deactivateRestockOptions();
-                restockOptions.transform.Find("Protein").gameObject.SetActive(true);
-                break;
-            case "Dairy":
-                deactivateRestockOptions();
-                restockOptions.transform.Find("Dairy").gameObject.SetActive(true);
-                break;
-            case "Bread":
-                deactivateRestockOptions();
-                restockOptions.transform.Find("Bread").gameObject.SetActive(true);
-                break;
-        }
-    }
+        Debug.Log("Selected food: " + food);
 
-    private void deactivateRestockOptions()
-    {
         foreach (Transform child in restockOptions.transform)
         {
-            child.gameObject.SetActive(false);
+            Debug.Log("Checking child: " + child.name);
+            bool selected = child.name == food;
+
+            child.gameObject.SetActive(selected);
+
+            if (selected)
+            {
+                Debug.Log("Found selected child: " + child.name);
+                restockScroll.content = child.GetComponent<RectTransform>();
+            }
         }
+
+        Canvas.ForceUpdateCanvases();
+        restockScroll.verticalNormalizedPosition = 1f;
     }
 
     public void updateReport(float theTime, int customers, float rating, float tips, float earnings, int day)
