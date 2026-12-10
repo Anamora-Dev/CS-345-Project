@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: Pizza-Mushroom
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
   recipe: {fileID: 0}
+  additionalIngredients:
+  - {fileID: 11400000, guid: e10a6d2783129d84293f88ce517f2dd0, type: 2}
+  - {fileID: 11400000, guid: ea30eef16b1855a4eaf12d8841a48a0d, type: 2}
+  - {fileID: 11400000, guid: 5f7e579ccaf6c574ba3c74d88283cee1, type: 2}
   displayName: 
   listIcon: {fileID: 0}
   guideLines: []

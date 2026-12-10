@@ -12,12 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: FruitBowl
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 51e70f0fcdcee1142ac796b22081f16f, type: 2}
+  additionalIngredients:
+  - {fileID: 11400000, guid: b48512d60ea04c648a5c32f484d69af9, type: 2}
+  - {fileID: 11400000, guid: ec37a91a4078e914fa16a9e481958820, type: 2}
+  - {fileID: 11400000, guid: d6f14201557641748aba359ac0b98ecc, type: 2}
+  - {fileID: 11400000, guid: 9ebc98fba02784b48b06b783e6368b18, type: 2}
+  displayName: Fruit Salad
+  listIcon: {fileID: 7608799773273828550, guid: 208538f64afe9444f8e26d9922087a67, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  ticketIcon: {fileID: 7608799773273828550, guid: 208538f64afe9444f8e26d9922087a67, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 13.99

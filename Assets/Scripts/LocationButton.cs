@@ -54,6 +54,11 @@ public class LocationButton : MonoBehaviour
             return;
 
         bool unlocked = LocationManager.Instance.IsUnlocked(location);
+        Debug.Log(
+            location.displayName + 
+            " | Unlocked: " + unlocked +
+            " | Current Day: " + GameManager.Instance.CurrentDay
+        );
         bool current = LocationManager.Instance.Current == location;
 
         button.interactable = unlocked;

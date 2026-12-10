@@ -16,8 +16,15 @@ MonoBehaviour:
   additionalIngredients: []
   displayName: 'Everything Bagel [+Cream Cheese]'
   listIcon: {fileID: 5456198278842587708, guid: fba442324433fcb4f8b029f87766be0c, type: 3}
-  guideLines: []
-  showAssemblyRow: 1
+  guideLines:
+  - tool: Toaster
+    icons:
+    - {fileID: -6034732276408302939, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+  - tool: Assembly
+    icons:
+    - {fileID: -1908788284259789754, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+    - {fileID: 6737235094200543105, guid: 9a01c68387058c9499495b380123f302, type: 3}
+  showAssemblyRow: 0
   ticketIcon: {fileID: 5456198278842587708, guid: fba442324433fcb4f8b029f87766be0c, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15

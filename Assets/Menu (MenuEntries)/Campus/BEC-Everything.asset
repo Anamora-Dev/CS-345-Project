@@ -21,8 +21,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b45e5be834e07e446a03dd8f776036b2, type: 2}
   displayName: 'BEC [Everything]'
   listIcon: {fileID: 3561477561318012623, guid: ae2c29c1bef16574db5d2bdb33cfc85f, type: 3}
-  guideLines: []
-  showAssemblyRow: 1
+  guideLines:
+  - tool: Toaster
+    icons:
+    - {fileID: -6530167726907086251, guid: a52e9cefc569a944ebcb879834abd9c7, type: 3}
+  - tool: Oven
+    icons:
+    - {fileID: 7741862917875855380, guid: 2200c300be3c16d4a977d64a366c579e, type: 3}
+    - {fileID: 7741862917875855380, guid: 2200c300be3c16d4a977d64a366c579e, type: 3}
+    - {fileID: 7741862917875855380, guid: 2200c300be3c16d4a977d64a366c579e, type: 3}
+  - tool: Pan
+    icons:
+    - {fileID: 2496665120342024263, guid: 7a77ec967389a0244a54e9e7328b4baf, type: 3}
+  - tool: Assembly
+    icons:
+    - {fileID: 3827012608706735807, guid: 7f8632f5a231e6b49a7b3f3480f3e7aa, type: 3}
+    - {fileID: 6946463366475553857, guid: 72643903411a8d34aaac312cb8aac29f, type: 3}
+    - {fileID: 6946463366475553857, guid: 72643903411a8d34aaac312cb8aac29f, type: 3}
+    - {fileID: 6946463366475553857, guid: 72643903411a8d34aaac312cb8aac29f, type: 3}
+    - {fileID: 1864662434203819334, guid: 0b2eb276a83203246a739eaf8983a7ca, type: 3}
+    - {fileID: 4969975240454921159, guid: 5d535f4865cb88744804cc1acfd9cf5e, type: 3}
+  showAssemblyRow: 0
   ticketIcon: {fileID: 3561477561318012623, guid: ae2c29c1bef16574db5d2bdb33cfc85f, type: 3}
   ticketSpecs:
   - Everything

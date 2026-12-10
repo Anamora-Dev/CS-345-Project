@@ -17,8 +17,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f9cee870a9491df46a77c4af50ffd879, type: 2}
   displayName: 'Everything Bagel [+Butter]'
   listIcon: {fileID: -4302536035766180650, guid: d2df39a284491d7448fb44137d9c0a5d, type: 3}
-  guideLines: []
-  showAssemblyRow: 1
+  guideLines:
+  - tool: Toaster
+    icons:
+    - {fileID: -6530167726907086251, guid: a52e9cefc569a944ebcb879834abd9c7, type: 3}
+  - tool: Assembly
+    icons:
+    - {fileID: 3827012608706735807, guid: 7f8632f5a231e6b49a7b3f3480f3e7aa, type: 3}
+    - {fileID: 5486777056742171717, guid: 414b878be05e612439158d474be24309, type: 3}
+  showAssemblyRow: 0
   ticketIcon: {fileID: -4302536035766180650, guid: d2df39a284491d7448fb44137d9c0a5d, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15

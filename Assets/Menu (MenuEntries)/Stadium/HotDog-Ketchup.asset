@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: HotDog-Ketchup
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
   recipe: {fileID: 11400000, guid: 34140fd75844485e82179a55f00cb1b0, type: 2}
+  additionalIngredients:
+  - {fileID: 11400000, guid: fd1d8144fbcd308429da4204db7cee71, type: 2}
   displayName: HotDog w/ Ketch.
   listIcon: {fileID: 4200436614533427651, guid: 2dd8b02ef932481592a4e11bf061ec1d, type: 3}
   guideLines: []

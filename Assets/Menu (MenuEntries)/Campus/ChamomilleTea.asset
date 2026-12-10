@@ -16,8 +16,13 @@ MonoBehaviour:
   additionalIngredients: []
   displayName: Chamomille Tea
   listIcon: {fileID: 8977731597329197602, guid: f298b7bc5446afc468473273052e7957, type: 3}
-  guideLines: []
-  showAssemblyRow: 1
+  guideLines:
+  - tool: Assembly
+    icons:
+    - {fileID: 9017829608886272316, guid: d601743822435d14ebb9a9159d8aadc1, type: 3}
+    - {fileID: 1208040086343421634, guid: da2cae73bb4105448a16d7bc5740639b, type: 3}
+    - {fileID: -5196945360140376381, guid: b87bfe6d9f2308d41845feb7c78e897d, type: 3}
+  showAssemblyRow: 0
   ticketIcon: {fileID: 8977731597329197602, guid: f298b7bc5446afc468473273052e7957, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15

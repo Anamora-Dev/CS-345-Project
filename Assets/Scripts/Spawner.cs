@@ -39,8 +39,14 @@ public class Spawner : MonoBehaviour, ICursorHoverTarget
         if (InventoryManager.Instance != null)
             InventoryManager.Instance.OnStockChanged += HandleStockChanged;
 
-        if (RecipeBook.Instance != null)
-            RecipeBook.Instance.OnChanged += UpdateAppearance;
+        SubscribeToRecipeBook();
+    }
+
+    void Start()
+    {
+        // Retry subscription after all scene objects have initialized.
+        SubscribeToRecipeBook();
+        UpdateAppearance();
     }
 
     void OnDisable()
@@ -50,11 +56,6 @@ public class Spawner : MonoBehaviour, ICursorHoverTarget
 
         if (RecipeBook.Instance != null)
             RecipeBook.Instance.OnChanged -= UpdateAppearance;
-    }
-
-    void Start()
-    {
-        UpdateAppearance();
     }
 
     void HandleStockChanged(InventoryItem item, int amount)
@@ -111,6 +112,15 @@ public class Spawner : MonoBehaviour, ICursorHoverTarget
         item.GetComponent<Draggable>().BeginDrag();
 
         UpdateAppearance();
+    }
+
+    void SubscribeToRecipeBook()
+    {
+        if (RecipeBook.Instance != null)
+        {
+            RecipeBook.Instance.OnChanged -= UpdateAppearance;
+            RecipeBook.Instance.OnChanged += UpdateAppearance;
+        }
     }
 
     void UpdateAppearance()

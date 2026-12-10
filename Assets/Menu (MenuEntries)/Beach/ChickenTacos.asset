@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: ChickenTacos
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 1c868fb200ccd23498d37c98033caabc, type: 2}
+  additionalIngredients:
+  - {fileID: 11400000, guid: 0962072e7d744a34e992b6f6ba7ae218, type: 2}
+  - {fileID: 11400000, guid: 401fd547be1c35d43b143da1d72f73f2, type: 2}
+  displayName: Chicken Tacos
+  listIcon: {fileID: -7338217843074396179, guid: 266283da1e41e4e47842a65a28c08c8c, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  ticketIcon: {fileID: -7338217843074396179, guid: 266283da1e41e4e47842a65a28c08c8c, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 12.99

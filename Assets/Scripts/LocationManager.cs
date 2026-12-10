@@ -7,7 +7,9 @@ public class LocationManager : MonoBehaviour
 {
     public static LocationManager Instance { get; private set; }
 
+    [Header("All Locations (in database order)")]
     public LocationData[] locations;
+
     public LocationData Current { get; private set; }
 
     public event Action<LocationData> OnLocationChanged;
@@ -15,7 +17,8 @@ public class LocationManager : MonoBehaviour
 
     private HashSet<LocationData> unlockedLocations = new();
 
-    public IReadOnlyCollection<LocationData> UnlockedLocations => unlockedLocations;
+    public IReadOnlyCollection<LocationData> UnlockedLocations =>
+        unlockedLocations;
 
     void Awake()
     {
@@ -28,16 +31,26 @@ public class LocationManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        if (locations != null && locations.Length > 0)
+        // Starting location.
+        if (locations != null && locations.Length > 0 && locations[0] != null)
         {
             UnlockLocation(locations[0]);
-
-            if (Current == null)
-            {
-                Current = locations[0];
-                OnLocationChanged?.Invoke(Current);
-            }
+            Current = locations[0];
         }
+        else
+        {
+            Debug.LogError("LocationManager needs at least one starting location.", this);
+        }
+    }
+
+    void Start()
+    {
+        // Apply any milestones that should already be unlocked.
+        if (RecipeBook.Instance != null)
+            RecipeBook.Instance.SyncProgression();
+
+        if (Current != null)
+            OnLocationChanged?.Invoke(Current);
     }
 
     public bool IsUnlocked(LocationData location)
@@ -47,7 +60,10 @@ public class LocationManager : MonoBehaviour
 
     public void UnlockLocation(LocationData location)
     {
-        if (location == null || !unlockedLocations.Add(location))
+        if (location == null)
+            return;
+
+        if (!unlockedLocations.Add(location))
             return;
 
         Debug.Log("Unlocked location: " + location.displayName);
@@ -69,10 +85,12 @@ public class LocationManager : MonoBehaviour
             return true;
 
         Current = location;
+
         OnLocationChanged?.Invoke(location);
         OnLocationsChanged?.Invoke();
 
         Debug.Log("Switched to location: " + location.displayName);
+
         return true;
     }
 }

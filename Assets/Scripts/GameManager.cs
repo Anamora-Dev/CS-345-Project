@@ -70,6 +70,7 @@ public class GameManager : MonoBehaviour
     private int dailyStarTotal;
     private int dailyRatingCount;
     private int lastDisplayedSecond = -1;
+    private int lastSyncedDay = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Bootstrap()
@@ -102,6 +103,14 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
+        // Detect changes to CurrentDay, including Inspector slider changes.
+        if (RecipeBook.Instance != null && lastSyncedDay != CurrentDay)
+        {
+            lastSyncedDay = CurrentDay;
+            RecipeBook.Instance.SyncProgression();
+        }
+
+        // Existing timer logic.
         if (!dayTimerStarted || dayEnding)
             return;
 
@@ -118,6 +127,9 @@ public class GameManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        // Keep recipe and location unlocks synchronized with the current day.
+        if (RecipeBook.Instance != null)
+            RecipeBook.Instance.SyncProgression();
         dayTimerText = null;
         customersServedText = null;
         dailyEarningsText = null;
@@ -454,6 +466,7 @@ public class GameManager : MonoBehaviour
 
     public void ContinueToNextDay()
     {
+        
         if (CurrentDay >= 60)
             return;
 

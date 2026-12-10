@@ -13,10 +13,32 @@ MonoBehaviour:
   m_Name: BLT
   m_EditorClassIdentifier: Assembly-CSharp::MenuItem
   recipe: {fileID: 11400000, guid: 3178e40b35bfb6c42b3b93f78fd17489, type: 2}
+  additionalIngredients: []
   displayName: BLT
   listIcon: {fileID: -2762030322189978350, guid: 02715ff9c7c492545973f3a293a7ab90, type: 3}
-  guideLines: []
-  showAssemblyRow: 1
+  guideLines:
+  - tool: Toaster
+    icons:
+    - {fileID: -6034732276408302939, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+    - {fileID: -6034732276408302939, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+  - tool: Oven
+    icons:
+    - {fileID: 7741862917875855380, guid: 2200c300be3c16d4a977d64a366c579e, type: 3}
+    - {fileID: 7741862917875855380, guid: 2200c300be3c16d4a977d64a366c579e, type: 3}
+    - {fileID: 7741862917875855380, guid: 2200c300be3c16d4a977d64a366c579e, type: 3}
+  - tool: Cutting Board
+    icons:
+    - {fileID: -8547128522198225958, guid: 74da3e9c7536e2640916c54acabeaa58, type: 3}
+  - tool: Assembly
+    icons:
+    - {fileID: -1908788284259789754, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+    - {fileID: 6946463366475553857, guid: 72643903411a8d34aaac312cb8aac29f, type: 3}
+    - {fileID: 6946463366475553857, guid: 72643903411a8d34aaac312cb8aac29f, type: 3}
+    - {fileID: 6946463366475553857, guid: 72643903411a8d34aaac312cb8aac29f, type: 3}
+    - {fileID: -2928773047365896826, guid: 71079311b3708cf49b9e9273a368fea7, type: 3}
+    - {fileID: -8982234813785176096, guid: 341c571284480024ca0cf37b56d1218a, type: 3}
+    - {fileID: -1908788284259789754, guid: 13fa2ae48137d7e48bbb75059cf62ba7, type: 3}
+  showAssemblyRow: 0
   ticketIcon: {fileID: -2762030322189978350, guid: 02715ff9c7c492545973f3a293a7ab90, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
