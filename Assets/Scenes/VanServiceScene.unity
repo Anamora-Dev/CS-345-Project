@@ -389,8 +389,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Can I get a sandwich please?
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
-  m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
+  m_sharedMaterial: {fileID: -1773057305445829513, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1351,8 +1351,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
-  m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
+  m_sharedMaterial: {fileID: -1773057305445829513, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1555,8 +1555,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Continue
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
-  m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
+  m_sharedMaterial: {fileID: -1773057305445829513, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

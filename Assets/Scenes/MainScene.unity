@@ -858,7 +858,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'You''ve been accepted to Whisksonsin University! Tuition for the first year is: '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -925,7 +925,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &395244298
@@ -995,8 +995,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Quit
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
-  m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
+  m_sharedMaterial: {fileID: -1773057305445829513, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1132,8 +1132,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'But my Grandma taught me that even with a little money, you can make a good ass meal. '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
-  m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
+  m_sharedMaterial: {fileID: -1773057305445829513, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2003,7 +2003,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: $100,000
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -2070,7 +2070,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &975572091
@@ -2406,8 +2406,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Campus Cravings
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
-  m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
+  m_sharedMaterial: {fileID: -1773057305445829513, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2484,20 +2484,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1332722765}
   m_CullTransparentMesh: 1
---- !u!114 &1674971072
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1332722765}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f231560666244c33b1b170c95caf8afb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::UIBobbing
-  amplitude: 8
-  cyclesPerSecond: 0.2
 --- !u!1 &1630365707
 GameObject:
   m_ObjectHideFlags: 0
@@ -2577,6 +2563,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1630365707}
   m_CullTransparentMesh: 1
+--- !u!114 &1674971072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332722765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f231560666244c33b1b170c95caf8afb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIBobbing
+  amplitude: 8
+  cyclesPerSecond: 0.2
 --- !u!1 &1679228754
 GameObject:
   m_ObjectHideFlags: 0
@@ -2638,8 +2638,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
-  m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
+  m_sharedMaterial: {fileID: -1773057305445829513, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2775,8 +2775,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Game
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
-  m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
+  m_sharedMaterial: {fileID: -1773057305445829513, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2912,7 +2912,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: Congratulations!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
   m_sharedMaterial: {fileID: -1009536436701668195, guid: c798d7a65ba68e74db78090e17d404cb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -2979,7 +2979,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &2093516242
