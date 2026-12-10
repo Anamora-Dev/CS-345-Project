@@ -15894,6 +15894,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScreenFader
   duration: 0.6
+  transitionSound: {fileID: 8300000, guid: 73d8bb8905734a5fa50d1d852431d5d8, type: 3}
 --- !u!225 &1220371720
 CanvasGroup:
   m_ObjectHideFlags: 0
