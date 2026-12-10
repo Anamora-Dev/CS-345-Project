@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6642661637932551689}
   - component: {fileID: 8814753600584657979}
   m_Layer: 0
-  m_Name: HambrgerBun
+  m_Name: HamburgerBun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -121,6 +121,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41907942207690f44a5f83355fab4110, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient
-  data: {fileID: 11400000, guid: 47fbf9eca70dafb468fd3b87f23b42dd, type: 2}
+  data: {fileID: 11400000, guid: 72705e490a174fae9408ef28117041f4, type: 2}
   debugLogs: 0
   discardIfRejected: 0

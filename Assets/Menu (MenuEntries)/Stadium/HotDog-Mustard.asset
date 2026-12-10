@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: HotDog-Mustard
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 072b5ad82d004c6588d30b4169b25149, type: 2}
+  displayName: HotDog w/ Mus.
+  listIcon: {fileID: 4200436614533427651, guid: a9b0f5600a454ea1b6a3fe4d096b83f3, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
-  ticketSpecs: []
+  ticketIcon: {fileID: 4200436614533427651, guid: a9b0f5600a454ea1b6a3fe4d096b83f3, type: 3}
+  ticketSpecs:
+  - Mustard
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 11.99
