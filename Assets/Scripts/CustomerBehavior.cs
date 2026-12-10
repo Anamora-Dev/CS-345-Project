@@ -13,6 +13,11 @@ public enum CustomerState
 
 public class CustomerBehavior : MonoBehaviour
 {
+    [Header("Voice audio")]
+    [SerializeField] private AudioClip defaultVoice;
+    [SerializeField] private AudioClip annoyedVoice;
+    [SerializeField] private AudioClip angryVoice;
+
     public CustomerAppearance appearance;
     public CustomerMood mood;
     public float moodChangeTimer;
@@ -31,6 +36,18 @@ public class CustomerBehavior : MonoBehaviour
 
     private static Sprite cachedRatingStarSprite;
     private static bool attemptedToLoadRatingStarSprite;
+    private AudioSource voiceSource;
+
+    private void Awake()
+    {
+        voiceSource = GetComponent<AudioSource>();
+        if (voiceSource == null)
+            voiceSource = gameObject.AddComponent<AudioSource>();
+
+        voiceSource.playOnAwake = false;
+        voiceSource.loop = false;
+        voiceSource.spatialBlend = 0f;
+    }
 
     public void Initialize(CustomerAppearance customerAppearance)
     {
@@ -48,6 +65,7 @@ public class CustomerBehavior : MonoBehaviour
         OrderAccepted = false;
         ServedOrderMatched = null;
         state = CustomerState.EnteringOrderQueue;
+        PlayVoice(defaultVoice);
     }
 
     public void ReachOrderQueuePosition()
@@ -216,10 +234,12 @@ public class CustomerBehavior : MonoBehaviour
             case CustomerMood.Default:
                 mood = CustomerMood.Annoyed;
                 bodyImage.sprite = appearance.annoyedSprite;
+                PlayVoice(annoyedVoice);
                 break;
             case CustomerMood.Annoyed:
                 mood = CustomerMood.Angry;
                 bodyImage.sprite = appearance.angrySprite;
+                PlayVoice(angryVoice);
                 break;
         }
     }
@@ -229,6 +249,12 @@ public class CustomerBehavior : MonoBehaviour
         mood = CustomerMood.Angry;
         if (bodyImage != null && appearance != null)
             bodyImage.sprite = appearance.angrySprite;
+    }
+
+    private void PlayVoice(AudioClip clip)
+    {
+        if (clip != null && voiceSource != null)
+            voiceSource.PlayOneShot(clip);
     }
 
     public void SetMenuOrder(int number, MenuEntry[] entries)

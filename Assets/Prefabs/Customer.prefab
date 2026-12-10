@@ -255,6 +255,9 @@ MonoBehaviour:
   ticketTaken: 0
   orderNumber: 0
   orderItems: 
+  defaultVoice: {fileID: 8300000, guid: 276be8a2fb184ce0b62e837a59fb349d, type: 3}
+  annoyedVoice: {fileID: 8300000, guid: 2632e9374a7b4f668b40c8d912090c76, type: 3}
+  angryVoice: {fileID: 8300000, guid: 4d744dd5b4d64e33accd6473e6a9a86a, type: 3}
 --- !u!1 &6094240199646582304
 GameObject:
   m_ObjectHideFlags: 0

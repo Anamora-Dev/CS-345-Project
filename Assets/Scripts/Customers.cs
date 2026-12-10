@@ -37,10 +37,15 @@ public class Customers : MonoBehaviour
     public float[] foodPrices;
     public TicketRail ticketRail;
 
+    [Header("Order audio")]
+    [SerializeField] private AudioClip mismatchSound;
+    [SerializeField] private AudioClip paymentSound;
+
     private readonly Dictionary<int, GameObject> spawnedCustomers = new Dictionary<int, GameObject>();
     private readonly List<int> orderQueue = new List<int>();
     private readonly List<int> pickupQueue = new List<int>();
     private readonly HashSet<int> leavingCustomers = new HashSet<int>();
+    private AudioSource orderAudioSource;
 
     private int nextCustomerId = 1;
     private int nextOrderNumber = 1;
@@ -50,6 +55,17 @@ public class Customers : MonoBehaviour
     private Vector2 pickupSpacing;
     private Vector2 entrancePosition;
     private Vector2 exitPosition;
+
+    private void Awake()
+    {
+        orderAudioSource = GetComponent<AudioSource>();
+        if (orderAudioSource == null)
+            orderAudioSource = gameObject.AddComponent<AudioSource>();
+
+        orderAudioSource.playOnAwake = false;
+        orderAudioSource.loop = false;
+        orderAudioSource.spatialBlend = 0f;
+    }
 
     private void Start()
     {
@@ -93,15 +109,15 @@ public class Customers : MonoBehaviour
         bool validMenu = true;
         foreach (MenuEntry entry in book.All)
         {
-            if (!book.IsUnlocked(entry))
-                continue;
-                
             if (entry == null)
             {
                 Debug.LogError("MenuDatabase contains an empty menu entry.", book.Database);
                 validMenu = false;
                 continue;
             }
+
+            if (!book.IsUnlocked(entry))
+                continue;
 
             if (entry.recipe == null)
             {
@@ -449,18 +465,31 @@ public class Customers : MonoBehaviour
 
         behavior.RecordServedOrder(matched);
         if (!matched)
+        {
             behavior.BecomeAngry();
+            PlayOrderSound(mismatchSound);
+        }
 
         int stars = 0;
         if (GameManager.Instance == null)
             Debug.LogError("Cannot record the served order because GameManager is unavailable.", this);
         else
+        {
             stars = GameManager.Instance.RecordOrderServed(behavior.orderEntries, matched, behavior.mood);
+            if (matched && !GameManager.Instance.IsDayEnding)
+                PlayOrderSound(paymentSound);
+        }
 
         behavior.ShowRatingStars(stars);
         behavior.StartLeaving();
         OrderServed?.Invoke(customerId, matched);
         return true;
+    }
+
+    private void PlayOrderSound(AudioClip clip)
+    {
+        if (clip != null && orderAudioSource != null)
+            orderAudioSource.PlayOneShot(clip);
     }
 
     public string GetFoodName(int i)

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f6e3293361d2ec4ca48c85507837e03, type: 3}
+  m_Name: MenuDB_TEST
+  m_EditorClassIdentifier: Assembly-CSharp::MenuDatabase
+  allEntries:
+  - {fileID: 11400000, guid: 9486e6d8961423a40b8b1b38477fa015, type: 2}
+  - {fileID: 11400000, guid: 0a64e3e68e7e1f2478b6e1f06f7dfc9b, type: 2}
+  - {fileID: 11400000, guid: 111e515868775474ca1ec77a209ffb2f, type: 2}
+  - {fileID: 11400000, guid: 5f1ac6f8704abd7469a4893c8b0d2070, type: 2}
+  - {fileID: 11400000, guid: fb0c4855ea04fb142b40ee4aa4840a98, type: 2}
+  - {fileID: 11400000, guid: 4cbd11dfe6e6e9043bb0de25433f0199, type: 2}
+  - {fileID: 11400000, guid: c5139c9eb2ce56847a7479d31323438d, type: 2}
+  - {fileID: 11400000, guid: 5ce0574603334b778124ce2ef1773b38, type: 2}
+  - {fileID: 11400000, guid: 395426a8861f2624183fe7a857fa18a0, type: 2}
+  - {fileID: 11400000, guid: 6c6403e42e52b5a439ba5480cf0b5b88, type: 2}
+  - {fileID: 11400000, guid: ae905dd5d6c6479ebb2b6343e379f431, type: 2}
+  - {fileID: 11400000, guid: abc99fb431504e54bada701c3184a3ac, type: 2}
+  - {fileID: 11400000, guid: 59ba0342b456afd43a9967497ef873f9, type: 2}
+  startUnlocked:
+  - {fileID: 11400000, guid: 59ba0342b456afd43a9967497ef873f9, type: 2}
+  locations:
+  - locationName: Campus
+    weights: []
+  milestones: []

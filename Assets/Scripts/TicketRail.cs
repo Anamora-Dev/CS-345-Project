@@ -9,6 +9,7 @@ public class TicketRail : MonoBehaviour
     [SerializeField] private RectTransform pinContainer;
     [SerializeField] private Customers customers;
     [SerializeField] private Collider2D[] counterTrayDropZones;
+    [SerializeField] private AudioClip snapSound;
 
     private readonly Dictionary<int, GameObject> tickets = new Dictionary<int, GameObject>();
     private readonly Dictionary<TicketView, RectTransform> ticketPins =
@@ -16,9 +17,18 @@ public class TicketRail : MonoBehaviour
     private readonly Dictionary<TicketView, int> ticketCustomers =
         new Dictionary<TicketView, int>();
     private readonly List<RectTransform> railPins = new List<RectTransform>();
+    private AudioSource railAudioSource;
 
     private void Awake()
     {
+        railAudioSource = GetComponent<AudioSource>();
+        if (railAudioSource == null)
+            railAudioSource = gameObject.AddComponent<AudioSource>();
+
+        railAudioSource.playOnAwake = false;
+        railAudioSource.loop = false;
+        railAudioSource.spatialBlend = 0f;
+
         if (ticketContainer == null)
             ticketContainer = transform as RectTransform;
 
@@ -118,6 +128,7 @@ public class TicketRail : MonoBehaviour
         Canvas.ForceUpdateCanvases();
         PositionTicketAtPin(ticketRect, pinForTicket);
         pinForTicket.SetAsLastSibling();
+        PlaySnapSound();
         return true;
     }
 
@@ -170,6 +181,7 @@ public class TicketRail : MonoBehaviour
 
             assignedPin.SetAsLastSibling();
             Canvas.ForceUpdateCanvases();
+            PlaySnapSound();
             return;
         }
 
@@ -199,7 +211,13 @@ public class TicketRail : MonoBehaviour
 
         TicketView ticket = draggable.GetComponent<TicketView>();
         if (ticket != null && ticket.IsExpanded && ticketPins.ContainsKey(ticket))
-            ticket.SetExpanded(false);
+            ticket.Toggle();
+    }
+
+    private void PlaySnapSound()
+    {
+        if (snapSound != null && railAudioSource != null)
+            railAudioSource.PlayOneShot(snapSound);
     }
 
     private bool TryGetCounterTrayAtScreenPosition(

@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
   m_Name: Pizza-Pepperoni
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: 1d5eed7d857b469d9f7ba57000526f3b, type: 2}
+  displayName: Pepperoni Pizza
+  listIcon: {fileID: 21300000, guid: 2a8b1a5a18f64185926dd32e2eeabf4a, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
+  ticketIcon: {fileID: 21300000, guid: 2a8b1a5a18f64185926dd32e2eeabf4a, type: 3}
   ticketSpecs: []
   expectedPrepTime: 15
-  menuPrice: 0
+  menuPrice: 15.99

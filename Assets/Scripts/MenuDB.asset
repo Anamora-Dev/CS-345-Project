@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
@@ -14,53 +14,70 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuDatabase
   allEntries:
   - {fileID: 11400000, guid: 8f549f42e6fe8e84fb0d4219f35d2ffc, type: 2}
+  - {fileID: 11400000, guid: 0a64e3e68e7e1f2478b6e1f06f7dfc9b, type: 2}
+  - {fileID: 11400000, guid: 111e515868775474ca1ec77a209ffb2f, type: 2}
+  - {fileID: 11400000, guid: 5f1ac6f8704abd7469a4893c8b0d2070, type: 2}
+  - {fileID: 11400000, guid: 7ba6695affa194440a0ae5b516854e2c, type: 2}
+  - {fileID: 11400000, guid: 4cbd11dfe6e6e9043bb0de25433f0199, type: 2}
+  - {fileID: 11400000, guid: c5139c9eb2ce56847a7479d31323438d, type: 2}
+  - {fileID: 11400000, guid: 5ce0574603334b778124ce2ef1773b38, type: 2}
+  - {fileID: 11400000, guid: 395426a8861f2624183fe7a857fa18a0, type: 2}
+  - {fileID: 11400000, guid: 6c6403e42e52b5a439ba5480cf0b5b88, type: 2}
+  - {fileID: 11400000, guid: ae905dd5d6c6479ebb2b6343e379f431, type: 2}
+  - {fileID: 11400000, guid: abc99fb431504e54bada701c3184a3ac, type: 2}
+  - {fileID: 11400000, guid: 59ba0342b456afd43a9967497ef873f9, type: 2}
   - {fileID: 11400000, guid: fa1e2876909fe954db1e2c0a36e37ac4, type: 2}
   - {fileID: 11400000, guid: a84a5466bb435f84898081f1358f7fed, type: 2}
-  - {fileID: 11400000, guid: fa15d4691080f1146a8ceee68df4f6c3, type: 2}
+  - {fileID: 11400000, guid: 8b7407a75dd8f5d4b943b0a4d91d86bd, type: 2}
   - {fileID: 11400000, guid: 709861813fc426745ba918149932f585, type: 2}
   - {fileID: 11400000, guid: e7f7f9dd237e4754bbc8f5bcf7d91ee3, type: 2}
-  - {fileID: 11400000, guid: 7ba6695affa194440a0ae5b516854e2c, type: 2}
   - {fileID: 11400000, guid: d89a63f42782cc34c92f87cb21ff28fb, type: 2}
   - {fileID: 11400000, guid: ce838275099cc7f46918a2fe558814be, type: 2}
   - {fileID: 11400000, guid: a4901352b2f1a774dbb32a553d5b37f6, type: 2}
   - {fileID: 11400000, guid: 131678aa9eda70445bfb205b2e4c7aae, type: 2}
   - {fileID: 11400000, guid: a9fc75d336576aa4f8141c5008b60a11, type: 2}
-  - {fileID: 11400000, guid: 111e515868775474ca1ec77a209ffb2f, type: 2}
   - {fileID: 11400000, guid: c50da59eb7b141a45adda10821d8e7b9, type: 2}
   - {fileID: 11400000, guid: e7370fefbb5c8c84a8423476ac660caa, type: 2}
   - {fileID: 11400000, guid: 145a0d05bf3cb5844be2565963076c0f, type: 2}
   - {fileID: 11400000, guid: a9234b0ad0f6cdd40b552066d431a5a6, type: 2}
-  - {fileID: 11400000, guid: 5f1ac6f8704abd7469a4893c8b0d2070, type: 2}
   - {fileID: 11400000, guid: c089bf99cb35c1847b9ce22c15063be5, type: 2}
   - {fileID: 11400000, guid: 9c0515bf35ae9bc4fa80bd908e1f2eac, type: 2}
+  - {fileID: 11400000, guid: fa15d4691080f1146a8ceee68df4f6c3, type: 2}
   startUnlocked:
   - {fileID: 11400000, guid: 8f549f42e6fe8e84fb0d4219f35d2ffc, type: 2}
+  - {fileID: 11400000, guid: 0a64e3e68e7e1f2478b6e1f06f7dfc9b, type: 2}
+  - {fileID: 11400000, guid: 111e515868775474ca1ec77a209ffb2f, type: 2}
+  - {fileID: 11400000, guid: 5f1ac6f8704abd7469a4893c8b0d2070, type: 2}
+  - {fileID: 11400000, guid: 7ba6695affa194440a0ae5b516854e2c, type: 2}
+  - {fileID: 11400000, guid: 59ba0342b456afd43a9967497ef873f9, type: 2}
   - {fileID: 11400000, guid: fa1e2876909fe954db1e2c0a36e37ac4, type: 2}
-  - {fileID: 11400000, guid: a84a5466bb435f84898081f1358f7fed, type: 2}
-  - {fileID: 11400000, guid: fa15d4691080f1146a8ceee68df4f6c3, type: 2}
   - {fileID: 11400000, guid: 709861813fc426745ba918149932f585, type: 2}
   - {fileID: 11400000, guid: e7f7f9dd237e4754bbc8f5bcf7d91ee3, type: 2}
-  - {fileID: 11400000, guid: 7ba6695affa194440a0ae5b516854e2c, type: 2}
+  - {fileID: 11400000, guid: 131678aa9eda70445bfb205b2e4c7aae, type: 2}
+  - {fileID: 11400000, guid: a9fc75d336576aa4f8141c5008b60a11, type: 2}
+  - {fileID: 11400000, guid: a9234b0ad0f6cdd40b552066d431a5a6, type: 2}
+  - {fileID: 11400000, guid: c50da59eb7b141a45adda10821d8e7b9, type: 2}
+  - {fileID: 11400000, guid: a84a5466bb435f84898081f1358f7fed, type: 2}
+  - {fileID: 11400000, guid: fa15d4691080f1146a8ceee68df4f6c3, type: 2}
   - {fileID: 11400000, guid: ce838275099cc7f46918a2fe558814be, type: 2}
   - {fileID: 11400000, guid: a4901352b2f1a774dbb32a553d5b37f6, type: 2}
   - {fileID: 11400000, guid: 9c0515bf35ae9bc4fa80bd908e1f2eac, type: 2}
-  - {fileID: 11400000, guid: 131678aa9eda70445bfb205b2e4c7aae, type: 2}
-  - {fileID: 11400000, guid: a9fc75d336576aa4f8141c5008b60a11, type: 2}
-  - {fileID: 11400000, guid: 111e515868775474ca1ec77a209ffb2f, type: 2}
-  - {fileID: 11400000, guid: a9234b0ad0f6cdd40b552066d431a5a6, type: 2}
-  - {fileID: 11400000, guid: c50da59eb7b141a45adda10821d8e7b9, type: 2}
   - {fileID: 11400000, guid: c089bf99cb35c1847b9ce22c15063be5, type: 2}
-  - {fileID: 0}
-  - {fileID: 11400000, guid: 5f1ac6f8704abd7469a4893c8b0d2070, type: 2}
-  - {fileID: 0}
-  - {fileID: 0}
   locations:
   - locationName: Campus
     weights: []
   milestones:
   - unlockDay: 10
     location: {fileID: 11400000, guid: 162dbbf6b3cd5974896926a0f873f82b, type: 2}
-    recipes: []
+    recipes:
+    - {fileID: 11400000, guid: 4cbd11dfe6e6e9043bb0de25433f0199, type: 2}
+    - {fileID: 11400000, guid: c5139c9eb2ce56847a7479d31323438d, type: 2}
+    - {fileID: 11400000, guid: 5ce0574603334b778124ce2ef1773b38, type: 2}
+    - {fileID: 11400000, guid: 395426a8861f2624183fe7a857fa18a0, type: 2}
+    - {fileID: 11400000, guid: 6c6403e42e52b5a439ba5480cf0b5b88, type: 2}
+    - {fileID: 11400000, guid: ae905dd5d6c6479ebb2b6343e379f431, type: 2}
+    - {fileID: 11400000, guid: abc99fb431504e54bada701c3184a3ac, type: 2}
+    - {fileID: 11400000, guid: 59ba0342b456afd43a9967497ef873f9, type: 2}
   - unlockDay: 20
     location: {fileID: 11400000, guid: 383d713c41fca804aa6a50dc67d454fc, type: 2}
     recipes: []

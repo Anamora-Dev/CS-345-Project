@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Collider2D))]
-public class EggCarton : MonoBehaviour
+public class EggCarton : MonoBehaviour, ICursorHoverTarget
 {
     public Draggable eggPrefab;
     public Pan pan;
@@ -10,6 +10,10 @@ public class EggCarton : MonoBehaviour
 
     Camera cam;
     Collider2D col;
+
+    public bool IsCursorInteractable =>
+        col != null && col.enabled && eggPrefab != null && pan != null &&
+        fridgeDoor != null && fridgeDoor.IsOpen && !fridgeDoor.JustOpened;
 
     void Awake()
     {

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public abstract class DishSpawner<TDish, TDesign> : MonoBehaviour
+public abstract class DishSpawner<TDish, TDesign> : MonoBehaviour, ICursorHoverTarget
     where TDish : MonoBehaviour
     where TDesign : ScriptableObject
 {
@@ -13,6 +13,10 @@ public abstract class DishSpawner<TDish, TDesign> : MonoBehaviour
     Collider2D col;
     Camera cam;
     int next;
+
+    public bool IsCursorInteractable =>
+        col != null && col.enabled && prefab != null &&
+        designs != null && designs.Length > 0;
 
     protected virtual void Awake()
     {

@@ -10,14 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4cd996cc501aea24ca15a4a928fe2ee5, type: 3}
-  m_Name: Hamburger-Ketchup 1
+  m_Name: Hamburger-Ketchup
   m_EditorClassIdentifier: Assembly-CSharp::MenuEntry
-  recipe: {fileID: 0}
-  displayName: 
-  listIcon: {fileID: 0}
+  recipe: {fileID: 11400000, guid: cb508d3aa3104a7d822c2d9f6a2032c5, type: 2}
+  displayName: Burger w/ Ketch
+  listIcon: {fileID: 4200436614533427651, guid: 930113eb3a134c3f941a4b3ac416cb11, type: 3}
   guideLines: []
   showAssemblyRow: 1
-  ticketIcon: {fileID: 0}
-  ticketSpecs: []
-  expectedPrepTime: 15
-  menuPrice: 0
+  ticketIcon: {fileID: 4200436614533427651, guid: 930113eb3a134c3f941a4b3ac416cb11, type: 3}
+  ticketSpecs:
+  - Ketchup
+  expectedPrepTime: 5
+  menuPrice: 15.99

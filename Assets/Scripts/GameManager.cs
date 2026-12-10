@@ -26,6 +26,7 @@ public class GameManager : MonoBehaviour
     public const string VanScene = "VanServiceScene";
     public const string KitchenScene = "KitchenScene";
     public const string EndOfDayScene = "EndOfDayScene";
+    private const float SalesTaxRate = 0.05f;
 
     public static GameManager Instance { get; private set; }
 
@@ -371,28 +372,30 @@ public class GameManager : MonoBehaviour
             }
             else
             {
-                float orderEarnings = 0f;
+                float orderSubtotal = 0f;
                 foreach (MenuEntry entry in items)
                 {
                     if (entry == null || entry.menuPrice < 0f)
                     {
                         Debug.LogError("Cannot record earnings for an order with an invalid menu price.", this);
-                        orderEarnings = 0f;
+                        orderSubtotal = 0f;
                         break;
                     }
 
-                    orderEarnings += entry.menuPrice;
+                    orderSubtotal += entry.menuPrice;
                 }
 
-                DailyEarnings = Mathf.Round((DailyEarnings + orderEarnings) * 100f) / 100f;
-                AllTimeEarnings = Mathf.Round((AllTimeEarnings + orderEarnings) * 100f) / 100f;
+                float tax = Mathf.Round(orderSubtotal * SalesTaxRate * 100f) / 100f;
+                float orderTotal = orderSubtotal + tax;
+                DailyEarnings = Mathf.Round((DailyEarnings + orderTotal) * 100f) / 100f;
+                AllTimeEarnings = Mathf.Round((AllTimeEarnings + orderTotal) * 100f) / 100f;
 
                 int tipPercent = customerMood == CustomerMood.Default ? 25 :
                     customerMood == CustomerMood.Annoyed ? 10 : 0;
-                int tip = Mathf.RoundToInt(orderEarnings * tipPercent / 100f);
+                int tip = Mathf.RoundToInt(orderSubtotal * tipPercent / 100f);
                 DailyTips = Mathf.Round((DailyTips + tip) * 100f) / 100f;
                 AllTimeTips = Mathf.Round((AllTimeTips + tip) * 100f) / 100f;
-                Coins += Mathf.RoundToInt(orderEarnings + tip);
+                Coins += Mathf.RoundToInt(orderTotal + tip);
                 OnCoinsChanged?.Invoke();
             }
         }

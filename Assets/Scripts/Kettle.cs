@@ -76,11 +76,8 @@ public class Kettle : MonoBehaviour
             Mouse.current.position.ReadValue()
         );
 
-        Debug.Log($"Kettle: {name} | Mouse: {mousePosition} | Collider bounds: {col.bounds}");
-
         if (HitsMe(mousePosition))
         {
-            Debug.Log("HIT KETTLE: " + name);
             StartCoroutine(Boil());
         }
     }
@@ -97,10 +94,8 @@ public class Kettle : MonoBehaviour
 
         if (animator)
         {
-            Debug.Log("Playing boiling animation: " + boilState);
-
             animator.speed = slowBubbleSpeed;
-            animator.Play("Base Layer.Boiling", 0, 0f);
+            animator.Play("Base Layer." + boilState, 0, 0f);
         }
         else
         {

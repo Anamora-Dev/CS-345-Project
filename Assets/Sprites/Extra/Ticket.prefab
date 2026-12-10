@@ -104,6 +104,7 @@ MonoBehaviour:
   body: {fileID: 827894778642960028}
   linePrefab: {fileID: 1020942694009702509, guid: 94ebd80ffd53e88498bc16e89e9e2c3d, type: 3}
   endCapPrefab: {fileID: 3496099767724823506, guid: f11887c0efcfe6d41834ecce24dcfc4e, type: 3}
+  paperSound: {fileID: 8300000, guid: 0967bf94030c4067a5e519baba7c74fc, type: 3}
 --- !u!61 &-3002591435869425672
 BoxCollider2D:
   m_ObjectHideFlags: 0
