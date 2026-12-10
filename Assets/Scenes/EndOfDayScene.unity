@@ -432,6 +432,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_text
+      value: 'Price: $5.00'
+      objectReference: {fileID: 0}
+    - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
@@ -832,6 +836,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -1028964004265390117, guid: 923c181119b15f148ac58bb24d7c5b10, type: 3}
     - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_text
+      value: 'Price: $9.00'
+      objectReference: {fileID: 0}
+    - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
@@ -948,7 +956,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1247557472}
   m_SourcePrefab: {fileID: 100100000, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
 --- !u!224 &89090777 stripped
 RectTransform:
@@ -4532,6 +4543,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_text
+      value: 'Price: $3.50'
+      objectReference: {fileID: 0}
+    - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
@@ -4692,6 +4707,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &389943232 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+  m_PrefabInstance: {fileID: 747618857}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &390926787
 GameObject:
   m_ObjectHideFlags: 0
@@ -5238,6 +5258,11 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &434415676 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615797046737623498, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 1047832490}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &435870792
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6237,6 +6262,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1151577287928362730, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_text
+      value: $50
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151577287928362730, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
@@ -6263,6 +6292,34 @@ PrefabInstance:
     - target: {fileID: 4615797046737623498, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
       propertyPath: m_Name
       value: PotUpgrade
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1734123731}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BuyUpgrade
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UpgradeButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5491206003180749361, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
       propertyPath: m_AnchorMax.y
@@ -6315,7 +6372,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615797046737623498, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1734123731}
   m_SourcePrefab: {fileID: 100100000, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
 --- !u!224 &539569856 stripped
 RectTransform:
@@ -7021,6 +7081,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: RaspberryStock
       objectReference: {fileID: 0}
+    - target: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6350241233190939221, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -7707,6 +7771,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 677467162}
   m_CullTransparentMesh: 1
+--- !u!1 &684912082 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+  m_PrefabInstance: {fileID: 1234362439}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &705707501
 GameObject:
   m_ObjectHideFlags: 0
@@ -8109,6 +8178,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4435860359247353176, guid: 7c2b72a80515b0548a0dff2cf41c3720, type: 3}
     - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_text
+      value: 'Price: $12.00'
+      objectReference: {fileID: 0}
+    - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
@@ -8225,13 +8298,43 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 747618864}
   m_SourcePrefab: {fileID: 100100000, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
 --- !u!224 &747618858 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8956619046882260273, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
   m_PrefabInstance: {fileID: 747618857}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &747618864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389943232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94bd89741973e124aa12d186c97fcee0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RestockButton
+  stockText: {fileID: 1200191182}
+  stock: 5
+  price: 12
+  quantity: 5
+--- !u!114 &748984053 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7573388416671982018, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 2119726822}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &779431374
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8255,6 +8358,10 @@ PrefabInstance:
     - target: {fileID: 674037635632500792, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_PreserveAspect
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_text
+      value: 'Price: $5.00'
       objectReference: {fileID: 0}
     - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
@@ -9873,6 +9980,17 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &839345532 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7900672140812411508, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+  m_PrefabInstance: {fileID: 938822151}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &847257218
 GameObject:
   m_ObjectHideFlags: 0
@@ -10258,6 +10376,17 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &926478842 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7900672140812411508, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+  m_PrefabInstance: {fileID: 1564953021}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &931607730
 GameObject:
   m_ObjectHideFlags: 0
@@ -10348,6 +10477,38 @@ PrefabInstance:
     - target: {fileID: 81911874297891170, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2003502358}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BuyStock
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: RestockButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_text
+      value: 'Price: $7.00'
       objectReference: {fileID: 0}
     - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
@@ -10460,7 +10621,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2003502358}
   m_SourcePrefab: {fileID: 100100000, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
 --- !u!224 &938822152 stripped
 RectTransform:
@@ -10472,7 +10636,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7438636542611297440, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
   m_PrefabInstance: {fileID: 938822151}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2003502353}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b597b4eba050d7d48b15b4f1ba2c2bb3, type: 3}
@@ -10874,6 +11038,17 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1005195778 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7573388416671982018, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 539569855}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1030505970
 GameObject:
   m_ObjectHideFlags: 0
@@ -11162,6 +11337,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1151577287928362730, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_text
+      value: $50
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151577287928362730, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
@@ -11217,6 +11396,34 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 5.1
       objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1047832493}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BuyUpgrade
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UpgradeButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5491206003180749361, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -11268,13 +11475,57 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615797046737623498, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1047832493}
   m_SourcePrefab: {fileID: 100100000, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
 --- !u!224 &1047832491 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 946681307021978119, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
   m_PrefabInstance: {fileID: 1047832490}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1047832493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434415676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80efa1cb89a0fc7459da5e5aa4351af6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeButton
+  appliance: Oven
+  indicators:
+  - {fileID: 1050252381}
+  - {fileID: 1727467982}
+  - {fileID: 1600302944}
+  level: 0
+  price: 50
+--- !u!114 &1050252381 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2498383435999306309, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 1127463298}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &1050903994 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2498383435999306309, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 539569855}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1052706251
 GameObject:
   m_ObjectHideFlags: 0
@@ -12150,6 +12401,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1151577287928362730, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_text
+      value: $50
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151577287928362730, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
@@ -12252,7 +12507,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615797046737623498, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2056683413}
   m_SourcePrefab: {fileID: 100100000, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
 --- !u!224 &1127463299 stripped
 RectTransform:
@@ -12535,6 +12793,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8956619046882260273, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
   m_PrefabInstance: {fileID: 1199317152}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1200191182 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7900672140812411508, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+  m_PrefabInstance: {fileID: 747618857}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1220221880
 GameObject:
   m_ObjectHideFlags: 0
@@ -12635,10 +12904,42 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1234362446}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BuyStock
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: RestockButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 674037635632500792, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 4415342437280981805, guid: 2478d4db150e0014ba86180c6c5e1f38, type: 3}
+    - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_text
+      value: 'Price: $5.00'
+      objectReference: {fileID: 0}
     - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -12754,13 +13055,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1234362446}
   m_SourcePrefab: {fileID: 100100000, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
 --- !u!224 &1234362440 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8956619046882260273, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
   m_PrefabInstance: {fileID: 1234362439}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1234362446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 684912082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94bd89741973e124aa12d186c97fcee0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RestockButton
+  stockText: {fileID: 1400799783}
+  stock: 5
+  price: 5
+  quantity: 5
 --- !u!1 &1241918510
 GameObject:
   m_ObjectHideFlags: 0
@@ -12968,6 +13288,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1242644088}
   m_CullTransparentMesh: 1
+--- !u!1 &1247557466 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+  m_PrefabInstance: {fileID: 89090776}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1247557472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1247557466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94bd89741973e124aa12d186c97fcee0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RestockButton
+  stockText: {fileID: 1419273216}
+  stock: 5
+  price: 10
+  quantity: 5
 --- !u!1 &1255220936
 GameObject:
   m_ObjectHideFlags: 0
@@ -13329,6 +13670,10 @@ PrefabInstance:
     - target: {fileID: 674037635632500792, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_PreserveAspect
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_text
+      value: 'Price: $9.00'
       objectReference: {fileID: 0}
     - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
@@ -13993,6 +14338,10 @@ PrefabInstance:
     - target: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_Name
       value: StrawberryStock
+      objectReference: {fileID: 0}
+    - target: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6350241233190939221, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
@@ -14929,6 +15278,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1373192104}
   m_CullTransparentMesh: 1
+--- !u!114 &1400799783 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7900672140812411508, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+  m_PrefabInstance: {fileID: 1234362439}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1419273216 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7900672140812411508, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+  m_PrefabInstance: {fileID: 89090776}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1446366199
 GameObject:
   m_ObjectHideFlags: 0
@@ -15226,6 +15597,10 @@ PrefabInstance:
     - target: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_Name
       value: BlueberryStock
+      objectReference: {fileID: 0}
+    - target: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6350241233190939221, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
@@ -15571,6 +15946,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1485334534}
   m_CullTransparentMesh: 1
+--- !u!114 &1487639911 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2498383435999306309, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 2119726822}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1499944748
 GameObject:
   m_ObjectHideFlags: 0
@@ -16130,6 +16516,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -990318619372790404, guid: 9807b494b1c75974bbdbdeccb51c8ac4, type: 3}
     - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_text
+      value: 'Price: $18.00'
+      objectReference: {fileID: 0}
+    - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
@@ -16521,6 +16911,34 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1994323302}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BuyStock
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: RestockButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 326286159075182182, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 674037635632500792, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -16528,6 +16946,10 @@ PrefabInstance:
     - target: {fileID: 674037635632500792, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_PreserveAspect
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      propertyPath: m_text
+      value: 'Price: $4.00'
       objectReference: {fileID: 0}
     - target: {fileID: 859368903353260306, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
       propertyPath: m_fontAsset
@@ -16646,7 +17068,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1994323302}
+    - targetCorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1994323303}
   m_SourcePrefab: {fileID: 100100000, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
 --- !u!224 &1564953022 stripped
 RectTransform:
@@ -16954,6 +17382,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1599053343}
   m_CullTransparentMesh: 1
+--- !u!114 &1600302944 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3210535968985925534, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 1127463298}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1620393452
 GameObject:
   m_ObjectHideFlags: 0
@@ -17561,6 +18000,41 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1716932231}
   m_CullTransparentMesh: 1
+--- !u!114 &1727467982 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7573388416671982018, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 1127463298}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!1 &1734123729 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615797046737623498, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 539569855}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1734123731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734123729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80efa1cb89a0fc7459da5e5aa4351af6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeButton
+  appliance: Pot
+  indicators:
+  - {fileID: 1050903994}
+  - {fileID: 1005195778}
+  - {fileID: 2099332004}
+  level: 0
+  price: 50
 --- !u!1 &1766010875
 GameObject:
   m_ObjectHideFlags: 0
@@ -19893,6 +20367,43 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1952591689}
   m_CullTransparentMesh: 1
+--- !u!1 &1994323296 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+  m_PrefabInstance: {fileID: 1564953021}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1994323302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994323296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94bd89741973e124aa12d186c97fcee0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RestockButton
+  stockText: {fileID: 926478842}
+  stock: 5
+  price: 10
+  quantity: 5
+--- !u!114 &1994323303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994323296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94bd89741973e124aa12d186c97fcee0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RestockButton
+  stockText: {fileID: 0}
+  stock: 5
+  price: 4
+  quantity: 5
 --- !u!1 &1997130322
 GameObject:
   m_ObjectHideFlags: 0
@@ -20129,6 +20640,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2001076490}
   m_CullTransparentMesh: 1
+--- !u!1 &2003502353 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6180022082943999430, guid: 18d03741db172e340b1c8e0f174290fd, type: 3}
+  m_PrefabInstance: {fileID: 938822151}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2003502358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2003502353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94bd89741973e124aa12d186c97fcee0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RestockButton
+  stockText: {fileID: 839345532}
+  stock: 5
+  price: 7
+  quantity: 5
 --- !u!114 &2010123456
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20391,6 +20923,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2048265546}
   m_CullTransparentMesh: 1
+--- !u!1 &2056683411 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615797046737623498, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 1127463298}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2056683413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2056683411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80efa1cb89a0fc7459da5e5aa4351af6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeButton
+  appliance: CoffeeMachine
+  indicators:
+  - {fileID: 1050252381}
+  - {fileID: 1727467982}
+  - {fileID: 1600302944}
+  level: 0
+  price: 50
 --- !u!1 &2068207995
 GameObject:
   m_ObjectHideFlags: 0
@@ -21084,6 +21640,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2087802226}
   m_CullTransparentMesh: 1
+--- !u!1 &2094951788 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4615797046737623498, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 2119726822}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2095816715
 GameObject:
   m_ObjectHideFlags: 0
@@ -21172,6 +21733,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2095816715}
   m_CullTransparentMesh: 1
+--- !u!114 &2099332004 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3210535968985925534, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 539569855}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &2104025514
 GameObject:
   m_ObjectHideFlags: 0
@@ -21512,6 +22084,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2116827648}
   m_CullTransparentMesh: 1
+--- !u!114 &2117770464 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3210535968985925534, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+  m_PrefabInstance: {fileID: 2119726822}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &2119316632
 GameObject:
   m_ObjectHideFlags: 0
@@ -21738,6 +22321,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1151577287928362730, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_text
+      value: $50
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151577287928362730, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
       propertyPath: m_fontAsset
       value: 
       objectReference: {fileID: 11400000, guid: 53dd6bdebdd5bc642baa49abdf9f0f49, type: 2}
@@ -21784,6 +22371,34 @@ PrefabInstance:
     - target: {fileID: 4996655989600470726, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 3.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2119726825}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BuyUpgrade
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UpgradeButton, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5139644791185349116, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5491206003180749361, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
       propertyPath: m_AnchorMax.y
@@ -21836,13 +22451,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4615797046737623498, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2119726825}
   m_SourcePrefab: {fileID: 100100000, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
 --- !u!224 &2119726823 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 946681307021978119, guid: f57ad4ba5ec0ce642a328f9002ce3b9b, type: 3}
   m_PrefabInstance: {fileID: 2119726822}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2119726825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094951788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80efa1cb89a0fc7459da5e5aa4351af6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeButton
+  appliance: Pan
+  indicators:
+  - {fileID: 1487639911}
+  - {fileID: 748984053}
+  - {fileID: 2117770464}
+  level: 0
+  price: 50
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

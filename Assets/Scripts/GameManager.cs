@@ -31,7 +31,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [Header("Player")]
-    public int Coins;
+    public int Coins = 500;
     public float TipMultiplier = 1f; // later: better truck = higher multiplier
 
     [Header("Day")]
