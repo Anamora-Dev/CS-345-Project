@@ -31,6 +31,7 @@ public class VanServiceController : MonoBehaviour
     [SerializeField] GameObject bubble;
     [SerializeField] TMP_Text bubbleText;
     [SerializeField] float typeDelay = 0.03f;
+    [SerializeField] AudioClip typingSound;
     [SerializeField] Button continueButton;     // "Take order" button
 
     [Header("Rating stars (3 Images that are CHILDREN of the Customer, above the head)")]
@@ -46,14 +47,29 @@ public class VanServiceController : MonoBehaviour
     [SerializeField] ScreenFader fader;
 
     bool continuePressed;
+    AudioSource typingAudioSource;
+    Coroutine typingSoundStopRoutine;
 
     void Awake()
     {
         continueButton.onClick.AddListener(() => continuePressed = true);
+
+        typingAudioSource = GetComponent<AudioSource>();
+        if (typingAudioSource == null)
+            typingAudioSource = gameObject.AddComponent<AudioSource>();
+
+        typingAudioSource.playOnAwake = false;
+        typingAudioSource.loop = false;
+        typingAudioSource.spatialBlend = 0f;
+
+        if (typingSound == null)
+            Debug.LogError("VanServiceController needs a typing sound.", this);
     }
 
     IEnumerator Start()
     {
+        ApplyCurrentLocationBackground();
+
         var gm = GameManager.Instance;
         if (gm.IsDayEnding)
             yield break;
@@ -205,11 +221,33 @@ public class VanServiceController : MonoBehaviour
     {
         bubbleText.text = line;
         bubbleText.maxVisibleCharacters = 0;
+        PlayTypingSound();
         for (int i = 1; i <= line.Length; i++)
         {
             bubbleText.maxVisibleCharacters = i;
             yield return new WaitForSeconds(typeDelay);
         }
+    }
+
+    void PlayTypingSound()
+    {
+        if (typingSound == null || typingAudioSource == null)
+            return;
+
+        if (typingSoundStopRoutine != null)
+            StopCoroutine(typingSoundStopRoutine);
+
+        typingAudioSource.Stop();
+        typingAudioSource.clip = typingSound;
+        typingAudioSource.Play();
+        typingSoundStopRoutine = StartCoroutine(StopTypingSoundAfterFiveSeconds());
+    }
+
+    IEnumerator StopTypingSoundAfterFiveSeconds()
+    {
+        yield return new WaitForSecondsRealtime(5f);
+        typingAudioSource.Stop();
+        typingSoundStopRoutine = null;
     }
 
     IEnumerator WaitForContinue(string label)
@@ -230,23 +268,56 @@ public class VanServiceController : MonoBehaviour
 
     public void changeBackgroundImage(string location)
     {
-        if (BackgroundImg != null)
+        if (BackgroundImg == null)
         {
-            switch (location)
-            {
-                case "stadium":
-                    BackgroundImg.sprite = stadiumBackground;
-                    break;
-                case "beach":
-                    BackgroundImg.sprite = beachBackground;
-                    break;
-                case "city":
-                    BackgroundImg.sprite = cityBackground;
-                    break;
-                default:
-                    Debug.LogWarning("Unknown location: " + location);
-                    break;
-            }
+            Debug.LogError("VanServiceController needs a background image.", this);
+            return;
         }
+
+        Sprite background;
+        switch (location == null ? "" : location.Trim().ToLowerInvariant())
+        {
+            case "stadium":
+                background = stadiumBackground;
+                break;
+            case "beach":
+                background = beachBackground;
+                break;
+            case "campus":
+            case "city":
+                background = cityBackground;
+                break;
+            default:
+                Debug.LogWarning("Unknown location: " + location, this);
+                return;
+        }
+
+        if (background == null)
+        {
+            Debug.LogError("No background sprite is assigned for location: " + location, this);
+            BackgroundImg.enabled = false;
+            return;
+        }
+
+        BackgroundImg.sprite = background;
+        BackgroundImg.enabled = true;
+    }
+
+    void ApplyCurrentLocationBackground()
+    {
+        if (LocationManager.Instance == null)
+        {
+            Debug.LogError("VanServiceScene needs an active LocationManager.", this);
+            return;
+        }
+
+        LocationData location = LocationManager.Instance.Current;
+        if (location == null)
+        {
+            Debug.LogError("VanServiceScene needs a current location.", this);
+            return;
+        }
+
+        changeBackgroundImage(location.displayName);
     }
 }

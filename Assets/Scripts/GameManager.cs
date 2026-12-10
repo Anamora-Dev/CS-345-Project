@@ -45,6 +45,9 @@ public class GameManager : MonoBehaviour
     public int CustomersServed { get; private set; }
     public float DailyRating => dailyRatingCount == 0 ? 0f : dailyStarTotal / (float)dailyRatingCount;
     public bool IsDayEnding => dayEnding;
+    public bool CanSkipDayTimer =>
+        dayTimerStarted && !dayEnding &&
+        SceneManager.GetActiveScene().name == KitchenScene;
 
     [Header("Current order (read by the kitchen scene)")]
     public Order CurrentOrder;
@@ -118,11 +121,7 @@ public class GameManager : MonoBehaviour
         UpdateDayTimerText();
 
         if (dayTimeRemaining <= 0f)
-        {
-            dayEnding = true;
-            timeCompleted();
-            StartCoroutine(EndDayTransition());
-        }
+            EndDay();
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -444,6 +443,76 @@ public class GameManager : MonoBehaviour
         dayTimerStarted = true;
         lastDisplayedSecond = -1;
         UpdateDayTimerText();
+    }
+
+    public void SkipDayTimerMinute()
+    {
+        if (!CanSkipDayTimer)
+            return;
+
+        dayTimeRemaining = Mathf.Max(0f, dayTimeRemaining - 60f);
+        UpdateDayTimerText();
+
+        if (dayTimeRemaining <= 0f)
+            EndDay();
+    }
+
+    void EndDay()
+    {
+        if (dayEnding)
+            return;
+
+        dayEnding = true;
+        timeCompleted();
+        StartCoroutine(EndDayTransition());
+    }
+
+    public void PrepareDeveloperDay(int day, float? totalEarnings)
+    {
+        if (day < 1 || day > 60 ||
+            (totalEarnings.HasValue &&
+             (totalEarnings.Value < 0f ||
+              float.IsNaN(totalEarnings.Value) ||
+              float.IsInfinity(totalEarnings.Value))))
+        {
+            Debug.LogError("Developer shortcut received invalid day or earnings.", this);
+            return;
+        }
+
+        CurrentDay = day;
+        if (totalEarnings.HasValue)
+        {
+            AllTimeEarnings = totalEarnings.Value;
+            AllTimeTips = 0f;
+            AllTimeRatingStars = 0;
+        }
+        bool coinsChanged = Coins != 0;
+        Coins = 0;
+        DailyEarnings = 0f;
+        DailyTips = 0f;
+        CustomersServed = 0;
+        dailyStarTotal = 0;
+        dailyRatingCount = 0;
+        timeTook = 0f;
+        dayTimerStarted = false;
+        dayDurationSeconds = 0f;
+        dayTimeRemaining = 0f;
+        dayEnding = false;
+        lastDisplayedSecond = -1;
+        CurrentOrder = null;
+        State = ServiceState.NewCustomer;
+        FinishedCorrectDish = false;
+        FinishedQuality = 0f;
+        FinishedTime = 0f;
+
+        if (RecipeBook.Instance == null)
+            Debug.LogError("Developer shortcuts need an active RecipeBook.", this);
+        else
+            RecipeBook.Instance.UnlockMilestonesForDay(CurrentDay);
+
+        UpdateKitchenHud();
+        if (coinsChanged)
+            OnCoinsChanged?.Invoke();
     }
 
     void UpdateDayTimerText()

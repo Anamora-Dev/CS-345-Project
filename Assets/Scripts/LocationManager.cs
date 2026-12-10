@@ -93,4 +93,23 @@ public class LocationManager : MonoBehaviour
 
         return true;
     }
+
+    public bool SetLocationForDeveloperShortcut(LocationData location)
+    {
+        if (location == null)
+        {
+            Debug.LogError("Developer shortcut cannot select a missing location.", this);
+            return false;
+        }
+
+        UnlockLocation(location);
+        if (location == Current)
+            return true;
+
+        Current = location;
+        OnLocationChanged?.Invoke(location);
+        OnLocationsChanged?.Invoke();
+        Debug.Log("Switched to location: " + location.displayName);
+        return true;
+    }
 }
